@@ -1,0 +1,653 @@
+[
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.7925556237244036,
+    "he2": 0.0011872958563106143,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.9376891450912828,
+    "he2": 0.005088698150492238,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.9710746944641655,
+    "he2": 0.004945160309483627,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 3,
+    "mcc": 0.8172900604462987,
+    "he2": 0.009193165275185352,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 4,
+    "mcc": 0.965468992942562,
+    "he2": 0.0006385174923358389,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.9698364774749935,
+    "he2": 0.002929751435634432,
+    "w_final": [
+      0.6847051382064819,
+      0.4835200309753418
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.9599941960361997,
+    "he2": 0.027476953306065418,
+    "w_final": [
+      0.6458731889724731,
+      0.4702431261539459
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.9763999400201835,
+    "he2": 0.0030641237288129546,
+    "w_final": [
+      0.48888471722602844,
+      0.6748021245002747
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 3,
+    "mcc": 0.8796175001935833,
+    "he2": 0.009428583698798813,
+    "w_final": [
+      0.6296890377998352,
+      0.49920523166656494
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 4,
+    "mcc": 0.9747287399772406,
+    "he2": 0.0001493029871263116,
+    "w_final": [
+      0.4794321060180664,
+      0.6947081685066223
+    ]
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.8394495664248744,
+    "he2": 2.4811133085619755e-05,
+    "w_final": null
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.8984787617679413,
+    "he2": 3.2590705702299695e-06,
+    "w_final": null
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.9812662360857343,
+    "he2": 0.00035130567257829855,
+    "w_final": null
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.8282267488156061,
+    "he2": 6.441838942152087e-05,
+    "w_final": [
+      0.32653242349624634,
+      0.3240158259868622
+    ]
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.8305608315876549,
+    "he2": 0.009518796109043028,
+    "w_final": [
+      0.2987344563007355,
+      0.27826228737831116
+    ]
+  },
+  {
+    "name": "point_mass_null",
+    "rho": [
+      0.34,
+      0.33
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.9546884814516952,
+    "he2": 0.00035138278019235356,
+    "w_final": [
+      0.3146948516368866,
+      0.31771013140678406
+    ]
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.7501324771922613,
+    "he2": null,
+    "w_final": null
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.8548130810426681,
+    "he2": null,
+    "w_final": null
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.6929888610971522,
+    "he2": null,
+    "w_final": null
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.6763030940388163,
+    "he2": null,
+    "w_final": [
+      0.3153909742832184,
+      0.4072941243648529,
+      0.5111192464828491,
+      0.31654760241508484,
+      0.4318467080593109
+    ]
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.5409457129338873,
+    "he2": null,
+    "w_final": [
+      0.23671339452266693,
+      0.4312177300453186,
+      0.43420109152793884,
+      0.3760691285133362,
+      0.48591190576553345
+    ]
+  },
+  {
+    "name": "cheetah_ladder5",
+    "rho": [
+      0.57,
+      0.52,
+      0.43,
+      0.41,
+      0.4
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.7485038913713186,
+    "he2": null,
+    "w_final": [
+      0.411763072013855,
+      0.48196035623550415,
+      0.4379558265209198,
+      0.5052932500839233,
+      0.3925204873085022
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 0,
+    "mcc": 0.9614347451138257,
+    "he2": 0.024685839606532853,
+    "w_final": [
+      0.7647963762283325,
+      0.3056211769580841
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 1,
+    "mcc": 0.5114728761321061,
+    "he2": 0.7211683993286142,
+    "w_final": [
+      0.7213137745857239,
+      0.47727203369140625
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 2,
+    "mcc": 0.9616652758242767,
+    "he2": 0.02687736773466407,
+    "w_final": [
+      0.3183591365814209,
+      0.7526609301567078
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 3,
+    "mcc": 0.8052872646357996,
+    "he2": 0.41698647081432605,
+    "w_final": [
+      0.7337470054626465,
+      0.3952336609363556
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 4,
+    "mcc": 0.9646926869510908,
+    "he2": 0.007105290921411584,
+    "w_final": [
+      0.2926234006881714,
+      0.7723374366760254
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "gaussianity",
+    "seed": 0,
+    "mcc": 0.9496519192447506,
+    "he2": 0.05923396485412777,
+    "w_final": [
+      0.34846189618110657,
+      0.7495917081832886
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "gaussianity",
+    "seed": 1,
+    "mcc": 0.9816839020234278,
+    "he2": 0.0007364861050449709,
+    "w_final": [
+      0.7272223234176636,
+      0.3042271137237549
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "gaussianity",
+    "seed": 2,
+    "mcc": 0.9622576608055231,
+    "he2": 0.06255111303686924,
+    "w_final": [
+      0.7507913708686829,
+      0.3473176658153534
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "gaussianity",
+    "seed": 3,
+    "mcc": 0.9436731335407391,
+    "he2": 0.023909461590110717,
+    "w_final": [
+      0.7377004623413086,
+      0.28501904010772705
+    ]
+  },
+  {
+    "name": "cartpole_danger",
+    "rho": [
+      0.769,
+      0.316
+    ],
+    "pred": "diagonal",
+    "reg": "gaussianity",
+    "seed": 4,
+    "mcc": 0.9501832860654396,
+    "he2": 0.0686750675953852,
+    "w_final": [
+      0.3483206033706665,
+      0.7532756328582764
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 5,
+    "mcc": 0.8837837471413552,
+    "he2": 0.008069536595036411,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 6,
+    "mcc": 0.9508583379514883,
+    "he2": 0.002957575597444473,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 7,
+    "mcc": 0.8993837654671352,
+    "he2": 0.03758378495409144,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 8,
+    "mcc": 0.9792318938612201,
+    "he2": 0.0003166829545359479,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "identity",
+    "reg": "whitening",
+    "seed": 9,
+    "mcc": 0.7238995694808852,
+    "he2": 0.0007326293447990492,
+    "w_final": null
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 5,
+    "mcc": 0.9650528019768478,
+    "he2": 0.011063007429956431,
+    "w_final": [
+      0.4600432217121124,
+      0.6783784031867981
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 6,
+    "mcc": 0.9754161830007901,
+    "he2": 0.0022085902894769974,
+    "w_final": [
+      0.48179304599761963,
+      0.6875693202018738
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 7,
+    "mcc": 0.9313962719664652,
+    "he2": 0.05752681559595173,
+    "w_final": [
+      0.44614240527153015,
+      0.6742454767227173
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 8,
+    "mcc": 0.9703073389284953,
+    "he2": 0.0005731330309223089,
+    "w_final": [
+      0.45855405926704407,
+      0.6739965081214905
+    ]
+  },
+  {
+    "name": "reacher_vel_pair",
+    "rho": [
+      0.69,
+      0.5
+    ],
+    "pred": "diagonal",
+    "reg": "whitening",
+    "seed": 9,
+    "mcc": 0.7134980357077974,
+    "he2": 0.001739246313378096,
+    "w_final": [
+      0.5839640498161316,
+      0.5781795382499695
+    ]
+  }
+]

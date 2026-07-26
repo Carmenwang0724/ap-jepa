@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+local/
+
+# Data
+data/
+
+# Results (large tensors)
+results*/
+figures/
+logs/
+
+# Lean
+lean/.lake/
+lean/lake-packages/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

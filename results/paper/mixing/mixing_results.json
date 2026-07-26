@@ -1,0 +1,515 @@
+[
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.7931227542392775,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.8059866230165205,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.9700118585721671,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.970992468834248,
+    "w_final": [
+      0.6851551532745361,
+      0.4766872823238373
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.9590029293837572,
+    "w_final": [
+      0.6890657544136047,
+      0.4820310175418854
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9763338213217192,
+    "w_final": [
+      0.483092725276947,
+      0.680686354637146
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.9630203118007901,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.983932544778509,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.8584227621753567,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.9744615632859301,
+    "w_final": [
+      0.4791041612625122,
+      0.6874033808708191
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.975373834947219,
+    "w_final": [
+      0.48458391427993774,
+      0.6930363178253174
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9557754193942389,
+    "w_final": [
+      0.48974061012268066,
+      0.6770815253257751
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.7094564281719298,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.915728775351659,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.9004252305626261,
+    "w_final": null
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.8360566456266336,
+    "w_final": [
+      0.6393015384674072,
+      0.5200074911117554
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.971838785759551,
+    "w_final": [
+      0.677061915397644,
+      0.48985883593559265
+    ]
+  },
+  {
+    "family": "leakyrelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.8405856255475586,
+    "w_final": [
+      0.531059205532074,
+      0.6292247176170349
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.9386884890422434,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.4558707837757932,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.9311834237647159,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.8339448284647644,
+    "w_final": [
+      0.6607772707939148,
+      0.4533778131008148
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.5208980206694835,
+    "w_final": [
+      0.6786234378814697,
+      0.39130181074142456
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9707104064928895,
+    "w_final": [
+      0.4838828444480896,
+      0.6796072721481323
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.8044685011581392,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.8832575053267027,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.754618292541928,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.9752099712413846,
+    "w_final": [
+      0.4818115532398224,
+      0.6888942122459412
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.9718841600203802,
+    "w_final": [
+      0.6879518628120422,
+      0.48481816053390503
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9702930120497102,
+    "w_final": [
+      0.4850766062736511,
+      0.6818457245826721
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.8962423609332418,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.9828895662732648,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.9291394739168981,
+    "w_final": null
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.9614619853209658,
+    "w_final": [
+      0.6813595294952393,
+      0.48211026191711426
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.9637870154241195,
+    "w_final": [
+      0.4860242009162903,
+      0.6849344372749329
+    ]
+  },
+  {
+    "family": "tanh",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9382236090746727,
+    "w_final": [
+      0.6617974638938904,
+      0.5037670731544495
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.4694392608691647,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.4229150713709861,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.3673167703161792,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.4899897802526383,
+    "w_final": [
+      0.674201488494873,
+      0.41794198751449585
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.4601459876969773,
+    "w_final": [
+      0.6126444339752197,
+      0.4817904829978943
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 0,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.4362101395773389,
+    "w_final": [
+      0.579698383808136,
+      0.5046665072441101
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.8538517658695066,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.8512766025178062,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.6819464184877825,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.9215408670356506,
+    "w_final": [
+      0.6747485995292664,
+      0.46623778343200684
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.9278167167279945,
+    "w_final": [
+      0.48477602005004883,
+      0.6729182004928589
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 1,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.9086495798538679,
+    "w_final": [
+      0.6588619351387024,
+      0.49656224250793457
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 0,
+    "mcc": 0.7429653220733919,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 1,
+    "mcc": 0.9061779464825324,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "identity",
+    "enc_seed": 2,
+    "mcc": 0.6084744711178187,
+    "w_final": null
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 0,
+    "mcc": 0.8145363865169244,
+    "w_final": [
+      0.5977335572242737,
+      0.46938273310661316
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 1,
+    "mcc": 0.5643569799077781,
+    "w_final": [
+      0.49126872420310974,
+      0.308089017868042
+    ]
+  },
+  {
+    "family": "deep_gelu",
+    "mix_seed": 2,
+    "predictor": "diagonal",
+    "enc_seed": 2,
+    "mcc": 0.5802913444827736,
+    "w_final": [
+      0.3317720293998718,
+      0.4647650420665741
+    ]
+  }
+]

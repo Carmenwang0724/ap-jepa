@@ -1,0 +1,1474 @@
+{
+  "walker": {
+    "factors": {
+      "rootz": {
+        "lambda": 0.006646,
+        "oscillatory": true,
+        "rho_at_1": 0.9978
+      },
+      "rooty": {
+        "lambda": 0.035115,
+        "oscillatory": true,
+        "rho_at_1": 0.9914
+      },
+      "right_hip": {
+        "lambda": 0.061444,
+        "oscillatory": true,
+        "rho_at_1": 0.9882
+      },
+      "left_hip": {
+        "lambda": 0.061951,
+        "oscillatory": false,
+        "rho_at_1": 0.9882
+      },
+      "rootx_vel": {
+        "lambda": 0.250326,
+        "oscillatory": true,
+        "rho_at_1": 0.858
+      },
+      "rooty_vel": {
+        "lambda": 0.383333,
+        "oscillatory": false,
+        "rho_at_1": 0.7733
+      }
+    },
+    "pairs": [
+      {
+        "slow": "rootz",
+        "fast": "rooty",
+        "vis": "pos-pos",
+        "lam_slow": 0.006646,
+        "lam_fast": 0.035115,
+        "ratio": 5.283,
+        "ratio_ci": [
+          3.62,
+          7.142
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 58.5,
+        "delta_best": 47,
+        "rho_slow_b": 0.753,
+        "rho_fast_b": 0.202,
+        "gap_best": 0.551,
+        "N_needed": 64,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootz",
+        "fast": "right_hip",
+        "vis": "pos-pos",
+        "lam_slow": 0.006646,
+        "lam_fast": 0.061444,
+        "ratio": 9.245,
+        "ratio_ci": [
+          7.222,
+          11.104
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 40.6,
+        "delta_best": 24,
+        "rho_slow_b": 0.88,
+        "rho_fast_b": 0.2,
+        "gap_best": 0.679,
+        "N_needed": 20,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootz",
+        "fast": "left_hip",
+        "vis": "pos-pos",
+        "lam_slow": 0.006646,
+        "lam_fast": 0.061951,
+        "ratio": 9.321,
+        "ratio_ci": [
+          7.4,
+          11.29
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 40.4,
+        "delta_best": 22,
+        "rho_slow_b": 0.891,
+        "rho_fast_b": 0.216,
+        "gap_best": 0.675,
+        "N_needed": 18,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootz",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.006646,
+        "lam_fast": 0.250326,
+        "ratio": 37.664,
+        "ratio_ci": [
+          31.076,
+          44.957
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 14.9,
+        "delta_best": null,
+        "rho_slow_b": null,
+        "rho_fast_b": null,
+        "gap_best": null,
+        "N_needed": null,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootz",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.006646,
+        "lam_fast": 0.383333,
+        "ratio": 57.676,
+        "ratio_ci": [
+          46.638,
+          69.484
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 10.8,
+        "delta_best": null,
+        "rho_slow_b": null,
+        "rho_fast_b": null,
+        "gap_best": null,
+        "N_needed": null,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "right_hip",
+        "vis": "pos-pos",
+        "lam_slow": 0.035115,
+        "lam_fast": 0.061444,
+        "ratio": 1.75,
+        "ratio_ci": [
+          1.367,
+          2.342
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 21.3,
+        "delta_best": 24,
+        "rho_slow_b": 0.424,
+        "rho_fast_b": 0.2,
+        "gap_best": 0.224,
+        "N_needed": 917,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "left_hip",
+        "vis": "pos-pos",
+        "lam_slow": 0.035115,
+        "lam_fast": 0.061951,
+        "ratio": 1.764,
+        "ratio_ci": [
+          1.392,
+          2.398
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 21.2,
+        "delta_best": 22,
+        "rho_slow_b": 0.452,
+        "rho_fast_b": 0.216,
+        "gap_best": 0.236,
+        "N_needed": 769,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.035115,
+        "lam_fast": 0.250326,
+        "ratio": 7.129,
+        "ratio_ci": [
+          5.621,
+          9.568
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 9.1,
+        "delta_best": 5,
+        "rho_slow_b": 0.869,
+        "rho_fast_b": 0.212,
+        "gap_best": 0.657,
+        "N_needed": 23,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.035115,
+        "lam_fast": 0.383333,
+        "ratio": 10.917,
+        "ratio_ci": [
+          8.836,
+          14.624
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 6.9,
+        "delta_best": 3,
+        "rho_slow_b": 0.94,
+        "rho_fast_b": 0.291,
+        "gap_best": 0.649,
+        "N_needed": 10,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "right_hip",
+        "fast": "left_hip",
+        "vis": "pos-pos",
+        "lam_slow": 0.061444,
+        "lam_fast": 0.061951,
+        "ratio": 1.008,
+        "ratio_ci": [
+          0.914,
+          1.121
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 16.2,
+        "delta_best": 22,
+        "rho_slow_b": 0.234,
+        "rho_fast_b": 0.216,
+        "gap_best": 0.018,
+        "N_needed": 188439,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "right_hip",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.061444,
+        "lam_fast": 0.250326,
+        "ratio": 4.074,
+        "ratio_ci": [
+          3.648,
+          4.589
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 7.4,
+        "delta_best": 5,
+        "rho_slow_b": 0.815,
+        "rho_fast_b": 0.212,
+        "gap_best": 0.604,
+        "N_needed": 39,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "right_hip",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.061444,
+        "lam_fast": 0.383333,
+        "ratio": 6.239,
+        "ratio_ci": [
+          5.604,
+          7.126
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 5.7,
+        "delta_best": 3,
+        "rho_slow_b": 0.916,
+        "rho_fast_b": 0.291,
+        "gap_best": 0.625,
+        "N_needed": 15,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "left_hip",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.061951,
+        "lam_fast": 0.250326,
+        "ratio": 4.041,
+        "ratio_ci": [
+          3.589,
+          4.449
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 7.4,
+        "delta_best": 5,
+        "rho_slow_b": 0.815,
+        "rho_fast_b": 0.212,
+        "gap_best": 0.603,
+        "N_needed": 39,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "left_hip",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.061951,
+        "lam_fast": 0.383333,
+        "ratio": 6.188,
+        "ratio_ci": [
+          5.483,
+          6.928
+        ],
+        "regime": "dangerous",
+        "oscillatory": false,
+        "delta_star": 5.7,
+        "delta_best": 3,
+        "rho_slow_b": 0.916,
+        "rho_fast_b": 0.291,
+        "gap_best": 0.625,
+        "N_needed": 15,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootx_vel",
+        "fast": "rooty_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.250326,
+        "lam_fast": 0.383333,
+        "ratio": 1.531,
+        "ratio_ci": [
+          1.439,
+          1.627
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 3.2,
+        "delta_best": 3,
+        "rho_slow_b": 0.485,
+        "rho_fast_b": 0.291,
+        "gap_best": 0.194,
+        "N_needed": 966,
+        "WIN_PAIR": true
+      }
+    ],
+    "verdict": "PASS: best win-pair rootx_vel/rooty_vel gap=0.194 at delta=3 (N_needed=966)"
+  },
+  "reacher": {
+    "factors": {
+      "shoulder_cos": {
+        "lambda": 0.025939,
+        "oscillatory": false,
+        "rho_at_1": 0.9988
+      },
+      "shoulder_sin": {
+        "lambda": 0.023605,
+        "oscillatory": true,
+        "rho_at_1": 0.9989
+      },
+      "wrist": {
+        "lambda": 0.011886,
+        "oscillatory": true,
+        "rho_at_1": 0.9992
+      },
+      "shoulder_vel": {
+        "lambda": 0.068935,
+        "oscillatory": false,
+        "rho_at_1": 0.9831
+      },
+      "wrist_vel": {
+        "lambda": 0.100093,
+        "oscillatory": false,
+        "rho_at_1": 0.9473
+      }
+    },
+    "pairs": [
+      {
+        "slow": "shoulder_sin",
+        "fast": "shoulder_cos",
+        "vis": "pos-pos",
+        "lam_slow": 0.023605,
+        "lam_fast": 0.025939,
+        "ratio": 1.099,
+        "ratio_ci": [
+          0.972,
+          1.241
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 40.4,
+        "delta_best": 47,
+        "rho_slow_b": 0.27,
+        "rho_fast_b": 0.205,
+        "gap_best": 0.065,
+        "N_needed": 13718,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "wrist",
+        "fast": "shoulder_cos",
+        "vis": "pos-pos",
+        "lam_slow": 0.011886,
+        "lam_fast": 0.025939,
+        "ratio": 2.182,
+        "ratio_ci": [
+          1.838,
+          2.69
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 55.5,
+        "delta_best": 47,
+        "rho_slow_b": 0.632,
+        "rho_fast_b": 0.205,
+        "gap_best": 0.427,
+        "N_needed": 160,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "shoulder_cos",
+        "fast": "shoulder_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.025939,
+        "lam_fast": 0.068935,
+        "ratio": 2.658,
+        "ratio_ci": [
+          2.339,
+          3.043
+        ],
+        "regime": "dangerous",
+        "oscillatory": false,
+        "delta_star": 22.7,
+        "delta_best": 19,
+        "rho_slow_b": 0.708,
+        "rho_fast_b": 0.231,
+        "gap_best": 0.477,
+        "N_needed": 98,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "shoulder_cos",
+        "fast": "wrist_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.025939,
+        "lam_fast": 0.100093,
+        "ratio": 3.859,
+        "ratio_ci": [
+          3.441,
+          4.298
+        ],
+        "regime": "dangerous",
+        "oscillatory": false,
+        "delta_star": 18.2,
+        "delta_best": 15,
+        "rho_slow_b": 0.796,
+        "rho_fast_b": 0.209,
+        "gap_best": 0.587,
+        "N_needed": 46,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "wrist",
+        "fast": "shoulder_sin",
+        "vis": "pos-pos",
+        "lam_slow": 0.011886,
+        "lam_fast": 0.023605,
+        "ratio": 1.986,
+        "ratio_ci": [
+          1.656,
+          2.47
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 58.5,
+        "delta_best": 53,
+        "rho_slow_b": 0.579,
+        "rho_fast_b": 0.201,
+        "gap_best": 0.378,
+        "N_needed": 234,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "shoulder_sin",
+        "fast": "shoulder_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.023605,
+        "lam_fast": 0.068935,
+        "ratio": 2.92,
+        "ratio_ci": [
+          2.511,
+          3.421
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 23.6,
+        "delta_best": 20,
+        "rho_slow_b": 0.722,
+        "rho_fast_b": 0.209,
+        "gap_best": 0.513,
+        "N_needed": 83,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "shoulder_sin",
+        "fast": "wrist_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.023605,
+        "lam_fast": 0.100093,
+        "ratio": 4.24,
+        "ratio_ci": [
+          3.818,
+          4.758
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 18.9,
+        "delta_best": 15,
+        "rho_slow_b": 0.82,
+        "rho_fast_b": 0.209,
+        "gap_best": 0.611,
+        "N_needed": 38,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "wrist",
+        "fast": "shoulder_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.011886,
+        "lam_fast": 0.068935,
+        "ratio": 5.8,
+        "ratio_ci": [
+          4.829,
+          7.136
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 30.8,
+        "delta_best": 20,
+        "rho_slow_b": 0.878,
+        "rho_fast_b": 0.209,
+        "gap_best": 0.669,
+        "N_needed": 21,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "wrist",
+        "fast": "wrist_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.011886,
+        "lam_fast": 0.100093,
+        "ratio": 8.421,
+        "ratio_ci": [
+          6.774,
+          10.546
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 24.2,
+        "delta_best": 15,
+        "rho_slow_b": 0.921,
+        "rho_fast_b": 0.209,
+        "gap_best": 0.712,
+        "N_needed": 12,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "shoulder_vel",
+        "fast": "wrist_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.068935,
+        "lam_fast": 0.100093,
+        "ratio": 1.452,
+        "ratio_ci": [
+          1.311,
+          1.622
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 12.0,
+        "delta_best": 7,
+        "rho_slow_b": 0.686,
+        "rho_fast_b": 0.504,
+        "gap_best": 0.182,
+        "N_needed": 469,
+        "WIN_PAIR": true
+      }
+    ],
+    "verdict": "PASS: best win-pair shoulder_vel/wrist_vel gap=0.182 at delta=7 (N_needed=469)"
+  },
+  "cartpole": {
+    "factors": {
+      "cart": {
+        "lambda": 0.008775,
+        "oscillatory": true,
+        "rho_at_1": 0.9994
+      },
+      "pole_cos": {
+        "lambda": 0.038403,
+        "oscillatory": true,
+        "rho_at_1": 0.9978
+      },
+      "pole_sin": {
+        "lambda": 0.034588,
+        "oscillatory": true,
+        "rho_at_1": 0.9987
+      },
+      "cart_vel": {
+        "lambda": 0.019453,
+        "oscillatory": true,
+        "rho_at_1": 0.9982
+      },
+      "pole_vel": {
+        "lambda": 0.017265,
+        "oscillatory": true,
+        "rho_at_1": 0.9992
+      }
+    },
+    "pairs": [
+      {
+        "slow": "cart",
+        "fast": "pole_cos",
+        "vis": "pos-pos",
+        "lam_slow": 0.008775,
+        "lam_fast": 0.038403,
+        "ratio": 4.377,
+        "ratio_ci": [
+          3.744,
+          4.888
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 49.8,
+        "delta_best": 26,
+        "rho_slow_b": 0.919,
+        "rho_fast_b": 0.232,
+        "gap_best": 0.687,
+        "N_needed": 13,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "cart",
+        "fast": "pole_sin",
+        "vis": "pos-pos",
+        "lam_slow": 0.008775,
+        "lam_fast": 0.034588,
+        "ratio": 3.942,
+        "ratio_ci": [
+          3.375,
+          4.593
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 53.1,
+        "delta_best": 30,
+        "rho_slow_b": 0.897,
+        "rho_fast_b": 0.222,
+        "gap_best": 0.675,
+        "N_needed": 17,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "cart",
+        "fast": "cart_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.008775,
+        "lam_fast": 0.019453,
+        "ratio": 2.217,
+        "ratio_ci": [
+          2.019,
+          2.457
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 74.6,
+        "delta_best": 68,
+        "rho_slow_b": 0.627,
+        "rho_fast_b": 0.205,
+        "gap_best": 0.421,
+        "N_needed": 167,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "cart",
+        "fast": "pole_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.008775,
+        "lam_fast": 0.017265,
+        "ratio": 1.968,
+        "ratio_ci": [
+          1.592,
+          2.303
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 79.7,
+        "delta_best": 62,
+        "rho_slow_b": 0.674,
+        "rho_fast_b": 0.211,
+        "gap_best": 0.463,
+        "N_needed": 119,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "pole_sin",
+        "fast": "pole_cos",
+        "vis": "pos-pos",
+        "lam_slow": 0.034588,
+        "lam_fast": 0.038403,
+        "ratio": 1.11,
+        "ratio_ci": [
+          1.017,
+          1.197
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 27.4,
+        "delta_best": 26,
+        "rho_slow_b": 0.332,
+        "rho_fast_b": 0.232,
+        "gap_best": 0.1,
+        "N_needed": 5158,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "cart_vel",
+        "fast": "pole_cos",
+        "vis": "vel-pos",
+        "lam_slow": 0.019453,
+        "lam_fast": 0.038403,
+        "ratio": 1.974,
+        "ratio_ci": [
+          1.712,
+          2.212
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 35.9,
+        "delta_best": 26,
+        "rho_slow_b": 0.657,
+        "rho_fast_b": 0.232,
+        "gap_best": 0.425,
+        "N_needed": 145,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "pole_vel",
+        "fast": "pole_cos",
+        "vis": "vel-pos",
+        "lam_slow": 0.017265,
+        "lam_fast": 0.038403,
+        "ratio": 2.224,
+        "ratio_ci": [
+          1.86,
+          2.751
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 37.8,
+        "delta_best": 26,
+        "rho_slow_b": 0.758,
+        "rho_fast_b": 0.232,
+        "gap_best": 0.526,
+        "N_needed": 67,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "cart_vel",
+        "fast": "pole_sin",
+        "vis": "vel-pos",
+        "lam_slow": 0.019453,
+        "lam_fast": 0.034588,
+        "ratio": 1.778,
+        "ratio_ci": [
+          1.536,
+          2.079
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 38.0,
+        "delta_best": 30,
+        "rho_slow_b": 0.601,
+        "rho_fast_b": 0.222,
+        "gap_best": 0.379,
+        "N_needed": 215,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "pole_vel",
+        "fast": "pole_sin",
+        "vis": "vel-pos",
+        "lam_slow": 0.017265,
+        "lam_fast": 0.034588,
+        "ratio": 2.003,
+        "ratio_ci": [
+          1.623,
+          2.634
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 40.1,
+        "delta_best": 30,
+        "rho_slow_b": 0.699,
+        "rho_fast_b": 0.222,
+        "gap_best": 0.477,
+        "N_needed": 103,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "pole_vel",
+        "fast": "cart_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.017265,
+        "lam_fast": 0.019453,
+        "ratio": 1.127,
+        "ratio_ci": [
+          0.971,
+          1.357
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 54.5,
+        "delta_best": 26,
+        "rho_slow_b": 0.758,
+        "rho_fast_b": 0.657,
+        "gap_best": 0.101,
+        "N_needed": 815,
+        "WIN_PAIR": true
+      }
+    ],
+    "verdict": "PASS: best win-pair pole_vel/cart_vel gap=0.101 at delta=26 (N_needed=815)"
+  },
+  "point_mass": {
+    "factors": {
+      "x": {
+        "lambda": 0.007209,
+        "oscillatory": true,
+        "rho_at_1": 0.9989
+      },
+      "y": {
+        "lambda": 0.007309,
+        "oscillatory": true,
+        "rho_at_1": 0.9986
+      },
+      "vx": {
+        "lambda": 0.040418,
+        "oscillatory": false,
+        "rho_at_1": 0.9954
+      },
+      "vy": {
+        "lambda": 0.040724,
+        "oscillatory": false,
+        "rho_at_1": 0.9951
+      }
+    },
+    "pairs": [
+      {
+        "slow": "x",
+        "fast": "y",
+        "vis": "pos-pos",
+        "lam_slow": 0.007209,
+        "lam_fast": 0.007309,
+        "ratio": 1.014,
+        "ratio_ci": [
+          0.764,
+          1.305
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 137.8,
+        "delta_best": 69,
+        "rho_slow_b": 0.681,
+        "rho_fast_b": 0.661,
+        "gap_best": 0.02,
+        "N_needed": 28356,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "x",
+        "fast": "vx",
+        "vis": "pos-vel",
+        "lam_slow": 0.007209,
+        "lam_fast": 0.040418,
+        "ratio": 5.607,
+        "ratio_ci": [
+          4.57,
+          6.548
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 51.9,
+        "delta_best": 33,
+        "rho_slow_b": 0.879,
+        "rho_fast_b": 0.21,
+        "gap_best": 0.669,
+        "N_needed": 21,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "x",
+        "fast": "vy",
+        "vis": "pos-vel",
+        "lam_slow": 0.007209,
+        "lam_fast": 0.040724,
+        "ratio": 5.649,
+        "ratio_ci": [
+          4.844,
+          6.739
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 51.7,
+        "delta_best": 33,
+        "rho_slow_b": 0.879,
+        "rho_fast_b": 0.204,
+        "gap_best": 0.675,
+        "N_needed": 21,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "y",
+        "fast": "vx",
+        "vis": "pos-vel",
+        "lam_slow": 0.007309,
+        "lam_fast": 0.040418,
+        "ratio": 5.53,
+        "ratio_ci": [
+          4.464,
+          6.885
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 51.7,
+        "delta_best": 33,
+        "rho_slow_b": 0.868,
+        "rho_fast_b": 0.21,
+        "gap_best": 0.658,
+        "N_needed": 24,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "y",
+        "fast": "vy",
+        "vis": "pos-vel",
+        "lam_slow": 0.007309,
+        "lam_fast": 0.040724,
+        "ratio": 5.572,
+        "ratio_ci": [
+          4.528,
+          7.127
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 51.4,
+        "delta_best": 33,
+        "rho_slow_b": 0.868,
+        "rho_fast_b": 0.204,
+        "gap_best": 0.664,
+        "N_needed": 23,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "vx",
+        "fast": "vy",
+        "vis": "vel-vel",
+        "lam_slow": 0.040418,
+        "lam_fast": 0.040724,
+        "ratio": 1.008,
+        "ratio_ci": [
+          0.926,
+          1.141
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 24.6,
+        "delta_best": 24,
+        "rho_slow_b": 0.363,
+        "rho_fast_b": 0.354,
+        "gap_best": 0.01,
+        "N_needed": 454389,
+        "WIN_PAIR": false
+      }
+    ],
+    "verdict": "FAIL: no pre-registered win pair"
+  },
+  "cheetah": {
+    "factors": {
+      "rootz": {
+        "lambda": 0.055757,
+        "oscillatory": false,
+        "rho_at_1": 0.9955
+      },
+      "rooty": {
+        "lambda": 0.065931,
+        "oscillatory": false,
+        "rho_at_1": 0.9939
+      },
+      "bthigh": {
+        "lambda": 0.084393,
+        "oscillatory": false,
+        "rho_at_1": 0.9901
+      },
+      "fthigh": {
+        "lambda": 0.088388,
+        "oscillatory": false,
+        "rho_at_1": 0.9879
+      },
+      "rootx_vel": {
+        "lambda": 0.090086,
+        "oscillatory": false,
+        "rho_at_1": 0.9744
+      },
+      "rooty_vel": {
+        "lambda": 0.144643,
+        "oscillatory": true,
+        "rho_at_1": 0.966
+      },
+      "bthigh_vel": {
+        "lambda": 0.215835,
+        "oscillatory": true,
+        "rho_at_1": 0.9417
+      }
+    },
+    "pairs": [
+      {
+        "slow": "rootz",
+        "fast": "rooty",
+        "vis": "pos-pos",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.065931,
+        "ratio": 1.182,
+        "ratio_ci": [
+          1.163,
+          1.33
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 16.5,
+        "delta_best": 15,
+        "rho_slow_b": 0.409,
+        "rho_fast_b": 0.249,
+        "gap_best": 0.16,
+        "N_needed": 1743,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rootz",
+        "fast": "bthigh",
+        "vis": "pos-pos",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.084393,
+        "ratio": 1.514,
+        "ratio_ci": [
+          1.398,
+          1.625
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 14.5,
+        "delta_best": 11,
+        "rho_slow_b": 0.619,
+        "rho_fast_b": 0.381,
+        "gap_best": 0.238,
+        "N_needed": 416,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rootz",
+        "fast": "fthigh",
+        "vis": "pos-pos",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.088388,
+        "ratio": 1.585,
+        "ratio_ci": [
+          1.501,
+          1.75
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 14.1,
+        "delta_best": 11,
+        "rho_slow_b": 0.619,
+        "rho_fast_b": 0.33,
+        "gap_best": 0.289,
+        "N_needed": 305,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rootz",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.090086,
+        "ratio": 1.616,
+        "ratio_ci": [
+          1.428,
+          1.838
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 14.0,
+        "delta_best": 9,
+        "rho_slow_b": 0.723,
+        "rho_fast_b": 0.439,
+        "gap_best": 0.284,
+        "N_needed": 192,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rootz",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.144643,
+        "ratio": 2.594,
+        "ratio_ci": [
+          2.406,
+          2.822
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 10.7,
+        "delta_best": 7,
+        "rho_slow_b": 0.819,
+        "rho_fast_b": 0.272,
+        "gap_best": 0.548,
+        "N_needed": 43,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootz",
+        "fast": "bthigh_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.055757,
+        "lam_fast": 0.215835,
+        "ratio": 3.871,
+        "ratio_ci": [
+          3.028,
+          4.074
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 8.5,
+        "delta_best": 5,
+        "rho_slow_b": 0.901,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.646,
+        "N_needed": 17,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "bthigh",
+        "vis": "pos-pos",
+        "lam_slow": 0.065931,
+        "lam_fast": 0.084393,
+        "ratio": 1.28,
+        "ratio_ci": [
+          1.095,
+          1.331
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 13.4,
+        "delta_best": 9,
+        "rho_slow_b": 0.613,
+        "rho_fast_b": 0.502,
+        "gap_best": 0.111,
+        "N_needed": 1562,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rooty",
+        "fast": "fthigh",
+        "vis": "pos-pos",
+        "lam_slow": 0.065931,
+        "lam_fast": 0.088388,
+        "ratio": 1.341,
+        "ratio_ci": [
+          1.187,
+          1.433
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 13.1,
+        "delta_best": 10,
+        "rho_slow_b": 0.547,
+        "rho_fast_b": 0.39,
+        "gap_best": 0.157,
+        "N_needed": 1116,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rooty",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.065931,
+        "lam_fast": 0.090086,
+        "ratio": 1.366,
+        "ratio_ci": [
+          1.135,
+          1.502
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 12.9,
+        "delta_best": 7,
+        "rho_slow_b": 0.742,
+        "rho_fast_b": 0.556,
+        "gap_best": 0.186,
+        "N_needed": 331,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rooty",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.065931,
+        "lam_fast": 0.144643,
+        "ratio": 2.194,
+        "ratio_ci": [
+          1.943,
+          2.297
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 10.0,
+        "delta_best": 7,
+        "rho_slow_b": 0.742,
+        "rho_fast_b": 0.272,
+        "gap_best": 0.471,
+        "N_needed": 84,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty",
+        "fast": "bthigh_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.065931,
+        "lam_fast": 0.215835,
+        "ratio": 3.274,
+        "ratio_ci": [
+          2.368,
+          3.356
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 7.9,
+        "delta_best": 5,
+        "rho_slow_b": 0.858,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.602,
+        "N_needed": 29,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "bthigh",
+        "fast": "fthigh",
+        "vis": "pos-pos",
+        "lam_slow": 0.084393,
+        "lam_fast": 0.088388,
+        "ratio": 1.047,
+        "ratio_ci": [
+          1.003,
+          1.152
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 11.6,
+        "delta_best": 13,
+        "rho_slow_b": 0.287,
+        "rho_fast_b": 0.233,
+        "gap_best": 0.054,
+        "N_needed": 18650,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "bthigh",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.084393,
+        "lam_fast": 0.090086,
+        "ratio": 1.067,
+        "ratio_ci": [
+          0.968,
+          1.222
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 11.5,
+        "delta_best": 6,
+        "rho_slow_b": 0.717,
+        "rho_fast_b": 0.627,
+        "gap_best": 0.091,
+        "N_needed": 1281,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "bthigh",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.084393,
+        "lam_fast": 0.144643,
+        "ratio": 1.714,
+        "ratio_ci": [
+          1.602,
+          1.888
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 8.9,
+        "delta_best": 7,
+        "rho_slow_b": 0.643,
+        "rho_fast_b": 0.272,
+        "gap_best": 0.372,
+        "N_needed": 187,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "bthigh",
+        "fast": "bthigh_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.084393,
+        "lam_fast": 0.215835,
+        "ratio": 2.557,
+        "ratio_ci": [
+          2.012,
+          2.724
+        ],
+        "regime": "dangerous",
+        "oscillatory": true,
+        "delta_star": 7.1,
+        "delta_best": 5,
+        "rho_slow_b": 0.79,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.535,
+        "N_needed": 54,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "fthigh",
+        "fast": "rootx_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.088388,
+        "lam_fast": 0.090086,
+        "ratio": 1.019,
+        "ratio_ci": [
+          0.873,
+          1.15
+        ],
+        "regime": "safe",
+        "oscillatory": false,
+        "delta_star": 11.2,
+        "delta_best": 5,
+        "rho_slow_b": 0.762,
+        "rho_fast_b": 0.703,
+        "gap_best": 0.059,
+        "N_needed": 2041,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "fthigh",
+        "fast": "rooty_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.088388,
+        "lam_fast": 0.144643,
+        "ratio": 1.636,
+        "ratio_ci": [
+          1.47,
+          1.776
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 8.8,
+        "delta_best": 7,
+        "rho_slow_b": 0.604,
+        "rho_fast_b": 0.272,
+        "gap_best": 0.333,
+        "N_needed": 260,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "fthigh",
+        "fast": "bthigh_vel",
+        "vis": "pos-vel",
+        "lam_slow": 0.088388,
+        "lam_fast": 0.215835,
+        "ratio": 2.442,
+        "ratio_ci": [
+          1.866,
+          2.533
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 7.0,
+        "delta_best": 5,
+        "rho_slow_b": 0.762,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.507,
+        "N_needed": 69,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rootx_vel",
+        "fast": "rooty_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.090086,
+        "lam_fast": 0.144643,
+        "ratio": 1.606,
+        "ratio_ci": [
+          1.429,
+          1.842
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 8.7,
+        "delta_best": 7,
+        "rho_slow_b": 0.556,
+        "rho_fast_b": 0.272,
+        "gap_best": 0.285,
+        "N_needed": 398,
+        "WIN_PAIR": true
+      },
+      {
+        "slow": "rootx_vel",
+        "fast": "bthigh_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.090086,
+        "lam_fast": 0.215835,
+        "ratio": 2.396,
+        "ratio_ci": [
+          1.751,
+          2.685
+        ],
+        "regime": "boundary",
+        "oscillatory": true,
+        "delta_star": 6.9,
+        "delta_best": 5,
+        "rho_slow_b": 0.703,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.448,
+        "N_needed": 110,
+        "WIN_PAIR": false
+      },
+      {
+        "slow": "rooty_vel",
+        "fast": "bthigh_vel",
+        "vis": "vel-vel",
+        "lam_slow": 0.144643,
+        "lam_fast": 0.215835,
+        "ratio": 1.492,
+        "ratio_ci": [
+          1.139,
+          1.572
+        ],
+        "regime": "safe",
+        "oscillatory": true,
+        "delta_star": 5.6,
+        "delta_best": 5,
+        "rho_slow_b": 0.538,
+        "rho_fast_b": 0.255,
+        "gap_best": 0.283,
+        "N_needed": 431,
+        "WIN_PAIR": true
+      }
+    ],
+    "verdict": "PASS: best win-pair bthigh/rooty_vel gap=0.372 at delta=7 (N_needed=187)"
+  }
+}

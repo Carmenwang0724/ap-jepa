@@ -1,0 +1,50 @@
+# Job list template for scripts/run_queue.sh
+#
+#   one line = one shell command = one run pinned to one GPU
+#   blank lines and # comments are ignored
+#   run_queue.sh sets CUDA_VISIBLE_DEVICES itself, do NOT set it here
+#
+# GRANULARITY MATTERS. The queue parallelises at line granularity, so each line
+# should be ONE (cell, predictor, seed, lambda) model, not a whole internal sweep.
+# run_reacher.py currently takes seeds and lambdas from the YAML and loops over
+# them in-process, which would leave 7 of the 8 cards idle. Adding --seed and
+# --lamb CLI overrides is the first change to make; see the README.
+#
+# Generate a real list instead of editing by hand:
+#   python scripts/gen_jobs.py --cell I  --seeds 10 > jobs_cellI.txt
+#   AP_DRY_RUN=1 ./scripts/run_queue.sh jobs_cellI.txt
+
+# ---------------------------------------------------------------------------
+# Cell-I: anisotropic-OU puppet, n=2 raw angles, safe pair rho=(0.70, 0.50)
+# The cleanest head to head: Klindt's OU condition with per-dim rho, one variable
+# changed (the predictor). 10 seeds x 2 predictors on the SIGReg arm,
+# 5 seeds x 2 on the whitening arm = 30 runs.
+# ---------------------------------------------------------------------------
+
+cd third_party/lejepa-id/experiments && python run_reacher.py --config configs/reacher_diag.yaml --data_dir $AP_DATA/ou/rho=0.70,0.50 --predictor identity --reg sigreg --seed 0 --lamb 1e-2
+cd third_party/lejepa-id/experiments && python run_reacher.py --config configs/reacher_diag.yaml --data_dir $AP_DATA/ou/rho=0.70,0.50 --predictor diagonal --reg sigreg --seed 0 --lamb 1e-2
+cd third_party/lejepa-id/experiments && python run_reacher.py --config configs/reacher_diag.yaml --data_dir $AP_DATA/ou/rho=0.70,0.50 --predictor identity --reg sigreg --seed 1 --lamb 1e-2
+cd third_party/lejepa-id/experiments && python run_reacher.py --config configs/reacher_diag.yaml --data_dir $AP_DATA/ou/rho=0.70,0.50 --predictor diagonal --reg sigreg --seed 1 --lamb 1e-2
+# ... seeds 2..9, then the whitening arm with --reg whitening for seeds 0..4
+
+# ---------------------------------------------------------------------------
+# Cell-II: Reacher trajectory position frame, n=3 {wrist, sh_cos, sh_sin},
+# delta=56, whitening only, id vs diag, 10 seeds = 20 runs.
+# BOUNDARY REGIME: --monitor-he2 and --max-steps are MANDATORY here, not optional.
+# The escape time estimate is ~66k steps, so cap well below it.
+
+# ---------------------------------------------------------------------------
+
+# cd experiments/pixel && python train_cell.py --cell II --data_dir $AP_DATA/traj/delta=56 \
+#     --predictor {identity,diagonal} --seed {0..9} --reg whitening \
+#     --monitor-he2 --max-steps 30000
+
+# ---------------------------------------------------------------------------
+# Cell-III: Cheetah position quad {rootz, rooty, bthigh, fthigh}, n=4, delta=11,
+# whitening only, id vs diag, 10 seeds = 20 runs. Also boundary regime.
+# {bthigh, fthigh} ratio 1.047 is a near tie: evaluate that pair as a subspace.
+# ---------------------------------------------------------------------------
+
+# cd experiments/pixel && python train_cell.py --cell III --data_dir $AP_DATA/cheetah/traj/delta=11 \
+#     --predictor {identity,diagonal} --seed {0..9} --reg whitening \
+#     --monitor-he2 --max-steps 30000

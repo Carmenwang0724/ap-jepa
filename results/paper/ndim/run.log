@@ -1,0 +1,36 @@
+[ 1/24] n=2 identity seed=0 | MCC=0.891 per_axis=[0.88, 0.9] w=None (64s)
+[ 2/24] n=2 identity seed=1 | MCC=0.730 per_axis=[0.73, 0.74] w=None (29s)
+[ 3/24] n=2 identity seed=2 | MCC=0.963 per_axis=[0.96, 0.97] w=None (32s)
+[ 4/24] n=2 diagonal seed=0 | MCC=0.973 per_axis=[0.96, 0.98] w=[0.471, 0.687] (33s)
+[ 5/24] n=2 diagonal seed=1 | MCC=0.971 per_axis=[0.98, 0.96] w=[0.683, 0.474] (31s)
+[ 6/24] n=2 diagonal seed=2 | MCC=0.974 per_axis=[0.96, 0.98] w=[0.465, 0.703] (39s)
+[ 7/24] n=3 identity seed=0 | MCC=0.851 per_axis=[0.78, 0.96, 0.81] w=None (30s)
+[ 8/24] n=3 identity seed=1 | MCC=0.745 per_axis=[0.74, 0.74, 0.75] w=None (34s)
+[ 9/24] n=3 identity seed=2 | MCC=0.787 per_axis=[0.84, 0.78, 0.74] w=None (48s)
+[10/24] n=3 diagonal seed=0 | MCC=0.912 per_axis=[0.88, 0.97, 0.88] w=[0.657, 0.483, 0.606] (51s)
+[11/24] n=3 diagonal seed=1 | MCC=0.812 per_axis=[0.75, 0.93, 0.76] w=[0.633, 0.494, 0.632] (51s)
+[12/24] n=3 diagonal seed=2 | MCC=0.880 per_axis=[0.97, 0.84, 0.84] w=[0.447, 0.665, 0.604] (63s)
+[13/24] n=4 identity seed=0 | MCC=0.933 per_axis=[0.93, 0.92, 0.93, 0.95] w=None (71s)
+[14/24] n=4 identity seed=1 | MCC=0.852 per_axis=[0.89, 0.77, 0.91, 0.84] w=None (54s)
+[15/24] n=4 identity seed=2 | MCC=0.770 per_axis=[0.87, 0.86, 0.68, 0.68] w=None (47s)
+[16/24] n=4 diagonal seed=0 | MCC=0.597 per_axis=[0.83, 0.73, 0.64, 0.19] w=[0.436, 0.645, 0.634, 0.345] (52s)
+[17/24] n=4 diagonal seed=1 | MCC=0.939 per_axis=[0.93, 0.93, 0.94, 0.95] w=[0.571, 0.669, 0.623, 0.483] (67s)
+[18/24] n=4 diagonal seed=2 | MCC=0.821 per_axis=[0.91, 0.92, 0.73, 0.72] w=[0.585, 0.487, 0.646, 0.639] (54s)
+[19/24] n=5 identity seed=0 | MCC=0.700 per_axis=[0.67, 0.67, 0.68, 0.62, 0.85] w=None (41s)
+[20/24] n=5 identity seed=1 | MCC=0.711 per_axis=[0.72, 0.68, 0.69, 0.64, 0.81] w=None (42s)
+[21/24] n=5 identity seed=2 | MCC=0.653 per_axis=[0.0, 0.8, 0.88, 0.75, 0.82] w=None (40s)
+[22/24] n=5 diagonal seed=0 | MCC=0.742 per_axis=[0.68, 0.78, 0.68, 0.75, 0.81] w=[0.552, 0.523, 0.573, 0.631, 0.616] (41s)
+[23/24] n=5 diagonal seed=1 | MCC=0.729 per_axis=[0.74, 0.67, 0.67, 0.73, 0.83] w=[0.635, 0.533, 0.518, 0.657, 0.55] (34s)
+[24/24] n=5 diagonal seed=2 | MCC=0.674 per_axis=[0.01, 0.85, 0.88, 0.81, 0.83] w=[0.384, 0.568, 0.677, 0.539, 0.626] (32s)
+
+=== summary (mean MCC over seeds) ===
+  n=2 identity: MCC=0.861 +/- 0.097
+  n=2 diagonal: MCC=0.973 +/- 0.001
+  n=3 identity: MCC=0.794 +/- 0.044
+  n=3 diagonal: MCC=0.868 +/- 0.042
+  n=4 identity: MCC=0.852 +/- 0.067
+  n=4 diagonal: MCC=0.786 +/- 0.142
+  n=5 identity: MCC=0.688 +/- 0.025
+  n=5 diagonal: MCC=0.715 +/- 0.029
+
+Saved -> /Users/Admin/JEPA/results/paper/ndim/ndim_results.json

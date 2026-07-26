@@ -1,0 +1,30 @@
+# AP-JEPA dependencies.
+#
+# IMPORTANT: install torch FIRST, from the index that matches the GPU box's
+# CUDA driver. Do not let pip resolve torch from this file, because the default
+# PyPI wheel may not match the cluster's CUDA version.
+#
+#   nvidia-smi                       # read "CUDA Version" in the header
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+#
+# Then:
+#   pip install -r requirements.txt
+
+torch>=2.5            # see note above; installed separately on the GPU box
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3
+matplotlib>=3.8
+pandas>=2.0
+pyyaml>=6.0
+tqdm>=4.66
+
+# MuJoCo / DeepMind Control. Needed by:
+#   third_party/lejepa-id/experiments/prerender.py   (pixel rendering)
+#   experiments/paper/step0_spectrum.py              (state trajectories only)
+# On a headless Linux node set MUJOCO_GL=egl. On macOS set MUJOCO_GL=glfw.
+mujoco>=3.1
+dm_control>=1.0.20
+
+# LeWM Two-Room datasets (experiments/lewm_tworoom, experiments/paper/exp_realdyn.py)
+h5py>=3.10

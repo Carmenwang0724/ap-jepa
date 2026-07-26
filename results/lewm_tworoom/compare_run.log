@@ -1,0 +1,126 @@
+train eps=200 windows=14644 | eval eps=50
+eval frames: 2500
+
+=== condition K=1 (seed 42) ===
+02:22:27 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+  step    0 loss=0.7128 pred=0.1355 sig=6.4150 (3.6s/step)
+  step 2: non-finite loss, skipping batch
+  step 10: non-finite loss, skipping batch
+  step 14: non-finite loss, skipping batch
+  step 16: non-finite loss, skipping batch
+  step 18: non-finite loss, skipping batch
+  step   20 loss=0.5972 pred=0.0624 sig=5.9424 (6.1s/step)
+  step 21: non-finite loss, skipping batch
+  step 23: non-finite loss, skipping batch
+  step 26: non-finite loss, skipping batch
+  step 28: non-finite loss, skipping batch
+  step 29: non-finite loss, skipping batch
+  step 32: non-finite loss, skipping batch
+  step   40 loss=0.5409 pred=0.0532 sig=5.4189 (6.5s/step)
+  step 41: non-finite loss, skipping batch
+  step 47: non-finite loss, skipping batch
+  step 57: non-finite loss, skipping batch
+  step 58: non-finite loss, skipping batch
+  step   60 loss=0.4661 pred=0.1346 sig=3.6839 (21.2s/step)
+  step 65: non-finite loss, skipping batch
+  step 73: non-finite loss, skipping batch
+  step 75: non-finite loss, skipping batch
+  step   80 loss=0.4448 pred=0.0933 sig=3.9056 (16.6s/step)
+  step 84: non-finite loss, skipping batch
+  step 85: non-finite loss, skipping batch
+  step 92: non-finite loss, skipping batch
+  step 96: non-finite loss, skipping batch
+  step 100: non-finite loss, skipping batch
+  step 101: non-finite loss, skipping batch
+  step 102: non-finite loss, skipping batch
+  step 106: non-finite loss, skipping batch
+  step  120 loss=0.4229 pred=0.1147 sig=3.4248 (12.0s/step)
+  step 128: non-finite loss, skipping batch
+  step 131: non-finite loss, skipping batch
+  step 132: non-finite loss, skipping batch
+  step 135: non-finite loss, skipping batch
+  step  140 loss=0.3808 pred=0.1234 sig=2.8596 (10.7s/step)
+  step 142: non-finite loss, skipping batch
+  step 148: non-finite loss, skipping batch
+  step 156: non-finite loss, skipping batch
+  step  160 loss=0.3891 pred=0.0754 sig=3.4850 (9.8s/step)
+  step 161: non-finite loss, skipping batch
+  step 164: non-finite loss, skipping batch
+  step 171: non-finite loss, skipping batch
+  step 180: non-finite loss, skipping batch
+  step 189: non-finite loss, skipping batch
+  step  200 loss=0.3606 pred=0.1054 sig=2.8356 (8.4s/step)
+  step 203: non-finite loss, skipping batch
+  step 204: non-finite loss, skipping batch
+  step 218: non-finite loss, skipping batch
+  step  220 loss=0.3135 pred=0.0741 sig=2.6600 (8.0s/step)
+  step 236: non-finite loss, skipping batch
+  step 238: non-finite loss, skipping batch
+  step  240 loss=0.3126 pred=0.0832 sig=2.5483 (7.6s/step)
+  step  249 loss=0.3250 pred=0.0871 sig=2.6433 (7.4s/step)
+  [LeWM(K=1)] probe R2=0.8684 MCC=0.9320 | PR=1.86 erank=2.20 (encode+eval 35s)
+
+=== condition K=32 (seed 42) ===
+02:53:50 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+  step    0 loss=0.7130 pred=0.1355 sig=6.4172 (3.7s/step)
+  step 2: non-finite loss, skipping batch
+  step 10: non-finite loss, skipping batch
+  step 14: non-finite loss, skipping batch
+  step 16: non-finite loss, skipping batch
+  step 18: non-finite loss, skipping batch
+  step   20 loss=0.5655 pred=0.0897 sig=5.2869 (49.9s/step)
+  step 21: non-finite loss, skipping batch
+  step 23: non-finite loss, skipping batch
+  step 26: non-finite loss, skipping batch
+  step 28: non-finite loss, skipping batch
+  step 29: non-finite loss, skipping batch
+  step 32: non-finite loss, skipping batch
+  step   40 loss=0.4078 pred=0.1221 sig=3.1734 (75.8s/step)
+  step 41: non-finite loss, skipping batch
+  step 47: non-finite loss, skipping batch
+  step 57: non-finite loss, skipping batch
+  step 58: non-finite loss, skipping batch
+  step   60 loss=0.3426 pred=0.1536 sig=2.0998 (69.4s/step)
+  step 65: non-finite loss, skipping batch
+  step 73: non-finite loss, skipping batch
+  step 75: non-finite loss, skipping batch
+  step   80 loss=0.2992 pred=0.1064 sig=2.1421 (53.2s/step)
+  step 84: non-finite loss, skipping batch
+  step 85: non-finite loss, skipping batch
+  step 92: non-finite loss, skipping batch
+  step 96: non-finite loss, skipping batch
+  step 100: non-finite loss, skipping batch
+  step 101: non-finite loss, skipping batch
+  step 102: non-finite loss, skipping batch
+  step 106: non-finite loss, skipping batch
+  step  120 loss=0.3002 pred=0.1284 sig=1.9088 (36.7s/step)
+  step 128: non-finite loss, skipping batch
+  step 131: non-finite loss, skipping batch
+  step 132: non-finite loss, skipping batch
+  step 135: non-finite loss, skipping batch
+  step  140 loss=0.2369 pred=0.0969 sig=1.5562 (31.9s/step)
+  step 142: non-finite loss, skipping batch
+  step 148: non-finite loss, skipping batch
+  step 156: non-finite loss, skipping batch
+  step  160 loss=0.2649 pred=0.0906 sig=1.9371 (28.2s/step)
+  step 161: non-finite loss, skipping batch
+  step 164: non-finite loss, skipping batch
+  step 171: non-finite loss, skipping batch
+  step 180: non-finite loss, skipping batch
+  step 189: non-finite loss, skipping batch
+  step  200 loss=0.2564 pred=0.1005 sig=1.7318 (23.1s/step)
+  step 203: non-finite loss, skipping batch
+  step 204: non-finite loss, skipping batch
+  step 218: non-finite loss, skipping batch
+  step  220 loss=0.2366 pred=0.0805 sig=1.7346 (21.3s/step)
+  step 236: non-finite loss, skipping batch
+  step 238: non-finite loss, skipping batch
+  step  240 loss=0.2422 pred=0.0956 sig=1.6286 (19.7s/step)
+  step  249 loss=0.2266 pred=0.0876 sig=1.5445 (19.1s/step)
+  [Sub-JEPA(K=32)] probe R2=0.8121 MCC=0.9020 | PR=3.02 erank=3.64 (encode+eval 26s)
+
+=== SUMMARY ===
+  LeWM(K=1)        pred=0.0871 probeR2=0.8684 MCC=0.9320 PR=1.86
+  Sub-JEPA(K=32)   pred=0.0876 probeR2=0.8121 MCC=0.9020 PR=3.02
+
+Saved /Users/Admin/JEPA/results/lewm_tworoom/compare_results.json

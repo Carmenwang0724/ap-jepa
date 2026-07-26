@@ -1,0 +1,158 @@
+[
+  {
+    "probe": "realsig_n5",
+    "seed": 0,
+    "pf": [
+      0.764,
+      0.671,
+      0.657,
+      0.668,
+      0.803
+    ],
+    "mcc": 0.686
+  },
+  {
+    "probe": "realsig_n5",
+    "seed": 1,
+    "pf": [
+      0.672,
+      0.663,
+      0.795,
+      0.497,
+      0.675
+    ],
+    "mcc": 0.633
+  },
+  {
+    "probe": "realsig_n5",
+    "seed": 2,
+    "pf": [
+      0.823,
+      0.774,
+      0.704,
+      0.742,
+      0.787
+    ],
+    "mcc": 0.766
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "identity",
+    "seed": 0,
+    "pf": [
+      0.701,
+      0.681,
+      0.94
+    ],
+    "mcc": 0.771,
+    "wrist_best": 0.701
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "identity",
+    "seed": 1,
+    "pf": [
+      0.946,
+      0.956,
+      0.947
+    ],
+    "mcc": 0.95,
+    "wrist_best": 0.946
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "identity",
+    "seed": 2,
+    "pf": [
+      0.76,
+      0.828,
+      0.642
+    ],
+    "mcc": 0.743,
+    "wrist_best": 0.76
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "identity",
+    "seed": 3,
+    "pf": [
+      0.741,
+      0.763,
+      0.949
+    ],
+    "mcc": 0.818,
+    "wrist_best": 0.741
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "identity",
+    "seed": 4,
+    "pf": [
+      0.978,
+      0.945,
+      0.956
+    ],
+    "mcc": 0.96,
+    "wrist_best": 0.978
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "diagonal",
+    "seed": 0,
+    "pf": [
+      0.933,
+      0.905,
+      0.959
+    ],
+    "mcc": 0.932,
+    "wrist_best": 0.933
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "diagonal",
+    "seed": 1,
+    "pf": [
+      0.98,
+      0.923,
+      0.956
+    ],
+    "mcc": 0.953,
+    "wrist_best": 0.98
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "diagonal",
+    "seed": 2,
+    "pf": [
+      0.979,
+      0.916,
+      0.926
+    ],
+    "mcc": 0.94,
+    "wrist_best": 0.979
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "diagonal",
+    "seed": 3,
+    "pf": [
+      0.971,
+      0.933,
+      0.965
+    ],
+    "mcc": 0.956,
+    "wrist_best": 0.971
+  },
+  {
+    "probe": "postriple_n3",
+    "pred": "diagonal",
+    "seed": 4,
+    "pf": [
+      0.981,
+      0.905,
+      0.946
+    ],
+    "mcc": 0.944,
+    "wrist_best": 0.981
+  }
+]

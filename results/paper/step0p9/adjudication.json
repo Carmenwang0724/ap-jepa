@@ -1,0 +1,224 @@
+{
+  "haar_nulls": {
+    "O(2)": [
+      0.9,
+      0.088
+    ],
+    "O(3)": [
+      0.828,
+      0.08
+    ],
+    "O(4)": [
+      0.774,
+      0.069
+    ],
+    "O(5)": [
+      0.729,
+      0.061
+    ]
+  },
+  "reacher_triple_adjudication": {
+    "delta=7": {
+      "margin_cos_minus_He2wrist": 0.0092,
+      "ci": [
+        -0.0013,
+        0.0217
+      ]
+    },
+    "delta=56": {
+      "margin_cos_minus_He2wrist": -0.0616,
+      "ci": [
+        -0.1405,
+        0.0472
+      ]
+    },
+    "rho_at_56": {
+      "wrist": 0.554,
+      "shoulder_sin": 0.1706,
+      "shoulder_cos": 0.11,
+      "He2(wrist)": 0.1717
+    },
+    "verdict": "RELABEL: operationally stable boundary regime \u2014 pixel runs must carry an He2-content monitor and a step cap inside the escape margin"
+  },
+  "cheetah_quadruple": {
+    "delta": 11,
+    "rho_empirical": [
+      0.633,
+      0.44,
+      0.397,
+      0.316
+    ],
+    "square_margin_ci": [
+      -0.095,
+      -0.1538,
+      -0.0358
+    ],
+    "runs": [
+      {
+        "pred": "identity",
+        "seed": 0,
+        "per_factor_best": [
+          0.744,
+          0.911,
+          0.55,
+          0.706
+        ],
+        "mcc": 0.728,
+        "mcc_subspace_aware": 0.728
+      },
+      {
+        "pred": "identity",
+        "seed": 1,
+        "per_factor_best": [
+          0.887,
+          0.846,
+          0.72,
+          0.658
+        ],
+        "mcc": 0.778,
+        "mcc_subspace_aware": 0.778
+      },
+      {
+        "pred": "identity",
+        "seed": 2,
+        "per_factor_best": [
+          0.736,
+          0.979,
+          0.742,
+          0.95
+        ],
+        "mcc": 0.852,
+        "mcc_subspace_aware": 0.852
+      },
+      {
+        "pred": "identity",
+        "seed": 3,
+        "per_factor_best": [
+          0.897,
+          0.856,
+          0.706,
+          0.684
+        ],
+        "mcc": 0.786,
+        "mcc_subspace_aware": 0.786
+      },
+      {
+        "pred": "identity",
+        "seed": 4,
+        "per_factor_best": [
+          0.712,
+          0.816,
+          0.679,
+          0.644
+        ],
+        "mcc": 0.709,
+        "mcc_subspace_aware": 0.713
+      },
+      {
+        "pred": "diagonal",
+        "seed": 0,
+        "per_factor_best": [
+          0.954,
+          0.946,
+          0.755,
+          0.769
+        ],
+        "mcc": 0.856,
+        "mcc_subspace_aware": 0.856
+      },
+      {
+        "pred": "diagonal",
+        "seed": 1,
+        "per_factor_best": [
+          0.978,
+          0.855,
+          0.76,
+          0.724
+        ],
+        "mcc": 0.83,
+        "mcc_subspace_aware": 0.83
+      },
+      {
+        "pred": "diagonal",
+        "seed": 2,
+        "per_factor_best": [
+          0.963,
+          0.867,
+          0.828,
+          0.894
+        ],
+        "mcc": 0.888,
+        "mcc_subspace_aware": 0.888
+      },
+      {
+        "pred": "diagonal",
+        "seed": 3,
+        "per_factor_best": [
+          0.973,
+          0.915,
+          0.693,
+          0.697
+        ],
+        "mcc": 0.82,
+        "mcc_subspace_aware": 0.82
+      },
+      {
+        "pred": "diagonal",
+        "seed": 4,
+        "per_factor_best": [
+          0.955,
+          0.914,
+          0.799,
+          0.765
+        ],
+        "mcc": 0.858,
+        "mcc_subspace_aware": 0.858
+      }
+    ],
+    "identity": [
+      0.771,
+      0.05
+    ],
+    "diagonal": [
+      0.85,
+      0.024
+    ]
+  },
+  "basket_diagnosis": {
+    "per_coord_linear_R2": [
+      0.518,
+      0.846,
+      0.906,
+      0.426,
+      0.917
+    ],
+    "suspect_coord": 3,
+    "R2_linear": 0.426,
+    "R2_linear_plus_harmonics": 0.849,
+    "harmonic_increment": 0.424,
+    "kurtosis": 2.997,
+    "top_harmonic_loadings": [
+      [
+        "He2(wrist)",
+        0.596
+      ],
+      [
+        "He2(shoulder_sin)",
+        0.15
+      ],
+      [
+        "He2(shoulder_cos)",
+        0.147
+      ],
+      [
+        "He11(shoulder_sin,shoulder_cos)",
+        0.043
+      ],
+      [
+        "He11(wrist,shoulder_sin)",
+        0.039
+      ]
+    ],
+    "preregistered_confirmed": true
+  }
+}

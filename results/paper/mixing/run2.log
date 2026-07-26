@@ -1,0 +1,10 @@
+
+=== summary (mean MCC over mix & enc seeds) ===
+  leakyrelu identity: MCC=0.878 +/- 0.088 (n=9)
+  leakyrelu diagonal: MCC=0.940 +/- 0.055 (n=9)
+       tanh identity: MCC=0.842 +/- 0.152 (n=9)
+       tanh diagonal: MCC=0.901 +/- 0.141 (n=9)
+  deep_gelu identity: MCC=0.656 +/- 0.189 (n=9)
+  deep_gelu diagonal: MCC=0.678 +/- 0.199 (n=9)
+
+Saved -> /Users/Admin/JEPA/results/paper/mixing/mixing_results.json

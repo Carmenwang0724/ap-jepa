@@ -1,0 +1,171 @@
+[
+  {
+    "reg": "whitening",
+    "lam_kurt": null,
+    "seed": 0,
+    "per_factor_best_corr": [
+      0.775,
+      0.725,
+      0.892,
+      0.843,
+      0.776
+    ],
+    "matched_mcc": 0.802
+  },
+  {
+    "reg": "whitening",
+    "lam_kurt": null,
+    "seed": 1,
+    "per_factor_best_corr": [
+      0.676,
+      0.79,
+      0.746,
+      0.814,
+      0.02
+    ],
+    "matched_mcc": 0.609
+  },
+  {
+    "reg": "whitening",
+    "lam_kurt": null,
+    "seed": 2,
+    "per_factor_best_corr": [
+      0.754,
+      0.675,
+      0.749,
+      0.773,
+      0.721
+    ],
+    "matched_mcc": 0.735
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 3.0,
+    "seed": 0,
+    "per_factor_best_corr": [
+      0.72,
+      0.631,
+      0.694,
+      0.668,
+      0.626
+    ],
+    "matched_mcc": 0.62
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 3.0,
+    "seed": 1,
+    "per_factor_best_corr": [
+      0.824,
+      0.766,
+      0.889,
+      0.693,
+      0.863
+    ],
+    "matched_mcc": 0.807
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 3.0,
+    "seed": 2,
+    "per_factor_best_corr": [
+      0.612,
+      0.622,
+      0.769,
+      0.649,
+      0.604
+    ],
+    "matched_mcc": 0.629
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 3.0,
+    "seed": 3,
+    "per_factor_best_corr": [
+      0.747,
+      0.643,
+      0.699,
+      0.829,
+      0.689
+    ],
+    "matched_mcc": 0.721
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 3.0,
+    "seed": 4,
+    "per_factor_best_corr": [
+      0.817,
+      0.778,
+      0.671,
+      0.84,
+      0.854
+    ],
+    "matched_mcc": 0.792
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 1.0,
+    "seed": 0,
+    "per_factor_best_corr": [
+      0.711,
+      0.722,
+      0.647,
+      0.673,
+      0.69
+    ],
+    "matched_mcc": 0.689
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 1.0,
+    "seed": 1,
+    "per_factor_best_corr": [
+      0.793,
+      0.738,
+      0.771,
+      0.659,
+      0.826
+    ],
+    "matched_mcc": 0.757
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 1.0,
+    "seed": 2,
+    "per_factor_best_corr": [
+      0.773,
+      0.768,
+      0.574,
+      0.744,
+      0.772
+    ],
+    "matched_mcc": 0.724
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 1.0,
+    "seed": 3,
+    "per_factor_best_corr": [
+      0.669,
+      0.686,
+      0.611,
+      0.853,
+      0.857
+    ],
+    "matched_mcc": 0.735
+  },
+  {
+    "reg": "gaussianity",
+    "lam_kurt": 1.0,
+    "seed": 4,
+    "per_factor_best_corr": [
+      0.665,
+      0.682,
+      0.732,
+      0.75,
+      0.741
+    ],
+    "matched_mcc": 0.686
+  }
+]

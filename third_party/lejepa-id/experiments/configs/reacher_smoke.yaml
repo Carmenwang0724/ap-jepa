@@ -1,0 +1,11 @@
+experiment: smoke
+out: results/reacher_smoke
+data_root: data/reacher
+d_latent: 2
+epochs: 2
+batch_size: 256
+lr: 3.0e-3
+n_slices: 256
+n_eval_fast: 2000
+lambs: [1.0e-2]
+seeds: [0]

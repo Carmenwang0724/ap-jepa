@@ -1,0 +1,46 @@
+
+### reacher_vel: n_latent=2 n_pairs=14880 measured_rho=[0.687, 0.472]
+  identity seed=0 | MCC=0.803 w=None (18s)
+  identity seed=1 | MCC=0.518 w=None (25s)
+  identity seed=2 | MCC=0.970 w=None (62s)
+  identity seed=3 | MCC=0.747 w=None (33s)
+  identity seed=4 | MCC=0.965 w=None (30s)
+  diagonal seed=0 | MCC=0.881 w=[0.456, 0.672] (30s)
+  diagonal seed=1 | MCC=0.505 w=[0.671, 0.409] (26s)
+  diagonal seed=2 | MCC=0.958 w=[0.445, 0.689] (32s)
+  diagonal seed=3 | MCC=0.932 w=[0.686, 0.444] (32s)
+  diagonal seed=4 | MCC=0.957 w=[0.443, 0.689] (28s)
+
+### reacher_posvel4d: n_latent=4 n_pairs=14880 measured_rho=[0.999, 0.999, 0.687, 0.472]
+  identity seed=0 | MCC=0.596 w=None (29s)
+  identity seed=1 | MCC=0.370 w=None (30s)
+  identity seed=2 | MCC=0.634 w=None (32s)
+  identity seed=3 | MCC=0.530 w=None (28s)
+  identity seed=4 | MCC=0.514 w=None (29s)
+  diagonal seed=0 | MCC=0.719 w=[0.983, 0.986, 0.721, 0.952] (31s)
+  diagonal seed=1 | MCC=0.378 w=[0.976, 0.984, 0.985, 0.981] (34s)
+  diagonal seed=2 | MCC=0.746 w=[0.889, 0.983, 0.719, 0.988] (32s)
+  diagonal seed=3 | MCC=0.593 w=[0.894, 0.965, 0.975, 0.831] (32s)
+  diagonal seed=4 | MCC=0.654 w=[0.956, 0.98, 0.973, 0.738] (29s)
+
+### tworoom_proprio: n_latent=2 n_pairs=910809 measured_rho=[0.993, 0.994]
+  identity seed=0 | MCC=0.794 w=None (27s)
+  identity seed=1 | MCC=0.845 w=None (23s)
+  identity seed=2 | MCC=0.920 w=None (22s)
+  identity seed=3 | MCC=0.664 w=None (22s)
+  identity seed=4 | MCC=0.915 w=None (25s)
+  diagonal seed=0 | MCC=0.792 w=[0.99, 0.991] (25s)
+  diagonal seed=1 | MCC=0.850 w=[0.988, 0.991] (25s)
+  diagonal seed=2 | MCC=0.920 w=[0.99, 0.989] (20s)
+  diagonal seed=3 | MCC=0.664 w=[0.991, 0.99] (18s)
+  diagonal seed=4 | MCC=0.885 w=[0.99, 0.99] (17s)
+
+=== summary (mean MCC over seeds) ===
+       reacher_vel identity: MCC=0.800 +/- 0.167
+       reacher_vel diagonal: MCC=0.847 +/- 0.173
+  reacher_posvel4d identity: MCC=0.529 +/- 0.091
+  reacher_posvel4d diagonal: MCC=0.618 +/- 0.131
+   tworoom_proprio identity: MCC=0.827 +/- 0.094
+   tworoom_proprio diagonal: MCC=0.822 +/- 0.090
+
+Saved -> /Users/Admin/JEPA/results/paper/realdyn/realdyn_results.json

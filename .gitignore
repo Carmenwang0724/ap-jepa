@@ -1,0 +1,60 @@
+# ---- environments (never commit; they are platform specific) ----
+.venv/
+venv/
+env/
+condaenv/
+node_modules/
+
+# ---- rendered / raw data (regenerate with prerender.py) ----
+data/
+**/data/reacher/
+*.h5
+*.hdf5
+results/**/states/
+
+# ---- large binaries ----
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+!results/paper/**/*.npz
+!results/paper/realdyn/*.npy
+
+# ---- run outputs ----
+logs/
+runs/
+outputs/
+wandb/
+.queue_state/
+scripts/logs/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- latex build artifacts ----
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# ---- editors / OS ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# ---- misc ----
+*.log
+# keep the small provenance logs that sit next to committed results
+# (a trailing comment on a pattern line would become part of the pattern, so it lives here)
+!results/**/*.log

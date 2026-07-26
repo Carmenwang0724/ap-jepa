@@ -1,0 +1,407 @@
+[
+  {
+    "predictor": "identity",
+    "seed": 0,
+    "mcc": 0.803133482028444,
+    "w_final": null,
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 1,
+    "mcc": 0.5175653855313738,
+    "w_final": null,
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 2,
+    "mcc": 0.9698173036421096,
+    "w_final": null,
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 3,
+    "mcc": 0.7466206274961704,
+    "w_final": null,
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 4,
+    "mcc": 0.9650215863858005,
+    "w_final": null,
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 0,
+    "mcc": 0.8805948320887573,
+    "w_final": [
+      0.45564767718315125,
+      0.672211229801178
+    ],
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 1,
+    "mcc": 0.5053889116852436,
+    "w_final": [
+      0.6711490750312805,
+      0.4090746343135834
+    ],
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 2,
+    "mcc": 0.9580505391564917,
+    "w_final": [
+      0.44454270601272583,
+      0.6889429092407227
+    ],
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 3,
+    "mcc": 0.9320514794780665,
+    "w_final": [
+      0.6856275200843811,
+      0.44448986649513245
+    ],
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 4,
+    "mcc": 0.9568099198004771,
+    "w_final": [
+      0.44331094622612,
+      0.6892861127853394
+    ],
+    "source": "reacher_vel",
+    "measured_rho": [
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 0,
+    "mcc": 0.5959702136800336,
+    "w_final": null,
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 1,
+    "mcc": 0.3696110441220403,
+    "w_final": null,
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 2,
+    "mcc": 0.6343538774462412,
+    "w_final": null,
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 3,
+    "mcc": 0.5298549973623152,
+    "w_final": null,
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 4,
+    "mcc": 0.5144675712650467,
+    "w_final": null,
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 0,
+    "mcc": 0.7191507242991724,
+    "w_final": [
+      0.9833536744117737,
+      0.9860027432441711,
+      0.7206752896308899,
+      0.9517160654067993
+    ],
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 1,
+    "mcc": 0.3779877943751449,
+    "w_final": [
+      0.9755155444145203,
+      0.9841499328613281,
+      0.9845895767211914,
+      0.9806613922119141
+    ],
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 2,
+    "mcc": 0.7462708475805989,
+    "w_final": [
+      0.8888245224952698,
+      0.9830672144889832,
+      0.7194631695747375,
+      0.987503707408905
+    ],
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 3,
+    "mcc": 0.593378170465098,
+    "w_final": [
+      0.8942672610282898,
+      0.9645105600357056,
+      0.9751061797142029,
+      0.8309967517852783
+    ],
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 4,
+    "mcc": 0.6544179673842785,
+    "w_final": [
+      0.9560883045196533,
+      0.9798774123191833,
+      0.9733449220657349,
+      0.7381156086921692
+    ],
+    "source": "reacher_posvel4d",
+    "measured_rho": [
+      0.9992850422195806,
+      0.9985105327339268,
+      0.6868968566373578,
+      0.4720704816147845
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 0,
+    "mcc": 0.7936090048559712,
+    "w_final": null,
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 1,
+    "mcc": 0.844994880884887,
+    "w_final": null,
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 2,
+    "mcc": 0.919689307426169,
+    "w_final": null,
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 3,
+    "mcc": 0.6636332714560724,
+    "w_final": null,
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "identity",
+    "seed": 4,
+    "mcc": 0.9154510677617127,
+    "w_final": null,
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 0,
+    "mcc": 0.7922653221214612,
+    "w_final": [
+      0.9896340370178223,
+      0.9908878207206726
+    ],
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 1,
+    "mcc": 0.8495782646973478,
+    "w_final": [
+      0.9881668090820312,
+      0.990589439868927
+    ],
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 2,
+    "mcc": 0.9196722308581388,
+    "w_final": [
+      0.9903249144554138,
+      0.9893337488174438
+    ],
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 3,
+    "mcc": 0.6640248579842727,
+    "w_final": [
+      0.9912960529327393,
+      0.9895160794258118
+    ],
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  },
+  {
+    "predictor": "diagonal",
+    "seed": 4,
+    "mcc": 0.8851641294887173,
+    "w_final": [
+      0.990219235420227,
+      0.9899143576622009
+    ],
+    "source": "tworoom_proprio",
+    "measured_rho": [
+      0.993293335712315,
+      0.9935275907046801
+    ]
+  }
+]

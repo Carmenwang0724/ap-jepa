@@ -1,0 +1,77 @@
+[
+  {
+    "cond": "identity",
+    "seed": 0,
+    "mcc": 0.7931227542392775
+  },
+  {
+    "cond": "identity",
+    "seed": 1,
+    "mcc": 0.8059866230165205
+  },
+  {
+    "cond": "identity",
+    "seed": 2,
+    "mcc": 0.9700118585721671
+  },
+  {
+    "cond": "identity",
+    "seed": 3,
+    "mcc": 0.821012465501636
+  },
+  {
+    "cond": "identity",
+    "seed": 4,
+    "mcc": 0.9664578948201816
+  },
+  {
+    "cond": "diagonal-learned",
+    "seed": 0,
+    "mcc": 0.970992468834248
+  },
+  {
+    "cond": "diagonal-learned",
+    "seed": 1,
+    "mcc": 0.9590029293837572
+  },
+  {
+    "cond": "diagonal-learned",
+    "seed": 2,
+    "mcc": 0.9763338213217192
+  },
+  {
+    "cond": "diagonal-learned",
+    "seed": 3,
+    "mcc": 0.9133407902493431
+  },
+  {
+    "cond": "diagonal-learned",
+    "seed": 4,
+    "mcc": 0.9750100974616234
+  },
+  {
+    "cond": "diagonal-oracle",
+    "seed": 0,
+    "mcc": 0.9734971601146707
+  },
+  {
+    "cond": "diagonal-oracle",
+    "seed": 1,
+    "mcc": 0.9632669562506626
+  },
+  {
+    "cond": "diagonal-oracle",
+    "seed": 2,
+    "mcc": 0.9480485397094339
+  },
+  {
+    "cond": "diagonal-oracle",
+    "seed": 3,
+    "mcc": 0.9714017443794157
+  },
+  {
+    "cond": "diagonal-oracle",
+    "seed": 4,
+    "mcc": 0.9485944642408386
+  }
+]

@@ -1,0 +1,16 @@
+rho1=0.9 whitening seed=42 | MCC=0.971 He2=0.026 (18s)
+rho1=0.9 whitening seed=123 | MCC=0.784 He2=0.398 (17s)
+rho1=0.9 whitening seed=456 | MCC=0.738 He2=0.127 (17s)
+rho1=0.9    sigreg seed=42 | MCC=0.990 He2=0.006 (76s)
+rho1=0.9    sigreg seed=123 | MCC=0.818 He2=0.010 (77s)
+rho1=0.9    sigreg seed=456 | MCC=0.989 He2=0.007 (76s)
+rho1=0.95 whitening seed=42 | MCC=0.901 He2=0.217 (18s)
+rho1=0.95 whitening seed=123 | MCC=0.414 He2=0.582 (18s)
+rho1=0.95 whitening seed=456 | MCC=0.405 He2=0.394 (17s)
+rho1=0.95    sigreg seed=42 | MCC=0.991 He2=0.005 (74s)
+rho1=0.95    sigreg seed=123 | MCC=0.802 He2=0.011 (76s)
+rho1=0.95    sigreg seed=456 | MCC=0.994 He2=0.005 (76s)
+
+=== summary (mean over seeds) ===
+rho1=0.9: whitening MCC=0.831 He2=0.184  sigreg MCC=0.932 He2=0.008  
+rho1=0.95: whitening MCC=0.573 He2=0.397  sigreg MCC=0.929 He2=0.007  

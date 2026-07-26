@@ -1,0 +1,28 @@
+alpha=0.00 seed=0 | MCC=0.974 He2=0.004 (16s)
+alpha=0.00 seed=1 | MCC=0.970 He2=0.023 (16s)
+alpha=0.00 seed=2 | MCC=0.978 He2=0.011 (16s)
+alpha=0.25 seed=0 | MCC=0.393 He2=0.045 (18s)
+alpha=0.25 seed=1 | MCC=0.226 He2=0.019 (20s)
+alpha=0.25 seed=2 | MCC=0.466 He2=0.669 (21s)
+alpha=0.50 seed=0 | MCC=0.209 He2=0.014 (22s)
+alpha=0.50 seed=1 | MCC=0.061 He2=0.024 (22s)
+alpha=0.50 seed=2 | MCC=0.033 He2=0.209 (21s)
+alpha=1.00 seed=0 | MCC=0.115 He2=0.000 (21s)
+alpha=1.00 seed=1 | MCC=0.108 He2=0.026 (21s)
+alpha=1.00 seed=2 | MCC=0.023 He2=0.665 (21s)
+alpha=2.00 seed=0 | MCC=0.066 He2=0.030 (20s)
+alpha=2.00 seed=1 | MCC=0.031 He2=0.019 (20s)
+alpha=2.00 seed=2 | MCC=0.015 He2=0.801 (20s)
+alpha=4.00 seed=0 | MCC=0.023 He2=0.041 (20s)
+alpha=4.00 seed=1 | MCC=0.025 He2=0.032 (20s)
+alpha=4.00 seed=2 | MCC=0.015 He2=0.790 (20s)
+
+=== summary (mean over seeds) ===
+  alpha=0.00: MCC=0.974+/-0.003  He2=0.012
+  alpha=0.25: MCC=0.361+/-0.100  He2=0.244
+  alpha=0.50: MCC=0.101+/-0.077  He2=0.082
+  alpha=1.00: MCC=0.082+/-0.042  He2=0.230
+  alpha=2.00: MCC=0.038+/-0.021  He2=0.283
+  alpha=4.00: MCC=0.021+/-0.004  He2=0.288
+
+Saved -> /Users/Admin/JEPA/results/paper/exposure/exposure_results.json

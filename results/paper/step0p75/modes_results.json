@@ -1,0 +1,355 @@
+{
+  "ladder_reacher": {
+    "delta": 7,
+    "n_latent": 5,
+    "targets": [
+      "wrist",
+      "shoulder_cos",
+      "shoulder_sin",
+      "shoulder_vel",
+      "wrist_vel"
+    ],
+    "ladder_top10": [
+      [
+        "wrist",
+        0.9774139817280537
+      ],
+      [
+        "shoulder_sin",
+        0.951724731243258
+      ],
+      [
+        "shoulder_cos",
+        0.9454207620028036
+      ],
+      [
+        "He2(wrist)",
+        0.9361735184258522
+      ],
+      [
+        "He11(shoulder_sin,wrist)",
+        0.9207803731775716
+      ],
+      [
+        "He11(shoulder_cos,wrist)",
+        0.9127484821406822
+      ],
+      [
+        "He2(shoulder_cos)",
+        0.8484200680032876
+      ],
+      [
+        "He2(shoulder_sin)",
+        0.8448234005076893
+      ],
+      [
+        "He11(shoulder_cos,shoulder_sin)",
+        0.8251804421141872
+      ],
+      [
+        "shoulder_vel",
+        0.6863690389870031
+      ]
+    ],
+    "whitening_top_n": [
+      "wrist",
+      "shoulder_sin",
+      "shoulder_cos",
+      "He2(wrist)",
+      "He11(shoulder_sin,wrist)"
+    ],
+    "sigreg_top_n": [
+      "wrist",
+      "shoulder_sin",
+      "shoulder_cos",
+      "shoulder_vel",
+      "wrist_vel"
+    ],
+    "targets_in_whitening_topn": [
+      "shoulder_cos",
+      "shoulder_sin",
+      "wrist"
+    ],
+    "targets_excluded_whitening": [
+      "shoulder_vel",
+      "wrist_vel"
+    ],
+    "sigreg_topn_equals_targets": true
+  },
+  "ladder_cartpole": {
+    "delta": 30,
+    "n_latent": 2,
+    "targets": [
+      "cart",
+      "pole_cos"
+    ],
+    "ladder_top10": [
+      [
+        "cart",
+        0.9069922462965775
+      ],
+      [
+        "pole_vel",
+        0.6874610918465358
+      ],
+      [
+        "He2(cart)",
+        0.6822695411400794
+      ],
+      [
+        "cart_vel",
+        0.5928522055827173
+      ],
+      [
+        "He11(cart,pole_vel)",
+        0.572225630107581
+      ],
+      [
+        "He11(cart_vel,pole_vel)",
+        0.39099912199935954
+      ],
+      [
+        "He2(cart_vel)",
+        0.32286773352862935
+      ],
+      [
+        "pole_sin",
+        0.2313576034794655
+      ],
+      [
+        "He11(cart,cart_vel)",
+        0.22176994786733573
+      ],
+      [
+        "He2(pole_vel)",
+        0.21968896281481978
+      ]
+    ],
+    "whitening_top_n": [
+      "cart",
+      "pole_vel"
+    ],
+    "sigreg_top_n": [
+      "cart",
+      "pole_vel"
+    ],
+    "targets_in_whitening_topn": [
+      "cart"
+    ],
+    "targets_excluded_whitening": [
+      "pole_cos"
+    ],
+    "sigreg_topn_equals_targets": false
+  },
+  "full_state_replay": {
+    "factors": [
+      "wrist",
+      "shoulder_sin",
+      "shoulder_cos",
+      "shoulder_vel",
+      "wrist_vel"
+    ],
+    "rho": [
+      0.92,
+      0.848,
+      0.834,
+      0.617,
+      0.496
+    ],
+    "runs": [
+      {
+        "cond": "n2_whitening",
+        "seed": 0,
+        "per_factor_best_corr": [
+          0.852,
+          0.808,
+          0.266,
+          0.02,
+          0.035
+        ],
+        "matched_mcc": 0.83,
+        "matched_pairs": [
+          [
+            0,
+            0,
+            0.852
+          ],
+          [
+            1,
+            1,
+            0.808
+          ]
+        ]
+      },
+      {
+        "cond": "n2_whitening",
+        "seed": 1,
+        "per_factor_best_corr": [
+          0.965,
+          0.629,
+          0.729,
+          0.042,
+          0.013
+        ],
+        "matched_mcc": 0.847,
+        "matched_pairs": [
+          [
+            0,
+            2,
+            0.729
+          ],
+          [
+            1,
+            0,
+            0.965
+          ]
+        ]
+      },
+      {
+        "cond": "n2_whitening",
+        "seed": 2,
+        "per_factor_best_corr": [
+          0.908,
+          0.581,
+          0.705,
+          0.016,
+          0.023
+        ],
+        "matched_mcc": 0.806,
+        "matched_pairs": [
+          [
+            0,
+            0,
+            0.908
+          ],
+          [
+            1,
+            2,
+            0.705
+          ]
+        ]
+      },
+      {
+        "cond": "n5_gaussianity",
+        "seed": 0,
+        "per_factor_best_corr": [
+          0.694,
+          0.595,
+          0.864,
+          0.655,
+          0.621
+        ],
+        "matched_mcc": 0.669,
+        "matched_pairs": [
+          [
+            0,
+            1,
+            0.579
+          ],
+          [
+            1,
+            4,
+            0.621
+          ],
+          [
+            2,
+            3,
+            0.586
+          ],
+          [
+            3,
+            2,
+            0.864
+          ],
+          [
+            4,
+            0,
+            0.694
+          ]
+        ]
+      },
+      {
+        "cond": "n5_gaussianity",
+        "seed": 1,
+        "per_factor_best_corr": [
+          0.68,
+          0.739,
+          0.624,
+          0.578,
+          0.626
+        ],
+        "matched_mcc": 0.649,
+        "matched_pairs": [
+          [
+            0,
+            4,
+            0.626
+          ],
+          [
+            1,
+            2,
+            0.624
+          ],
+          [
+            2,
+            3,
+            0.578
+          ],
+          [
+            3,
+            1,
+            0.739
+          ],
+          [
+            4,
+            0,
+            0.68
+          ]
+        ]
+      },
+      {
+        "cond": "n5_gaussianity",
+        "seed": 2,
+        "per_factor_best_corr": [
+          0.949,
+          0.796,
+          0.69,
+          0.796,
+          0.554
+        ],
+        "matched_mcc": 0.749,
+        "matched_pairs": [
+          [
+            0,
+            0,
+            0.949
+          ],
+          [
+            1,
+            1,
+            0.796
+          ],
+          [
+            2,
+            3,
+            0.796
+          ],
+          [
+            3,
+            4,
+            0.554
+          ],
+          [
+            4,
+            2,
+            0.647
+          ]
+        ]
+      }
+    ]
+  },
+  "verdicts": {
+    "B_a_velocities_excluded_under_whitening_n2": "1/3 seeds",
+    "B_b_all_factors_recovered_under_sigreg_n5": "0/3 seeds"
+  }
+}

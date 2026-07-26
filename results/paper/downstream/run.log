@@ -1,0 +1,22 @@
+  identity seed=0 | full=[0.97, 0.96] single=[0.64, 0.62] monitor=[0.8, 0.81] (25s)
+  identity seed=1 | full=[0.98, 0.96] single=[0.66, 0.64] monitor=[0.81, 0.82] (75s)
+  identity seed=2 | full=[0.97, 0.96] single=[0.95, 0.93] monitor=[0.94, 0.95] (59s)
+  identity seed=3 | full=[0.97, 0.95] single=[0.68, 0.67] monitor=[0.8, 0.83] (49s)
+  identity seed=4 | full=[0.97, 0.96] single=[0.94, 0.93] monitor=[0.95, 0.93] (55s)
+  identity seed=5 | full=[0.98, 0.95] single=[0.78, 0.75] monitor=[0.86, 0.86] (53s)
+  identity seed=6 | full=[0.97, 0.96] single=[0.92, 0.9] monitor=[0.93, 0.92] (52s)
+  identity seed=7 | full=[0.97, 0.91] single=[0.81, 0.76] monitor=[0.87, 0.88] (54s)
+  diagonal seed=0 | full=[0.97, 0.94] single=[0.96, 0.93] monitor=[0.96, 0.96] (54s)
+  diagonal seed=1 | full=[0.96, 0.89] single=[0.95, 0.88] monitor=[0.96, 0.93] (57s)
+  diagonal seed=2 | full=[0.97, 0.94] single=[0.97, 0.94] monitor=[0.98, 0.97] (54s)
+  diagonal seed=3 | full=[0.96, 0.94] single=[0.84, 0.83] monitor=[0.89, 0.89] (54s)
+  diagonal seed=4 | full=[0.96, 0.94] single=[0.96, 0.94] monitor=[0.98, 0.98] (38s)
+  diagonal seed=5 | full=[0.97, 0.92] single=[0.95, 0.91] monitor=[0.96, 0.95] (38s)
+  diagonal seed=6 | full=[0.96, 0.94] single=[0.96, 0.94] monitor=[0.98, 0.96] (42s)
+  diagonal seed=7 | full=[0.96, 0.81] single=[0.94, 0.79] monitor=[0.95, 0.88] (38s)
+
+=== summary (mean over seeds, averaged over factors) ===
+  identity: full_probe_R2=0.962  single_coord_R2=0.786  monitor_acc=0.872
+  diagonal: full_probe_R2=0.939  single_coord_R2=0.918  monitor_acc=0.949
+
+Saved -> /Users/Admin/JEPA/results/paper/downstream/downstream_results.json

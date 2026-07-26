@@ -1,0 +1,22 @@
+        identity seed=0 | MCC=0.793 (39s)
+        identity seed=1 | MCC=0.806 (20s)
+        identity seed=2 | MCC=0.970 (31s)
+        identity seed=3 | MCC=0.821 (31s)
+        identity seed=4 | MCC=0.966 (37s)
+diagonal-learned seed=0 | MCC=0.971 (28s)
+diagonal-learned seed=1 | MCC=0.959 (25s)
+diagonal-learned seed=2 | MCC=0.976 (34s)
+diagonal-learned seed=3 | MCC=0.913 (67s)
+diagonal-learned seed=4 | MCC=0.975 (106s)
+ diagonal-oracle seed=0 | MCC=0.973 (95s)
+ diagonal-oracle seed=1 | MCC=0.963 (59s)
+ diagonal-oracle seed=2 | MCC=0.948 (50s)
+ diagonal-oracle seed=3 | MCC=0.971 (68s)
+ diagonal-oracle seed=4 | MCC=0.949 (41s)
+
+=== summary ===
+          identity: MCC=0.871 +/- 0.080
+  diagonal-learned: MCC=0.959 +/- 0.024
+   diagonal-oracle: MCC=0.961 +/- 0.011
+
+Saved -> /Users/Admin/JEPA/results/paper/oracle/oracle_results.json

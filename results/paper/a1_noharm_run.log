@@ -1,0 +1,124 @@
+        identity seed=0 | full=[0.974, 0.958] single=[0.64, 0.619] (13s)
+        identity seed=1 | full=[0.976, 0.956] single=[0.658, 0.641] (12s)
+        identity seed=2 | full=[0.974, 0.957] single=[0.947, 0.934] (13s)
+        identity seed=3 | full=[0.973, 0.954] single=[0.676, 0.671] (13s)
+        identity seed=4 | full=[0.972, 0.963] single=[0.94, 0.927] (13s)
+        identity seed=5 | full=[0.976, 0.951] single=[0.776, 0.754] (12s)
+        identity seed=6 | full=[0.975, 0.957] single=[0.917, 0.896] (14s)
+        identity seed=7 | full=[0.973, 0.908] single=[0.814, 0.763] (13s)
+        diagonal seed=0 | full=[0.965, 0.937] single=[0.955, 0.932] (15s)
+        diagonal seed=1 | full=[0.964, 0.894] single=[0.955, 0.884] (14s)
+        diagonal seed=2 | full=[0.968, 0.94] single=[0.967, 0.94] (14s)
+        diagonal seed=3 | full=[0.96, 0.936] single=[0.838, 0.829] (15s)
+        diagonal seed=4 | full=[0.964, 0.938] single=[0.964, 0.938] (13s)
+        diagonal seed=5 | full=[0.967, 0.925] single=[0.951, 0.911] (14s)
+        diagonal seed=6 | full=[0.965, 0.939] single=[0.964, 0.938] (14s)
+        diagonal seed=7 | full=[0.959, 0.81] single=[0.941, 0.787] (13s)
+   diag_detached seed=0 | full=[0.965, 0.937] single=[0.956, 0.933] (13s)
+   diag_detached seed=1 | full=[0.962, 0.889] single=[0.954, 0.879] (13s)
+   diag_detached seed=2 | full=[0.968, 0.94] single=[0.967, 0.939] (13s)
+   diag_detached seed=3 | full=[0.96, 0.937] single=[0.837, 0.829] (14s)
+   diag_detached seed=4 | full=[0.963, 0.937] single=[0.963, 0.937] (16s)
+   diag_detached seed=5 | full=[0.967, 0.924] single=[0.951, 0.911] (13s)
+   diag_detached seed=6 | full=[0.965, 0.939] single=[0.964, 0.939] (15s)
+   diag_detached seed=7 | full=[0.959, 0.809] single=[0.941, 0.785] (16s)
+     diag_oracle seed=0 | full=[0.966, 0.939] single=[0.961, 0.937] (14s)
+     diag_oracle seed=1 | full=[0.966, 0.903] single=[0.959, 0.896] (14s)
+     diag_oracle seed=2 | full=[0.966, 0.941] single=[0.921, 0.878] (14s)
+     diag_oracle seed=3 | full=[0.965, 0.93] single=[0.958, 0.928] (15s)
+     diag_oracle seed=4 | full=[0.965, 0.94] single=[0.912, 0.889] (14s)
+     diag_oracle seed=5 | full=[0.97, 0.926] single=[0.965, 0.919] (14s)
+     diag_oracle seed=6 | full=[0.968, 0.929] single=[0.886, 0.853] (14s)
+     diag_oracle seed=7 | full=[0.967, 0.933] single=[0.963, 0.928] (14s)
+
+=== paired vs identity (mean over factors) ===
+        identity: full_probe R2 0.9623 +- 0.0088
+        diagonal: full_probe R2 0.9394 +- 0.0235  paired diff -0.0229, neg 8/8, p=0.0078
+   diag_detached: full_probe R2 0.9388 +- 0.0240  paired diff -0.0235, neg 8/8, p=0.0078
+     diag_oracle: full_probe R2 0.9484 +- 0.0061  paired diff -0.0139, neg 7/8, p=0.0156
+        diag_lp2 seed=0 | full=[0.98, 0.958] single=[0.979, 0.958] (16s)
+        diag_lp2 seed=1 | full=[0.983, 0.952] single=[0.983, 0.952] (14s)
+        diag_lp2 seed=2 | full=[0.98, 0.955] single=[0.98, 0.955] (13s)
+        diag_lp2 seed=3 | full=[0.982, 0.957] single=[0.981, 0.957] (13s)
+        diag_lp2 seed=4 | full=[0.979, 0.961] single=[0.979, 0.961] (14s)
+        diag_lp2 seed=5 | full=[0.981, 0.954] single=[0.981, 0.953] (14s)
+        diag_lp2 seed=6 | full=[0.982, 0.959] single=[0.982, 0.959] (13s)
+        diag_lp2 seed=7 | full=[0.979, 0.924] single=[0.977, 0.921] (21s)
+  diag_oracle_lp2 seed=0 | full=[0.981, 0.96] single=[0.98, 0.96] (18s)
+  diag_oracle_lp2 seed=1 | full=[0.983, 0.949] single=[0.983, 0.949] (18s)
+  diag_oracle_lp2 seed=2 | full=[0.981, 0.96] single=[0.981, 0.958] (19s)
+  diag_oracle_lp2 seed=3 | full=[0.982, 0.953] single=[0.981, 0.952] (18s)
+  diag_oracle_lp2 seed=4 | full=[0.98, 0.962] single=[0.977, 0.961] (18s)
+  diag_oracle_lp2 seed=5 | full=[0.982, 0.95] single=[0.982, 0.95] (18s)
+  diag_oracle_lp2 seed=6 | full=[0.983, 0.952] single=[0.978, 0.949] (18s)
+  diag_oracle_lp2 seed=7 | full=[0.98, 0.96] single=[0.98, 0.96] (18s)
+
+=== paired vs identity (mean over factors) ===
+        identity: full_probe R2 0.9623 +- 0.0088
+        diagonal: full_probe R2 0.9394 +- 0.0235  paired diff -0.0229, neg 8/8, p=0.0078
+   diag_detached: full_probe R2 0.9388 +- 0.0240  paired diff -0.0235, neg 8/8, p=0.0078
+     diag_oracle: full_probe R2 0.9484 +- 0.0061  paired diff -0.0139, neg 7/8, p=0.0156
+        diag_lp2: full_probe R2 0.9667 +- 0.0062  paired diff +0.0043, neg 0/8, p=0.0078
+  diag_oracle_lp2: full_probe R2 0.9686 +- 0.0021  paired diff +0.0063, neg 1/8, p=0.0156
+    identity_lp2 seed=0 | full=[0.987, 0.975] single=[0.593, 0.567] (14s)
+    identity_lp2 seed=1 | full=[0.988, 0.967] single=[0.617, 0.598] (12s)
+    identity_lp2 seed=2 | full=[0.986, 0.972] single=[0.918, 0.905] (11s)
+    identity_lp2 seed=3 | full=[0.987, 0.971] single=[0.699, 0.7] (13s)
+    identity_lp2 seed=4 | full=[0.985, 0.979] single=[0.971, 0.961] (13s)
+    identity_lp2 seed=5 | full=[0.986, 0.965] single=[0.537, 0.517] (13s)
+    identity_lp2 seed=6 | full=[0.987, 0.975] single=[0.975, 0.959] (12s)
+    identity_lp2 seed=7 | full=[0.988, 0.963] single=[0.732, 0.724] (12s)
+
+=== paired vs identity (mean over factors) ===
+        identity: full_probe R2 0.9623 +- 0.0088
+        diagonal: full_probe R2 0.9394 +- 0.0235  paired diff -0.0229, neg 8/8, p=0.0078
+   diag_detached: full_probe R2 0.9388 +- 0.0240  paired diff -0.0235, neg 8/8, p=0.0078
+     diag_oracle: full_probe R2 0.9484 +- 0.0061  paired diff -0.0139, neg 7/8, p=0.0156
+        diag_lp2: full_probe R2 0.9667 +- 0.0062  paired diff +0.0043, neg 0/8, p=0.0078
+  diag_oracle_lp2: full_probe R2 0.9686 +- 0.0021  paired diff +0.0063, neg 1/8, p=0.0156
+    identity_lp2: full_probe R2 0.9787 +- 0.0026  paired diff +0.0164, neg 0/8, p=0.0078
+    identity_lp4 seed=0 | full=[0.994, 0.984] single=[0.591, 0.549] (14s)
+    identity_lp4 seed=1 | full=[0.995, 0.983] single=[0.558, 0.529] (13s)
+    identity_lp4 seed=2 | full=[0.993, 0.986] single=[0.772, 0.749] (13s)
+    identity_lp4 seed=3 | full=[0.994, 0.985] single=[0.871, 0.878] (13s)
+    identity_lp4 seed=4 | full=[0.993, 0.991] single=[0.992, 0.991] (13s)
+    identity_lp4 seed=5 | full=[0.992, 0.978] single=[0.506, 0.482] (14s)
+    identity_lp4 seed=6 | full=[0.994, 0.99] single=[0.969, 0.967] (15s)
+    identity_lp4 seed=7 | full=[0.993, 0.978] single=[0.823, 0.818] (14s)
+        diag_lp4 seed=0 | full=[0.99, 0.974] single=[0.989, 0.974] (14s)
+        diag_lp4 seed=1 | full=[0.992, 0.975] single=[0.992, 0.975] (14s)
+        diag_lp4 seed=2 | full=[0.991, 0.975] single=[0.991, 0.974] (15s)
+        diag_lp4 seed=3 | full=[0.992, 0.973] single=[0.991, 0.972] (15s)
+        diag_lp4 seed=4 | full=[0.99, 0.98] single=[0.99, 0.979] (16s)
+        diag_lp4 seed=5 | full=[0.989, 0.972] single=[0.989, 0.972] (19s)
+        diag_lp4 seed=6 | full=[0.992, 0.978] single=[0.992, 0.978] (15s)
+        diag_lp4 seed=7 | full=[0.991, 0.954] single=[0.99, 0.954] (14s)
+    identity_lp8 seed=0 | full=[0.997, 0.991] single=[0.768, 0.716] (13s)
+    identity_lp8 seed=1 | full=[0.998, 0.996] single=[0.573, 0.54] (13s)
+    identity_lp8 seed=2 | full=[0.997, 0.996] single=[0.588, 0.511] (14s)
+    identity_lp8 seed=3 | full=[0.997, 0.994] single=[0.903, 0.905] (16s)
+    identity_lp8 seed=4 | full=[0.997, 0.997] single=[0.865, 0.848] (13s)
+    identity_lp8 seed=5 | full=[0.997, 0.995] single=[0.584, 0.548] (13s)
+    identity_lp8 seed=6 | full=[0.998, 0.997] single=[0.668, 0.631] (14s)
+    identity_lp8 seed=7 | full=[0.997, 0.994] single=[0.89, 0.896] (13s)
+        diag_lp8 seed=0 | full=[0.996, 0.99] single=[0.995, 0.99] (14s)
+        diag_lp8 seed=1 | full=[0.997, 0.986] single=[0.996, 0.986] (15s)
+        diag_lp8 seed=2 | full=[0.996, 0.986] single=[0.996, 0.986] (14s)
+        diag_lp8 seed=3 | full=[0.996, 0.984] single=[0.996, 0.984] (15s)
+        diag_lp8 seed=4 | full=[0.995, 0.991] single=[0.995, 0.991] (15s)
+        diag_lp8 seed=5 | full=[0.995, 0.987] single=[0.995, 0.987] (14s)
+        diag_lp8 seed=6 | full=[0.997, 0.992] single=[0.997, 0.992] (21s)
+        diag_lp8 seed=7 | full=[0.997, 0.985] single=[0.997, 0.984] (14s)
+
+=== paired vs identity (mean over factors) ===
+        identity: full_probe R2 0.9623 +- 0.0088
+        diagonal: full_probe R2 0.9394 +- 0.0235  paired diff -0.0229, neg 8/8, p=0.0078
+   diag_detached: full_probe R2 0.9388 +- 0.0240  paired diff -0.0235, neg 8/8, p=0.0078
+     diag_oracle: full_probe R2 0.9484 +- 0.0061  paired diff -0.0139, neg 7/8, p=0.0156
+        diag_lp2: full_probe R2 0.9667 +- 0.0062  paired diff +0.0043, neg 0/8, p=0.0078
+  diag_oracle_lp2: full_probe R2 0.9686 +- 0.0021  paired diff +0.0063, neg 1/8, p=0.0156
+    identity_lp2: full_probe R2 0.9787 +- 0.0026  paired diff +0.0164, neg 0/8, p=0.0078
+    identity_lp4: full_probe R2 0.9891 +- 0.0026  paired diff +0.0267, neg 0/8, p=0.0078
+        diag_lp4: full_probe R2 0.9815 +- 0.0040  paired diff +0.0192, neg 0/8, p=0.0078
+    identity_lp8: full_probe R2 0.9962 +- 0.0011  paired diff +0.0339, neg 0/8, p=0.0078
+        diag_lp8: full_probe R2 0.9918 +- 0.0016  paired diff +0.0295, neg 0/8, p=0.0078

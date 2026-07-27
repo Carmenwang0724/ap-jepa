@@ -1,0 +1,177 @@
+"""
+Generate trajectory pixel-pair datasets for Cell-II (Reacher) and Cell-III (Cheetah).
+
+Replaces the unverified LeWM SAC h5 dependency: pairs are generated under OUR
+pinned exploration policy, the same one every Step-0/0.75/0.9 spectral
+certification used (a <- 0.9 a + 0.6 sqrt(1-0.9^2) N(0,1), clipped to the action
+spec; burn-in 100 steps). The measured spectra that fixed delta and the factor
+sets are properties of environment x policy, so training data must come from the
+SAME policy or the certification does not transfer (step0 Insight 4; confirmed
+across papers by the Klindt-SAC comparison, Insight 22).
+
+Cells:
+  II   reacher  delta=56  z = [wrist, shoulder_cos, shoulder_sin]        n=3
+  III  cheetah  delta=11  z = [rootz, rooty, bthigh, fthigh]             n=4
+
+Pairs are frames (t, t+delta) with start hop chosen so that t and t+delta land
+on the same render grid (hop | delta), so ~1.06 renders per pair instead of 2.
+Held-out EPISODES (not frames) form the eval set: eval frames must be
+distributionally independent of training pairs.
+
+Output layout (train_cell.py reads this):
+  <out>/train/{z_t, z_tp1, img_t, img_tp1, img_mean, img_std}.npy
+  <out>/eval/{z, img}.npy
+  <out>/meta.json
+
+Rendering is the CPU bottleneck (one physics.render per frame). --workers shards
+episodes across processes, each with its own MuJoCo context. On a headless Linux
+node run with MUJOCO_GL=egl.
+
+Full-scale defaults per condition: 850 train episodes x 1000 steps -> ~100k
+pairs, 32 eval episodes -> ~4k eval frames, ~2.5 GB uint8 on disk.
+
+Smoke (laptop):
+  python gen_traj_data.py --cell II --episodes 3 --eval-episodes 1 --steps 200 \
+      --out /tmp/smoke_cellII --workers 1
+"""
+import argparse
+import json
+import os
+import sys
+
+if sys.platform == "darwin":
+    os.environ.setdefault("MUJOCO_GL", "glfw")
+else:
+    os.environ.setdefault("MUJOCO_GL", "egl")
+
+import numpy as np
+
+IMG_SIZE = 64
+BURN_IN = 100
+POLICY_RHO, POLICY_SIG = 0.9, 0.6      # pinned exploration policy (Step 0)
+
+CELLS = {
+    "II": dict(domain="reacher", task="hard", delta=56, hop=8,
+               factors=["wrist", "shoulder_cos", "shoulder_sin"],
+               camera_id=0),
+    "III": dict(domain="cheetah", task="run", delta=11, hop=11,
+                factors=["rootz", "rooty", "bthigh", "fthigh"],
+                camera_id=0),
+}
+
+
+def extract_factors(cell, qpos):
+    """Cell factor vector from physics qpos (same defs as step0_spectrum.py)."""
+    if cell == "II":
+        # reacher qpos = [shoulder, wrist]; shoulder unbounded -> cos/sin
+        return np.array([qpos[1], np.cos(qpos[0]), np.sin(qpos[0])], np.float32)
+    # cheetah qpos = [rootx, rootz, rooty, bthigh, bshin, bfoot, fthigh, fshin, ffoot]
+    return np.array([qpos[1], qpos[2], qpos[3], qpos[6]], np.float32)
+
+
+def run_episode(args):
+    """One episode: pinned policy, render frames on the hop grid, return
+    (frames uint8 (F,3,H,W), factors (F,n), grid_indices)."""
+    cell, ep_seed, steps, mode = args
+    from dm_control import suite
+    spec_cell = CELLS[cell]
+    env = suite.load(spec_cell["domain"], spec_cell["task"],
+                     task_kwargs={"random": ep_seed})
+    spec = env.action_spec()
+    rng = np.random.default_rng(ep_seed)
+    a = np.zeros(spec.shape)
+    hop = spec_cell["hop"] if mode == "train" else max(spec_cell["hop"], 16)
+
+    env.reset()
+    frames, facs = [], []
+    for t in range(BURN_IN + steps):
+        a = POLICY_RHO * a + POLICY_SIG * np.sqrt(1 - POLICY_RHO ** 2) \
+            * rng.standard_normal(spec.shape)
+        ts = env.step(np.clip(a, spec.minimum, spec.maximum))
+        if t >= BURN_IN and (t - BURN_IN) % hop == 0:
+            img = env.physics.render(IMG_SIZE, IMG_SIZE,
+                                     camera_id=spec_cell["camera_id"])
+            frames.append(np.transpose(img, (2, 0, 1)))          # (3,H,W)
+            facs.append(extract_factors(cell, env.physics.data.qpos.copy()))
+        if ts.last():
+            break
+    return (np.asarray(frames, np.uint8), np.asarray(facs, np.float32), hop)
+
+
+def build(cell, n_train_ep, n_eval_ep, steps, out, workers, base_seed):
+    spec_cell = CELLS[cell]
+    delta, hop = spec_cell["delta"], spec_cell["hop"]
+    assert delta % hop == 0, "hop must divide delta so pairs share the render grid"
+    os.makedirs(os.path.join(out, "train"), exist_ok=True)
+    os.makedirs(os.path.join(out, "eval"), exist_ok=True)
+
+    jobs = [(cell, base_seed + i, steps, "train") for i in range(n_train_ep)] + \
+           [(cell, base_seed + 100_000 + i, steps, "eval") for i in range(n_eval_ep)]
+
+    if workers > 1:
+        import multiprocessing as mp
+        ctx = mp.get_context("spawn")          # each worker needs its own GL context
+        with ctx.Pool(workers) as pool:
+            results = pool.map(run_episode, jobs)
+    else:
+        results = [run_episode(j) for j in jobs]
+
+    tr, ev = results[:n_train_ep], results[n_train_ep:]
+
+    # train pairs: on the hop grid, (i, i + delta/hop) index pairs
+    k = delta // hop
+    zt, ztp, it_, itp = [], [], [], []
+    for frames, facs, _ in tr:
+        if len(frames) <= k:
+            continue
+        zt.append(facs[:-k]); ztp.append(facs[k:])
+        it_.append(frames[:-k]); itp.append(frames[k:])
+    z_t, z_tp1 = np.concatenate(zt), np.concatenate(ztp)
+    img_t, img_tp1 = np.concatenate(it_), np.concatenate(itp)
+
+    ev_img = np.concatenate([f for f, _, _ in ev])
+    ev_z = np.concatenate([z for _, z, _ in ev])
+
+    mean = (img_t.astype(np.float64) / 255.0).mean(axis=(0, 2, 3)).astype(np.float32)
+    std = (img_t.astype(np.float64) / 255.0).std(axis=(0, 2, 3)).astype(np.float32)
+
+    T = os.path.join(out, "train")
+    np.save(f"{T}/z_t.npy", z_t); np.save(f"{T}/z_tp1.npy", z_tp1)
+    np.save(f"{T}/img_t.npy", img_t); np.save(f"{T}/img_tp1.npy", img_tp1)
+    np.save(f"{T}/img_mean.npy", mean); np.save(f"{T}/img_std.npy", std)
+    E = os.path.join(out, "eval")
+    np.save(f"{E}/z.npy", ev_z); np.save(f"{E}/img.npy", ev_img)
+
+    meta = dict(cell=cell, domain=spec_cell["domain"], task=spec_cell["task"],
+                delta=delta, hop=hop, factors=spec_cell["factors"],
+                policy=dict(kind="ou", rho=POLICY_RHO, sigma=POLICY_SIG,
+                            burn_in=BURN_IN),
+                n_train_pairs=int(len(z_t)), n_eval=int(len(ev_z)),
+                train_episodes=n_train_ep, eval_episodes=n_eval_ep,
+                steps=steps, base_seed=base_seed, img_size=IMG_SIZE)
+    json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=2)
+    print(f"[{cell}] {len(z_t)} train pairs, {len(ev_z)} eval frames -> {out}")
+    print(f"      factor std (train z_t): {z_t.std(0).round(3).tolist()}")
+    # empirical rho at the spec stride: the on-the-spot spectral sanity check
+    zc = (z_t - z_t.mean(0)) / (z_t.std(0) + 1e-8)
+    zp = (z_tp1 - z_tp1.mean(0)) / (z_tp1.std(0) + 1e-8)
+    print(f"      empirical rho(delta={delta}): {(zc * zp).mean(0).round(3).tolist()}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--cell", required=True, choices=list(CELLS))
+    ap.add_argument("--episodes", type=int, default=850)
+    ap.add_argument("--eval-episodes", type=int, default=32)
+    ap.add_argument("--steps", type=int, default=1000)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--base-seed", type=int, default=7000)
+    args = ap.parse_args()
+    build(args.cell, args.episodes, args.eval_episodes, args.steps,
+          args.out, args.workers, args.base_seed)
+
+
+if __name__ == "__main__":
+    main()

@@ -39,13 +39,18 @@ AP_SLOTS="0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7" ./scripts/run_queue.sh jobs.txt
 
 `run_queue.sh` pins `CUDA_VISIBLE_DEVICES`, logs per job, and resumes on rerun.
 
-## Known blockers
+## Pipeline status
 
-1. `third_party/lejepa-id/experiments/prerender.py` hardcodes `MUJOCO_GL=glfw`; use
-   `egl` on headless Linux.
-2. `run_reacher.py` loops seeds and lambdas in-process. It needs `--seed` / `--lamb` /
-   `--reg` overrides before the job queue can parallelise.
-3. Hardcoded `/Users/Admin/...` paths in `experiments/paper/` and
-   `experiments/synthetic_ou/`.
+- `third_party/.../run_reacher.py` (Cell-I) and `experiments/pixel/train_cell.py`
+  (Cells II/III) both take `--seed / --lamb / --reg / --monitor-he2`, so
+  `scripts/gen_jobs.py` output runs one model per process. Both smoke-tested end
+  to end on laptop data (both predictors, both regularizers).
+- `experiments/pixel/gen_traj_data.py` generates the Cell-II/III trajectory
+  datasets under the pinned Step-0 exploration policy (no external h5 needed).
+  `MUJOCO_GL` is platform-aware everywhere; headless Linux uses egl.
+- Remaining known debt: hardcoded `/Users/Admin/...` paths in the OLDER
+  `experiments/paper/` and `experiments/synthetic_ou/` scripts (breaks CPU
+  reproduction on other machines; does not touch the GPU path). New scripts are
+  path-portable.
 
 Private repository. Keep it private until the paper is through review.

@@ -16,7 +16,10 @@ Normalization stats computed and saved; applied at training time.
 """
 
 import os
-os.environ.setdefault("MUJOCO_GL", "glfw")
+import sys
+# glfw needs a display (macOS dev laptop); headless Linux GPU nodes need egl.
+# Respect an explicit MUJOCO_GL from the environment in either case.
+os.environ.setdefault("MUJOCO_GL", "glfw" if sys.platform == "darwin" else "egl")
 
 import argparse
 import json

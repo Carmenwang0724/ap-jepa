@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Emit a job list for scripts/run_queue.sh, one run per line.
 
-The v6 spec is 70 pixel runs:
-Cell-I 30, Cell-II 20, Cell-III 20. Writing those by hand invites typos and
-silently unbalanced arms, so generate them.
+90 pixel runs: per cell, main arm = SIGReg (10 seeds x 2 predictors) and
+ablation arm = whitening (5 seeds x 2 predictors). Writing those by hand
+invites typos and silently unbalanced arms, so generate them.
 
     python scripts/gen_jobs.py --cell I            > jobs_cellI.txt
     python scripts/gen_jobs.py --cell II --seeds 2 > jobs_pilot.txt   # pilot first
@@ -11,15 +11,19 @@ silently unbalanced arms, so generate them.
 
     AP_DRY_RUN=1 ./scripts/run_queue.sh jobs_all.txt
 
-The emitted command lines assume the runner accepts --seed / --lamb / --reg as
-CLI overrides so that one line is exactly one model. run_reacher.py does not do
-that yet; see the README, item 1.
+Spec decisions (meeting 2026-07-27):
+  - SIGReg is part of the method, so the MAIN arms carry it; whitening-only is
+    an ablation (and doubles as the exclusion/danger exhibit). Both predictor
+    arms inside a pair always share the regularizer, so the comparison stays
+    single-variable in the predictor.
+  - NO step cap. Runs go full length. He2 content is MONITORED every eval and
+    escape events are REPORTED (rate over seeds), not avoided. An observed
+    invasion is data: it degrades single-factor control on the affected
+    coordinates only, and the monitor is part of the method.
+  - Both predictor arms get the SAME seed set (paired Wilcoxon).
 
-Discipline that this script exists to enforce:
-  - both predictor arms get the SAME seed set, so the comparison stays paired
-    and paired Wilcoxon is valid;
-  - Cell-II and Cell-III always carry --monitor-he2 and --max-steps, because
-    both are boundary regime.
+The emitted command lines assume the runner accepts --seed / --lamb / --reg as
+CLI overrides so that one line is exactly one model.
 """
 
 from __future__ import annotations
@@ -28,18 +32,23 @@ import argparse
 
 PREDICTORS = ("identity", "diagonal")
 
-# Per-cell spec. Everything a reviewer would ask "where did that number come
-# from" about traces back to the Step 0.75 / 0.9 adjudication.
+# (regularizer, n_seeds): sigreg = main results arm, whitening = ablation arm.
+ARMS = [("sigreg", 10), ("whitening", 5)]
+
+# Per-regularizer lambda. sigreg: convex weight, mid of Klindt's reported range
+# (pilot sweeps it; report per-arm best). whitening: cov-penalty weight; the
+# a1_noharm ratio adjudication put the operating point at pred:cov = 4:25,
+# i.e. cov weight 6.25 at unit pred weight. The legacy 25 was ~3x too strong
+# and manufactured a spurious no-harm gap.
+LAMB = {"sigreg": "1e-2", "whitening": "6.25"}
+
+# Per-cell spec. Every number traces back to the Step 0.75 / 0.9 adjudication.
 CELLS: dict[str, dict] = {
     "I": {
         "desc": "anisotropic-OU puppet, n=2 raw angles, safe pair rho=(0.70,0.50)",
         "runner": "third_party/lejepa-id/experiments",
         "script": "run_reacher.py --config configs/reacher_diag.yaml",
         "data": "$AP_DATA/reacher/ou/rho=0.70,0.50",
-        # two regularizer arms: SIGReg is Klindt's objective verbatim, whitening is
-        # the rotation-neutral control
-        "arms": [("sigreg", 10), ("whitening", 5)],
-        "lambs": ["1e-2"],
         "boundary": False,
     },
     "II": {
@@ -47,8 +56,6 @@ CELLS: dict[str, dict] = {
         "runner": "experiments/pixel",
         "script": "train_cell.py --cell II",
         "data": "$AP_DATA/reacher/traj/delta=56",
-        "arms": [("whitening", 10)],
-        "lambs": ["1e-2"],
         "boundary": True,   # nonparametric margin CI straddles zero at delta=56
     },
     "III": {
@@ -56,47 +63,39 @@ CELLS: dict[str, dict] = {
         "runner": "experiments/pixel",
         "script": "train_cell.py --cell III",
         "data": "$AP_DATA/cheetah/traj/delta=11",
-        "arms": [("whitening", 10)],
-        "lambs": ["1e-2"],
         "boundary": True,   # He2(rootz) - fthigh margin is negative, CI all negative
     },
 }
 
-# escape time under the OU reading is ~66k steps; cap well inside that margin
-MAX_STEPS_BOUNDARY = 30000
-
 
 def emit(cell: str, seed_cap: int | None) -> list[str]:
     spec = CELLS[cell]
-    lines = [
-        f"# ---- Cell-{cell}: {spec['desc']} ----",
-    ]
+    lines = [f"# ---- Cell-{cell}: {spec['desc']} ----"]
     if spec["boundary"]:
         lines.append(
-            f"# BOUNDARY REGIME: He2 monitor + step cap {MAX_STEPS_BOUNDARY} are mandatory, "
-            "not tunable."
+            "# BOUNDARY REGIME: full-length runs, He2 monitored every eval; escape"
+        )
+        lines.append(
+            "# events are reported as a rate over seeds, never silenced by a step cap."
         )
     n = 0
-    for reg, n_seeds in spec["arms"]:
+    for reg, n_seeds in ARMS:
         if seed_cap is not None:
             n_seeds = min(n_seeds, seed_cap)
         for seed in range(n_seeds):
-            for lamb in spec["lambs"]:
-                # inner loop over predictors keeps the paired arms adjacent in the
-                # file, which makes a half finished sweep obvious at a glance
-                for pred in PREDICTORS:
-                    cmd = (
-                        f"cd {spec['runner']} && python {spec['script']}"
-                        f" --data_dir {spec['data']}"
-                        f" --predictor {pred}"
-                        f" --reg {reg}"
-                        f" --seed {seed}"
-                        f" --lamb {lamb}"
-                    )
-                    if spec["boundary"]:
-                        cmd += f" --monitor-he2 --max-steps {MAX_STEPS_BOUNDARY}"
-                    lines.append(cmd)
-                    n += 1
+            # inner loop over predictors keeps the paired arms adjacent in the
+            # file, which makes a half finished sweep obvious at a glance
+            for pred in PREDICTORS:
+                lines.append(
+                    f"cd {spec['runner']} && python {spec['script']}"
+                    f" --data_dir {spec['data']}"
+                    f" --predictor {pred}"
+                    f" --reg {reg}"
+                    f" --seed {seed}"
+                    f" --lamb {LAMB[reg]}"
+                    f" --monitor-he2"
+                )
+                n += 1
     lines.append(f"# ---- {n} runs in Cell-{cell} ----")
     lines.append("")
     return lines

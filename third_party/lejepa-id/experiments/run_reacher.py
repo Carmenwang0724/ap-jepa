@@ -19,7 +19,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from lejepa_id.losses import SIGReg, alignment_loss
+from lejepa_id.losses import SIGReg, alignment_loss, whitening_loss
 from lejepa_id.models import make_cnn_encoder
 from lejepa_id.metrics import bidirectional_r2
 
@@ -64,6 +64,37 @@ def normalize_uint8(img_uint8, mean, std):
     return img
 
 
+class DeviceResidentPairs:
+    """Keeps the whole uint8 pair set on `device` and yields normalized batches.
+
+    A 100k-pair condition is ~2.5 GB as uint8, trivial next to A100 VRAM, so the
+    fastest data path is: move everything to the device once, normalize per batch
+    on-device, and never touch the host again. Replaces the DataLoader (whose
+    per-item CPU normalization was an 8 GB-laptop workaround) on GPU boxes.
+    Yields (img_t, img_tp1, None, None) to match the loader's tuple shape.
+    """
+    def __init__(self, img_t, img_tp1, mean, std, batch_size, device):
+        self.a = torch.from_numpy(np.ascontiguousarray(img_t)).to(device)
+        self.b = torch.from_numpy(np.ascontiguousarray(img_tp1)).to(device)
+        self.mean = torch.as_tensor(np.asarray(mean, np.float32),
+                                    device=device).view(1, 3, 1, 1)
+        self.std = torch.as_tensor(np.asarray(std, np.float32),
+                                   device=device).view(1, 3, 1, 1) + 1e-6
+        self.bs, self.device = batch_size, device
+
+    def _norm(self, u8):
+        return (u8.float().div_(255.0) - self.mean) / self.std
+
+    def __len__(self):
+        return len(self.a) // self.bs
+
+    def __iter__(self):
+        perm = torch.randperm(len(self.a), device=self.device)
+        for i in range(0, len(self.a) - self.bs + 1, self.bs):
+            idx = perm[i:i + self.bs]
+            yield self._norm(self.a[idx]), self._norm(self.b[idx]), None, None
+
+
 class ImageDataset(torch.utils.data.Dataset):
     """Lazy image-pair dataset. Keeps images as uint8 and normalizes ONE item at a time
     in __getitem__, avoiding the ~4x float32 memory blow-up of materializing all images
@@ -102,15 +133,26 @@ def extract_embeddings(encoder, images, device, batch_size=512):
     return torch.cat(embeds)
 
 
-def train_one(encoder, loader, eval_data, lamb, cfg, device, predictor_type="identity"):
-    """Train one encoder. Returns final model (no selection)."""
+def train_one(encoder, loader, eval_data, lamb, cfg, device, predictor_type="identity",
+              reg_type="sigreg", monitor_he2=False):
+    """Train one encoder. Returns final model (no selection).
+
+    reg_type:
+      sigreg    — loss = lamb * SIGReg + (1 - lamb) * L_pred  (Klindt objective)
+      whitening — loss = L_pred + lamb * ||Cov - I||²  (rotation-neutral ablation;
+                  lamb here is the cov weight; the a1_noharm ratio adjudication
+                  puts it at 6.25, recheck in the pixel pilot)
+    monitor_he2: per epoch, log max_j |corr(h_j, He2(z_k))| for every factor k on
+    the fast eval subset. No step cap — escape events are reported, not avoided.
+    """
     sigreg = SIGReg(n_slices=cfg["n_slices"]).to(device)
     opt = torch.optim.AdamW(encoder.parameters(), lr=cfg["lr"], weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"])
 
     eval_imgs, eval_z = eval_data
 
-    log = {"align": [], "sigreg": [], "total": [], "z_std": [], "r2_hz": []}
+    log = {"align": [], "sigreg": [], "total": [], "z_std": [], "r2_hz": [],
+           "he2_content": []}
 
     for epoch in range(cfg["epochs"]):
         encoder.train()
@@ -122,7 +164,6 @@ def train_one(encoder, loader, eval_data, lamb, cfg, device, predictor_type="ide
             z_tp1 = encoder(img_tp1)
 
             h = torch.stack([z_t, z_tp1], dim=0)
-            L_sig = sigreg(h)
 
             if predictor_type == "diagonal":
                 w = (z_t * z_tp1).mean(0) / (z_t.pow(2).mean(0) + 1e-6)
@@ -131,7 +172,13 @@ def train_one(encoder, loader, eval_data, lamb, cfg, device, predictor_type="ide
             else:
                 L_pred = alignment_loss(h)
 
-            loss = lamb * L_sig + (1 - lamb) * L_pred
+            if reg_type == "whitening":
+                L_reg = whitening_loss(h)
+                loss = L_pred + lamb * L_reg
+            else:
+                L_reg = sigreg(h)
+                loss = lamb * L_reg + (1 - lamb) * L_pred
+            L_sig = L_reg
 
             opt.zero_grad()
             loss.backward()
@@ -151,16 +198,28 @@ def train_one(encoder, loader, eval_data, lamb, cfg, device, predictor_type="ide
         h_eval = extract_embeddings(encoder, eval_imgs, device)
         _, r2_hz = bidirectional_r2(eval_z, h_eval)
 
+        if monitor_he2:
+            hn = h_eval.numpy()
+            zn = eval_z.numpy() if isinstance(eval_z, torch.Tensor) else np.asarray(eval_z)
+            he2 = zn ** 2 - 1.0
+            he2 = (he2 - he2.mean(0)) / (he2.std(0) + 1e-8)
+            hs = (hn - hn.mean(0)) / (hn.std(0) + 1e-8)
+            corr = np.abs(hs.T @ he2) / len(hn)             # (n_coords, n_factors)
+            log["he2_content"].append(corr.max(0).tolist())  # per-factor max |corr|
+
         for k in ep:
             log[k].append(float(np.mean(ep[k])))
         log["r2_hz"].append(r2_hz)
 
         if (epoch + 1) % 10 == 0 or epoch == 0:
+            he2_str = ""
+            if monitor_he2 and log["he2_content"]:
+                he2_str = f"  He2={max(log['he2_content'][-1]):.2f}"
             print(f"      epoch {epoch+1:3d}/{cfg['epochs']}  "
                   f"pred={log['align'][-1]:.5f}  "
-                  f"sig={log['sigreg'][-1]:.1f}  "
+                  f"reg={log['sigreg'][-1]:.4g}  "
                   f"z_std={log['z_std'][-1]:.3f}  "
-                  f"R²={r2_hz:.4f}")
+                  f"R²={r2_hz:.4f}{he2_str}")
 
     # Log diagonal predictor weights at end of training
     w_final = None
@@ -274,13 +333,33 @@ def main():
     p.add_argument("--predictor", type=str, default="identity",
                    choices=["identity", "diagonal"],
                    help="Predictor type: identity (alignment loss) or diagonal (per-dim closed-form)")
+    p.add_argument("--reg", type=str, default="sigreg",
+                   choices=["sigreg", "whitening"],
+                   help="Regularizer: sigreg (main arm) or whitening (ablation arm)")
+    p.add_argument("--seed", type=int, default=None,
+                   help="Override cfg['seeds'] with a single seed (one process = one model)")
+    p.add_argument("--lamb", type=float, default=None,
+                   help="Override cfg['lambs'] with a single value. For sigreg this is the "
+                        "convex weight; for whitening it is the cov-penalty weight (6.25 per a1_noharm)")
+    p.add_argument("--monitor-he2", dest="monitor_he2", action="store_true",
+                   help="Log per-factor He2 content every epoch (mandatory on boundary cells)")
+    p.add_argument("--gpu-data", dest="gpu_data", action="store_true",
+                   help="Keep the whole uint8 dataset device-resident (use on A100 boxes)")
     args = p.parse_args()
 
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
+    # CLI overrides so the job queue can pin one (seed, lamb) per process
+    if args.seed is not None:
+        cfg["seeds"] = [args.seed]
+    if args.lamb is not None:
+        cfg["lambs"] = [args.lamb]
 
     if torch.cuda.is_available():
         device = torch.device("cuda")
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        torch.backends.cudnn.benchmark = True
     elif torch.backends.mps.is_available():
         device = torch.device("mps")
     else:
@@ -313,9 +392,13 @@ def main():
     n_fast = cfg.get("n_eval_fast", 2000)
     eval_data_fast = (eval_imgs[:n_fast], eval_z[:n_fast])
 
-    loader = torch.utils.data.DataLoader(
-        dataset, batch_size=cfg["batch_size"], shuffle=True,
-        num_workers=4, pin_memory=True, drop_last=True)
+    if args.gpu_data:
+        loader = DeviceResidentPairs(img_t, img_tp1, train_mean, train_std,
+                                     cfg["batch_size"], device)
+    else:
+        loader = torch.utils.data.DataLoader(
+            dataset, batch_size=cfg["batch_size"], shuffle=True,
+            num_workers=4, pin_memory=True, drop_last=True)
 
     # Dataset label for output paths
     data_label = os.path.basename(args.data_dir)
@@ -325,7 +408,7 @@ def main():
 
     for lamb in cfg["lambs"]:
         for seed in cfg["seeds"]:
-            run_name = f"{data_label}_{args.predictor}_lamb={lamb:.0e}_seed={seed}"
+            run_name = f"{data_label}_{args.predictor}_{args.reg}_lamb={lamb:.0e}_seed={seed}"
             print(f"\n{'='*60}")
             print(f"  {run_name}")
             print(f"{'='*60}")
@@ -339,7 +422,8 @@ def main():
             log = train_one(
                 encoder, loader, eval_data_fast,
                 lamb=lamb, cfg=cfg, device=device,
-                predictor_type=args.predictor)
+                predictor_type=args.predictor,
+                reg_type=args.reg, monitor_he2=args.monitor_he2)
 
             # Full eval with train/test split
             metrics = final_eval(encoder, fit_imgs, fit_z,
@@ -352,6 +436,14 @@ def main():
                 "lamb": lamb,
                 "seed": seed,
                 "predictor": args.predictor,
+                "reg": args.reg,
+                "torch_version": torch.__version__,
+                "device": str(device),
+                "gpu_name": (torch.cuda.get_device_name(0)
+                             if device.type == "cuda" else None),
+                "he2_final": (log["he2_content"][-1] if log["he2_content"] else None),
+                "he2_peak": (float(np.max(log["he2_content"]))
+                             if log["he2_content"] else None),
                 "d_latent": cfg["d_latent"],
                 # Data meta (exclude 'seed' key to avoid overwriting training seed)
                 **{k: v for k, v in data_meta.items() if k != "seed"},

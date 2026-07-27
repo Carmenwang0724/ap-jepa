@@ -175,47 +175,53 @@ def monitor_acc(h_ev, z_ev, best_j):
 
 
 def interp_planning(h_ev, z_ev, rng, n_pairs=100, n_way=8):
-    """A2: latent linear interpolation, NN-decoded to true state. Path
-    efficiency = decoded path length / straight-line true distance (>=1)."""
+    """A2: latent linear interpolation, NN-decoded to true state (analysis-level
+    planning, Klindt H.12 style; rotation-invariant so parity is expected).
+    Metrics: path efficiency = decoded path length / straight-line true distance
+    (>= 1), and max deviation of decoded MIDPOINTS from the true-state chord.
+    Endpoint error is NOT a metric: the endpoints' NN is themselves by
+    construction, so it is identically zero and carries no information."""
     zs = (z_ev - z_ev.mean(0)) / (z_ev.std(0) + 1e-8)
-    ratios, end_err = [], []
+    ratios, max_dev = [], []
     N = len(h_ev)
     for _ in range(n_pairs):
         i, g = rng.choice(N, 2, replace=False)
-        alphas = np.linspace(0, 1, n_way + 2)
+        alphas = np.linspace(0, 1, n_way + 2)[1:-1]          # midpoints only
         path_lat = h_ev[i][None] * (1 - alphas[:, None]) + h_ev[g][None] * alphas[:, None]
         d = ((h_ev[None, :, :] - path_lat[:, None, :]) ** 2).sum(-1)
-        nn = d.argmin(1)
-        pz = zs[nn]
-        seg = np.linalg.norm(np.diff(pz, axis=0), axis=1).sum()
+        pz = zs[d.argmin(1)]
+        full = np.vstack([zs[i], pz, zs[g]])
+        seg = np.linalg.norm(np.diff(full, axis=0), axis=1).sum()
         direct = np.linalg.norm(zs[g] - zs[i]) + 1e-8
         ratios.append(seg / direct)
-        end_err.append(float(np.linalg.norm(pz[-1] - zs[g])))
-    return float(np.mean(ratios)), float(np.mean(end_err))
+        chord = zs[i][None] + alphas[:, None] * (zs[g] - zs[i])[None]
+        max_dev.append(float(np.linalg.norm(pz - chord, axis=1).max() / direct))
+    return float(np.mean(ratios)), float(np.mean(max_dev))
 
 
-def retrieval_servoing(h_tr, z_tr, h_ev, z_ev, best_j, k_shot, rng, n_trials=200):
-    """B2: 16-label calibrated single-coordinate setpoint retrieval."""
-    zs_mu, zs_sd = z_ev.mean(0), z_ev.std(0) + 1e-8
-    servo, drift = [], []
+def setpoint_retrieval(h_tr, z_tr, h_ev, z_ev, best_j, k_shot, rng, n_trials=200):
+    """Optional B2 proxy (appendix-tier per the 2026-07-27 meeting: closed-loop
+    control with actions was deprioritised; B1+B3 carry the payoff): K-label
+    calibrated single-coordinate setpoint retrieval. Reports only the achieved
+    error on the TARGET factor. A "drift on other factors" metric was removed:
+    in a retrieval setting nothing moves from a current state, and a mixed
+    (rotated) coordinate can even correlate with off-target factors, so drift
+    does not measure the side-effect it suggests."""
+    zs_sd = z_ev.std(0) + 1e-8
+    servo = []
     n_z = z_ev.shape[1]
     for k in range(n_z):
         j = best_j[k]
         cal_idx = rng.choice(len(h_tr), k_shot, replace=False)
         cal = LinearRegression().fit(z_tr[cal_idx, k:k + 1], h_tr[cal_idx, j])
-        errs, drs = [], []
+        errs = []
         for _ in range(n_trials // n_z):
-            cur = rng.integers(len(h_ev))
             target_z = np.quantile(z_ev[:, k], rng.uniform(0.1, 0.9))
             target_code = cal.predict([[target_z]])[0]
             pick = np.abs(h_ev[:, j] - target_code).argmin()
             errs.append(abs(z_ev[pick, k] - target_z) / zs_sd[k])
-            others = [d for d in range(n_z) if d != k]
-            drs.append(float(np.mean(np.abs((z_ev[pick, others] - z_ev[cur, others])
-                                            / zs_sd[others]))))
         servo.append(float(np.mean(errs)))
-        drift.append(float(np.mean(drs)))
-    return servo, drift
+    return servo
 
 
 # ─────────────────────────────────────────────────────────────── training ────
@@ -322,9 +328,9 @@ def main():
     single, best_j = single_coord_r2(h_tr, z_tr, h_ev, z_ev)
     mcc, mcc_per = per_axis_mcc(h_ev, z_ev)
     b3 = monitor_acc(h_ev, z_ev, best_j)
-    a2_ratio, a2_end = interp_planning(h_ev, z_ev, rng)
-    b2_servo, b2_drift = retrieval_servoing(h_tr, z_tr, h_ev, z_ev, best_j,
-                                            cfg["k_shot"], rng)
+    a2_ratio, a2_dev = interp_planning(h_ev, z_ev, rng)
+    b2_servo = setpoint_retrieval(h_tr, z_tr, h_ev, z_ev, best_j,
+                                  cfg["k_shot"], rng)
     gauge = {}
     for (c1, c2) in cell["circle_pairs"]:
         gauge[f"circle_{cell['factors'][c1]}_{cell['factors'][c2]}"] = \
@@ -349,8 +355,8 @@ def main():
         single_best_coord=best_j,
         mcc=mcc, mcc_per_axis=mcc_per,
         monitor_acc_per=b3, monitor_acc=float(np.mean(b3)),
-        a2_path_ratio=a2_ratio, a2_end_err=a2_end,
-        b2_servo_err_per=b2_servo, b2_drift_per=b2_drift,
+        a2_path_ratio=a2_ratio, a2_max_dev=a2_dev,
+        b2_servo_err_per=b2_servo,
         gauge=gauge,
         he2_final=(log["he2_content"][-1] if log["he2_content"] else None),
         he2_peak=(float(np.max(log["he2_content"])) if log["he2_content"] else None),
@@ -367,8 +373,8 @@ def main():
     print(f"\n  {run_name}")
     print(f"  probe={result['probe_r2']:.3f} single={result['single_coord_r2']:.3f} "
           f"MCC={mcc:.3f} (null {result['haar_null']}) monitor={result['monitor_acc']:.3f}")
-    print(f"  A2 path ratio={a2_ratio:.2f} end_err={a2_end:.2f}  "
-          f"B2 servo={np.mean(b2_servo):.3f} drift={np.mean(b2_drift):.3f}")
+    print(f"  A2 path ratio={a2_ratio:.2f} max_dev={a2_dev:.2f}  "
+          f"B2 servo={np.mean(b2_servo):.3f}")
     print(f"  gauge={gauge}  he2_peak={result['he2_peak']}")
     print(f"  -> {out_dir}")
 

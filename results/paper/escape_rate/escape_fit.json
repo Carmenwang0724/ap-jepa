@@ -1,5 +1,38 @@
 {
  "model": "two-channel: logit p = a0+a1*g, log lam = b0+b1*g",
+ "rung_strata": {
+  "2": {
+   "n": 10,
+   "escaped": 4,
+   "rate": 0.4,
+   "g_min": 0.03959999999999997,
+   "g_max": 0.07440000000000002
+  },
+  "3": {
+   "n": 25,
+   "escaped": 23,
+   "rate": 0.92,
+   "g_min": 0.09210000000000007,
+   "g_max": 0.1281000000000001
+  },
+  "4": {
+   "n": 10,
+   "escaped": 10,
+   "rate": 1.0,
+   "g_min": 0.13722500000000015,
+   "g_max": 0.14640000000000009
+  },
+  "6": {
+   "n": 5,
+   "escaped": 5,
+   "rate": 1.0,
+   "g_min": 0.2025,
+   "g_max": 0.2025
+  }
+ },
+ "aic_margin_only": 531.8951139195401,
+ "aic_rung_count": 536.2699845647752,
+ "rung_note": "risk is confounded between margin g and open-rung count M(rho1); the observed jump coincides with the m=3 opening at rho1 = rho2^(1/3) = 0.888",
  "theta": {
   "a0": -0.8708082146406639,
   "a1": 3.923881131868063,

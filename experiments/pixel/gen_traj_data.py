@@ -149,13 +149,47 @@ def build(cell, n_train_ep, n_eval_ep, steps, out, workers, base_seed):
                 n_train_pairs=int(len(z_t)), n_eval=int(len(ev_z)),
                 train_episodes=n_train_ep, eval_episodes=n_eval_ep,
                 steps=steps, base_seed=base_seed, img_size=IMG_SIZE)
-    json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=2)
     print(f"[{cell}] {len(z_t)} train pairs, {len(ev_z)} eval frames -> {out}")
     print(f"      factor std (train z_t): {z_t.std(0).round(3).tolist()}")
     # empirical rho at the spec stride: the on-the-spot spectral sanity check
     zc = (z_t - z_t.mean(0)) / (z_t.std(0) + 1e-8)
     zp = (z_tp1 - z_tp1.mean(0)) / (z_tp1.std(0) + 1e-8)
-    print(f"      empirical rho(delta={delta}): {(zc * zp).mean(0).round(3).tolist()}")
+    rho_emp = (zc * zp).mean(0)
+    print(f"      empirical rho(delta={delta}): {rho_emp.round(3).tolist()}")
+
+    # Nonparametric competitor ladder at the SPEC stride. Step 0.9 established
+    # that the OU 2-lambda law mispredicts in both directions (conservative on
+    # reacher, optimistic on cheetah), so which harmonic modes actually compete
+    # must be measured, never extrapolated. Any mode ranking above the fastest
+    # factor is an open rung for this cell.
+    def _acf(a, b):
+        a = (a - a.mean()) / (a.std() + 1e-12)
+        b = (b - b.mean()) / (b.std() + 1e-12)
+        return float((a * b).mean())
+
+    ladder = {}
+    names = spec_cell["factors"]
+    for k, nm in enumerate(names):
+        ladder[nm] = _acf(z_t[:, k], z_tp1[:, k])
+        ladder[f"He2({nm})"] = _acf(z_t[:, k] ** 2, z_tp1[:, k] ** 2)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            ladder[f"He11({names[i]},{names[j]})"] = _acf(
+                z_t[:, i] * z_t[:, j], z_tp1[:, i] * z_tp1[:, j])
+    ranked = sorted(ladder.items(), key=lambda kv: -kv[1])
+    rho_fastest = min(ladder[nm] for nm in names)
+    open_rungs = [k for k, v in ranked if k not in names and v > rho_fastest]
+    print("      measured ladder (spec stride):")
+    for k, v in ranked:
+        mark = " <-- OPEN RUNG" if k in open_rungs else ""
+        print(f"        {k:34s} {v:+.3f}{mark}")
+    if open_rungs:
+        print(f"      {len(open_rungs)} harmonic mode(s) rank above the fastest "
+              f"factor: monitor these during training.")
+    meta.update(ladder={k: round(v, 4) for k, v in ranked},
+                rho_fastest=round(float(rho_fastest), 4),
+                open_rungs=open_rungs)
+    json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=2)
 
 
 def main():

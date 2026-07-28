@@ -24,13 +24,16 @@ Evaluation written into result.json per run:
   A2 parity:        latent interpolation planning (Klindt-style path analysis,
                     L2 geometry, rotation-invariant -> parity expected):
                     nearest-neighbor-decoded true-state path efficiency
-  B2 payoff:        single-factor retrieval servoing with a 16-label calibrated
-                    single-coordinate cost: |achieved - target| on the target
-                    factor and mean |drift| on the others. No dynamics model and
-                    no actions -- this isolates whether the latent COST addresses
-                    the right factor, which is exactly the rotation-sensitive part.
-  He2 monitor:      per-epoch max_j |corr(h_j, He2(z_k))| per factor; he2_peak /
-                    he2_final summarized. No step cap: escape events are data.
+  B2 (appendix):    16-label calibrated single-coordinate setpoint retrieval,
+                    error on the target factor only. No dynamics and no actions,
+                    so it isolates whether the latent COST addresses the right
+                    factor; appendix-tier per the 2026-07-27 meeting.
+  ladder monitor:   per-epoch max_j |corr(h_j, mode)| over the MEASURED
+                    competitor set (He2 of each factor, He11 of each pair);
+                    he2_peak/he2_final keep the pure-He2 summary for continuity,
+                    ladder_peak/ladder_final carry the full set. No step cap:
+                    escape events are data, and the invaded MODE is now
+                    identified rather than just detected.
 
 Smoke:
   python train_cell.py --cell II --data_dir <smoke_dir> --predictor diagonal \
@@ -146,6 +149,29 @@ def pair_subspace_r2(h_tr, z_tr, h_ev, z_ev, dims):
             reg = LinearRegression().fit(h_tr[:, [j1, j2]], z_tr[:, dims])
             best = max(best, reg.score(h_ev[:, [j1, j2]], z_ev[:, dims]))
     return float(best)
+
+
+def competitor_modes(z):
+    """Standardized competitor-mode series: He2 of every factor, then He11 of
+    every factor pair. These are the modes the measured slowness ladder actually
+    ranks near the factors (step0p75); pure He_m for m >= 3 are closed at all
+    three cell spectra (rho1^3 < rho_fastest), so monitoring them would be
+    monitoring closed rungs. Deriving the open set from the OU power law is not
+    reliable in either direction (Step 0.9), which is why gen_traj_data.py
+    measures the ladder from the trajectories and this monitor tracks the
+    measured competitors rather than a theoretical depth."""
+    n = z.shape[1]
+    cols, names = [], []
+    for k in range(n):
+        cols.append(z[:, k] ** 2 - 1.0)
+        names.append(f"He2({k})")
+    for i in range(n):
+        for j in range(i + 1, n):
+            cols.append(z[:, i] * z[:, j])
+            names.append(f"He11({i},{j})")
+    S = np.stack(cols, axis=1)
+    S = (S - S.mean(0)) / (S.std(0) + 1e-8)
+    return dict(series=S, names=names)
 
 
 def per_axis_mcc(h, z):
@@ -275,7 +301,8 @@ def main():
     opt = torch.optim.AdamW(encoder.parameters(), lr=cfg["lr"], weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"])
 
-    log = {"pred": [], "reg": [], "he2_content": [], "r2_fast": []}
+    log = {"pred": [], "reg": [], "he2_content": [], "ladder_content": [],
+           "r2_fast": []}
     t0 = time.time()
     for epoch in range(cfg["epochs"]):
         encoder.train()
@@ -307,11 +334,12 @@ def main():
         r2f = float(np.mean(probe_r2(h_fast, zf, h_fast, zf)))
         log["r2_fast"].append(r2f)
         if args.monitor_he2:
-            he2 = zf ** 2 - 1.0
-            he2 = (he2 - he2.mean(0)) / (he2.std(0) + 1e-8)
             hs = (h_fast - h_fast.mean(0)) / (h_fast.std(0) + 1e-8)
-            C = np.abs(hs.T @ he2) / len(hs)
-            log["he2_content"].append(C.max(0).tolist())
+            comp = competitor_modes(zf)
+            C = np.abs(hs.T @ comp["series"]) / len(hs)
+            log["he2_content"].append(C.max(0).tolist()[:zf.shape[1]])  # He2 per factor
+            log["ladder_content"].append(dict(zip(comp["names"],
+                                                  C.max(0).round(4).tolist())))
         if (epoch + 1) % 10 == 0 or epoch == 0:
             he2s = f"  He2={max(log['he2_content'][-1]):.2f}" if log["he2_content"] else ""
             print(f"  ep {epoch+1:3d}/{cfg['epochs']} pred={log['pred'][-1]:.4f} "
@@ -360,6 +388,10 @@ def main():
         gauge=gauge,
         he2_final=(log["he2_content"][-1] if log["he2_content"] else None),
         he2_peak=(float(np.max(log["he2_content"])) if log["he2_content"] else None),
+        ladder_final=(log["ladder_content"][-1] if log["ladder_content"] else None),
+        ladder_peak=({k: max(d[k] for d in log["ladder_content"])
+                      for k in log["ladder_content"][0]}
+                     if log["ladder_content"] else None),
         epochs=cfg["epochs"], torch_version=torch.__version__,
         device=str(device),
         gpu_name=(torch.cuda.get_device_name(0) if device.type == "cuda" else None),

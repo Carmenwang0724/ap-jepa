@@ -12,6 +12,25 @@ step at which He2 content crossed the invasion criterion, or None if censored at
 the horizon. rho2 = 0.70 throughout, so margin g = rho1^2 - rho2 in [0.04, 0.20].
 Records are deduplicated by (rho1, seed) keeping the longest horizon.
 
+REVISION 2026-07-28 (Hermite-tower), a SCOPING caveat, not a new result. The
+original fit treated risk as a smooth function of the margin g alone. Under the
+tower analysis the number of OPEN RUNGS M(rho1) = floor(log rho2 / log rho1)
+also grows across this sweep (2 -> 6), since a competitor He_m opens whenever
+rho1^m > rho2. Stratified:
+    M = 2 (rho1 <= 0.88):  4/10 escaped (40%), g in [0.040, 0.074]
+    M = 3 (0.89 - 0.91):  23/25 (92%),        g in [0.092, 0.128]
+    M >= 4 (0.915+):      15/15 (100%),       g in [0.137, 0.203]
+The rate jump sits at the m = 3 opening (rho1 = rho2^(1/3) = 0.888), which is
+suggestive, BUT g and M are near-collinear by construction here (both increase
+with rho1), and the head-to-head AIC does NOT favour the rung-count model
+(margin-only 531.9 vs rung-count 536.3). So the honest reading is: this sweep
+CANNOT separate the two explanations, and the fitted curve must not be
+extrapolated to a spectrum whose (g, M) pairing differs from this sweep's.
+Separating them needs a designed sweep holding g fixed while M varies (feasible
+by moving rho2 with rho1); that is listed as future work, not claimed here.
+The conclusion that survives either reading: at the SMALLEST measured margin,
+where only M = 2 rungs are open, risk is already 40%, so the cliff stands.
+
 Model. Escape times cluster hard at the first detection grid point (2000 steps)
 at every margin, with a long tail behind them: a single exponential cannot
 produce that shape. Two-channel model, both channels with a natural reading:
@@ -46,23 +65,32 @@ GRID = 2000.0            # detection resolution of the escape monitor
 DEFAULT_T = {"v5": 30000, "v6": 60000}
 
 
+def n_open_rungs(rho1, rho2=RHO2):
+    """M(rho1) = number of open Hermite rungs (m with rho1^m > rho2)."""
+    if rho1 ** 2 <= rho2:
+        return 0
+    return int(np.floor(np.log(rho2) / np.log(rho1)))
+
+
 def load_runs():
     runs = {}
     for tag, fn in [("v5", "results_v5_dynamics.json"), ("v6", "results_v6_fine.json")]:
         for r in json.load(open(os.path.join(ROOT, "results", "synthetic_ou", fn))):
             T = r.get("n_steps", DEFAULT_T[tag])
             key = (round(r["rho1"], 4), r["seed"])
-            rec = dict(g=r["rho1"] ** 2 - RHO2, esc=r["escape_step"], T=T)
+            rec = dict(g=r["rho1"] ** 2 - RHO2, esc=r["escape_step"], T=T,
+                       rho1=r["rho1"], M=n_open_rungs(r["rho1"]))
             if key not in runs or T > runs[key]["T"]:
                 runs[key] = rec
     return list(runs.values())
 
 
-def nll(theta, runs):
+def nll(theta, runs, covariate="g"):
+    """covariate: 'g' (margin only, original) or 'M' (open-rung count)."""
     a0, a1, b0, b1 = theta
     total = 0.0
     for r in runs:
-        g = r["g"]
+        g = r[covariate] if covariate == "g" else (r["M"] - 2) / 4.0
         p = 1.0 / (1.0 + np.exp(-(a0 + a1 * g)))
         lam = np.exp(b0 + b1 * g)
         if r["esc"] is None:                                # survived to horizon
@@ -77,10 +105,11 @@ def nll(theta, runs):
     return total
 
 
-def fit(runs, x0=(-2.0, 10.0, -12.0, 20.0)):
+def fit(runs, x0=(-2.0, 10.0, -12.0, 20.0), covariate="g"):
     best = None
     for scale in [1.0, 0.3, 3.0]:
-        res = minimize(nll, np.array(x0) * scale, args=(runs,), method="Nelder-Mead",
+        res = minimize(nll, np.array(x0) * scale, args=(runs, covariate),
+                       method="Nelder-Mead",
                        options=dict(maxiter=8000, xatol=1e-6, fatol=1e-8))
         if best is None or res.fun < best.fun:
             best = res
@@ -101,6 +130,28 @@ def main():
     res = fit(runs)
     theta = res.x
     print(f"MLE theta = {np.round(theta, 3).tolist()}  nll={res.fun:.2f}")
+
+    # --- rung stratification: is the driver the margin or the channel count? ---
+    from collections import defaultdict
+    strata = defaultdict(list)
+    for r in runs:
+        strata[r["M"]].append(r)
+    print("\n=== stratified by open rungs M (tower structure) ===")
+    strat_tbl = {}
+    for M in sorted(strata):
+        rs = strata[M]
+        esc = sum(x["esc"] is not None for x in rs)
+        gs = [x["g"] for x in rs]
+        strat_tbl[M] = dict(n=len(rs), escaped=esc, rate=esc / len(rs),
+                            g_min=min(gs), g_max=max(gs))
+        print(f"  M={M}: {esc}/{len(rs)} escaped ({esc/len(rs):.0%}), "
+              f"g in [{min(gs):+.3f}, {max(gs):+.3f}]")
+    res_M = fit(runs, covariate="M")
+    aic_g, aic_M = 2 * 4 + 2 * res.fun, 2 * 4 + 2 * res_M.fun
+    print(f"  AIC: margin-only {aic_g:.1f} vs rung-count {aic_M:.1f} "
+          f"-> {'rung count' if aic_M < aic_g else 'margin'} fits better "
+          f"(delta {abs(aic_g-aic_M):.1f}; g and M are near-collinear here, so "
+          f"this sweep cannot separate them)")
 
     # bootstrap over runs
     rng = np.random.default_rng(0)
@@ -127,6 +178,13 @@ def main():
     g_star = float(gs[pe30 <= 0.10][-1]) if (pe30 <= 0.10).any() else 0.0
 
     out = dict(model="two-channel: logit p = a0+a1*g, log lam = b0+b1*g",
+               rung_strata=strat_tbl,
+               aic_margin_only=float(aic_g), aic_rung_count=float(aic_M),
+               rung_note=("margin g and open-rung count M(rho1) are near-collinear "
+                          "across this sweep; the rate jump coincides with the m=3 "
+                          "opening at rho1=rho2^(1/3)=0.888, but AIC does not favour "
+                          "the rung model, so the two are NOT separated. Do not "
+                          "extrapolate the curve to a different (g, M) pairing."),
                theta=dict(a0=theta[0], a1=theta[1], b0=theta[2], b1=theta[3]),
                n_runs=len(runs), nll=float(res.fun),
                grid=GRID, rho2=RHO2, table=table,

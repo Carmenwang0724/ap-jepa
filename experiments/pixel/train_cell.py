@@ -11,9 +11,9 @@ Cells:
        Gauge (pre-registered): wrist is evaluated coordinate-wise; the shoulder
        cos/sin pair is ONE circular coordinate, so it is evaluated as the best
        2-coordinate subspace, which absorbs the angle-offset gauge.
-  III  cheetah n=4  z = [rootz, rooty, bthigh, fthigh], delta=11.
-       {bthigh, fthigh} is a near-tie (rate ratio 1.047): additionally evaluated
-       as a 2-coordinate subspace (pre-registered concession).
+  III  cheetah n=3  z = [bthigh, bshin, ffoot], delta=11 (leg-joint respec;
+       the root-DOF quartet died on measured tumble contamination). All gaps
+       >= 0.08: coordinate-wise evaluation, no subspace concession.
 
 Evaluation written into result.json per run:
   identifiability:  per-axis MCC (Hungarian |corr|) + the Haar rotation null for
@@ -70,10 +70,13 @@ CELLS = {
                circle_pairs=[(1, 2)],     # shoulder cos/sin = one circular coord
                subspace_pairs=[],
                coordwise=[0]),            # wrist
-    "III": dict(d_latent=4, factors=["rootz", "rooty", "bthigh", "fthigh"],
+    # Respec 2026-08-07 (see gen_traj_data.py for the full rationale): leg-joint
+    # triple, measured-clean at delta=11 (margin +0.067), all adjacent gaps
+    # >= 0.08 so every coordinate is evaluated coordinate-wise, no concessions.
+    "III": dict(d_latent=3, factors=["bthigh", "bshin", "ffoot"],
                 circle_pairs=[],
-                subspace_pairs=[(2, 3)],  # bthigh/fthigh near-tie concession
-                coordwise=[0, 1, 2, 3]),
+                subspace_pairs=[],
+                coordwise=[0, 1, 2]),
 }
 
 DEFAULTS = dict(epochs=100, batch_size=256, lr=3e-3, n_slices=256,

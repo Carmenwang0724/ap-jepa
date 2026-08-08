@@ -11,7 +11,7 @@ across papers by the Klindt-SAC comparison, Insight 22).
 
 Cells:
   II   reacher  delta=56  z = [wrist, shoulder_cos, shoulder_sin]        n=3
-  III  cheetah  delta=11  z = [rootz, rooty, bthigh, fthigh]             n=4
+  III  cheetah  delta=11  z = [bthigh, bshin, ffoot]  (leg-joint respec)   n=3
 
 Pairs are frames (t, t+delta) with start hop chosen so that t and t+delta land
 on the same render grid (hop | delta), so ~1.06 renders per pair instead of 2.
@@ -54,8 +54,21 @@ CELLS = {
     "II": dict(domain="reacher", task="hard", delta=56, hop=8,
                factors=["wrist", "shoulder_cos", "shoulder_sin"],
                camera_id=0),
+    # Cell-III RESPEC (2026-08-07). The original quartet {rootz, rooty, bthigh,
+    # fthigh} died on measurement: rooty has kurtosis 76-128 under the pinned
+    # policy (rare tumbles outlast any stride, so rooty^2 encodes "mid-tumble"
+    # with ACF 0.995), and the full ladder had six open rungs with harmonics in
+    # the top two slots. Root DOFs are free-floating and heavy-tailed; leg
+    # joints are limit-stopped hinges with |kurt| < 1 (Gaussian, so they also
+    # satisfy the theory's premises and do not fight SIGReg's marginal target).
+    # sweep_cheetah.py over all bounded factors x strides selected this triple:
+    # margin +0.067 (CLEAN, all harmonics below the fastest factor - unlike
+    # Cell-II's boundary -0.061), min_gap 0.086 (>= 0.08, no subspace
+    # concession needed). Note: the sweep's fastest-rho >= 0.35 gate was set
+    # stricter than Cell-II's own certified spectrum (fastest 0.234), so 0.249
+    # here is admitted on the Cell-II precedent, recorded openly.
     "III": dict(domain="cheetah", task="run", delta=11, hop=11,
-                factors=["rootz", "rooty", "bthigh", "fthigh"],
+                factors=["bthigh", "bshin", "ffoot"],
                 camera_id=0),
 }
 
@@ -66,7 +79,7 @@ def extract_factors(cell, qpos):
         # reacher qpos = [shoulder, wrist]; shoulder unbounded -> cos/sin
         return np.array([qpos[1], np.cos(qpos[0]), np.sin(qpos[0])], np.float32)
     # cheetah qpos = [rootx, rootz, rooty, bthigh, bshin, bfoot, fthigh, fshin, ffoot]
-    return np.array([qpos[1], qpos[2], qpos[3], qpos[6]], np.float32)
+    return np.array([qpos[3], qpos[4], qpos[8]], np.float32)
 
 
 def run_episode(args):

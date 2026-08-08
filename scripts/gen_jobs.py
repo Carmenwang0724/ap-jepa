@@ -55,15 +55,15 @@ CELLS: dict[str, dict] = {
         "desc": "Reacher position frame n=3 {wrist, sh_cos, sh_sin}, delta=56",
         "runner": "experiments/pixel",
         "script": "train_cell.py --cell II",
-        "data": "$AP_DATA/reacher/traj/delta=56",
+        "data": "$AP_DATA/cellII",
         "boundary": True,   # nonparametric margin CI straddles zero at delta=56
     },
     "III": {
-        "desc": "Cheetah position quad {rootz,rooty,bthigh,fthigh} n=4, delta=11",
+        "desc": "Cheetah leg-joint triple {bthigh,bshin,ffoot} n=3, delta=11 (respec)",
         "runner": "experiments/pixel",
         "script": "train_cell.py --cell III",
-        "data": "$AP_DATA/cheetah/traj/delta=11",
-        "boundary": True,   # He2(rootz) - fthigh margin is negative, CI all negative
+        "data": "$AP_DATA/cellIII",
+        "boundary": False,  # measured margin +0.067: clean cell, monitor still on
     },
 }
 

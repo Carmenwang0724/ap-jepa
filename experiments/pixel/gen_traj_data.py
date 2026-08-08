@@ -96,6 +96,19 @@ def run_episode(args):
     hop = spec_cell["hop"] if mode == "train" else max(spec_cell["hop"], 16)
 
     env.reset()
+    if spec_cell["domain"] == "reacher":
+        # Pin the target dot to Klindt's constant (prerender.py TARGET).
+        # reacher "hard" randomizes the target per episode and the dot is
+        # VISIBLE: an episode-constant pixel factor with ACF exactly 1 at any
+        # stride, i.e. the slowest mode in the entire scene. The first pixel
+        # pilot collapsed onto it (pred -> 1e-4, probe R2 -> 0.01, all arms):
+        # the encoder spent its slots on target coordinates and encoded no
+        # joint angle at all. The puppet cell inherits this pin from
+        # prerender.py; the trajectory generator must apply it too. General
+        # lesson recorded in meta: the slowness competition runs over ALL
+        # VISIBLE state, not just the chosen z, so every visible
+        # episode-constant nuisance must be pinned or it wins.
+        env.physics.named.model.geom_pos['target', :2] = (0.1, 0.1)
     frames, facs = [], []
     for t in range(BURN_IN + steps):
         a = POLICY_RHO * a + POLICY_SIG * np.sqrt(1 - POLICY_RHO ** 2) \
@@ -159,6 +172,7 @@ def build(cell, n_train_ep, n_eval_ep, steps, out, workers, base_seed):
                 delta=delta, hop=hop, factors=spec_cell["factors"],
                 policy=dict(kind="ou", rho=POLICY_RHO, sigma=POLICY_SIG,
                             burn_in=BURN_IN),
+                target_pinned=(spec_cell["domain"] == "reacher"),
                 n_train_pairs=int(len(z_t)), n_eval=int(len(ev_z)),
                 train_episodes=n_train_ep, eval_episodes=n_eval_ep,
                 steps=steps, base_seed=base_seed, img_size=IMG_SIZE)

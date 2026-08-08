@@ -50,8 +50,12 @@ if (( N_SLOTS == 0 )); then echo "AP_SLOTS is empty" >&2; exit 2; fi
 
 mkdir -p "$LOG_DIR" "$STATE_DIR"
 
-job_id() {  # stable id from the command text
-    printf '%s' "$1" | cksum | awk '{printf "%010d", $1}'
+job_id() {  # stable id from the command text. NOTE: print, not printf %d --
+    # mawk clamps numeric formatting at 2^31-1, which collided every job whose
+    # CRC exceeded INT32_MAX onto the id 2147483647 (seen live in the first
+    # pilot: two different jobs shared that id, entangling their logs and
+    # producing false skips on resume).
+    printf '%s' "$1" | cksum | awk '{print $1}'
 }
 
 echo "[queue] repo      : $REPO_ROOT"

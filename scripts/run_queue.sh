@@ -134,7 +134,7 @@ while IFS= read -r cmd || [[ -n "$cmd" ]]; do
             echo "### gpu     : $gpu"
             echo "### started : $(date +%FT%T%z)"
             echo "### command : $cmd"
-            echo "### commit  : $(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+            echo "### commit  : $(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || cat "$REPO_ROOT/COMMIT" 2>/dev/null || echo unknown)"
             echo "###"
         } > "$log"
 

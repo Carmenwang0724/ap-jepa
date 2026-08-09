@@ -18,7 +18,19 @@ THE RULE (registered 2026-08-09, before any sweep result existed):
       frames, so the ratio is a clean retention fraction.
 
   lambda* = the LARGEST lambda whose diagonal arm has retention >= 0.85 and
-            mean alignment p < 0.05.
+            mean alignment p < 0.05 and worst-factor probe R2 >= 0.10.
+
+  AMENDMENT (2026-08-09, mid-sweep, before any result table was read). The first
+  two conditions alone can be satisfied by a COLLAPSED run, which the lambda=1e-4
+  traces show is the low-lambda failure mode: pred pinned at 0.0000, reg frozen
+  at 205.8, per-factor recovery falling to [0.01 0.04 0.07]. Collapse drives MCC
+  and the ceiling toward zero together, so align_frac stays high (0.66-0.75 in
+  those traces) on a representation carrying nothing, and retention is a ratio of
+  two near-zero numbers. The floor is a collapse filter, not a performance bar:
+  0.10 sits an order of magnitude above the collapsed runs and far below every
+  healthy run seen so far (the pilot's worst factor was 0.301 in the diagonal
+  arm), so it separates collapse from non-collapse without reordering the
+  surviving candidates. Recorded in AUDIT.md item 7.
 
       Largest, because regularization strength is what drives the frame to the
       axes; we want the strongest setting that does not pay for it in erased
@@ -38,6 +50,7 @@ import numpy as np
 
 RETENTION_MIN = 0.85
 P_MAX = 0.05
+RECOVERY_FLOOR = 0.10          # collapse filter, see the amendment above
 
 
 def load(root, cell):
@@ -124,14 +137,18 @@ def main():
               f"{row['circ']:>9.3f}{row['k2']:>8.1f}")
 
     print(f"\nPre-registered rule: largest lambda with diagonal retention >= "
-          f"{RETENTION_MIN} and mean alignment p < {P_MAX}")
+          f"{RETENTION_MIN}, mean alignment p < {P_MAX}, and worst-factor "
+          f"probe R2 >= {RECOVERY_FLOOR}")
     cands = []
-    for (reg, lamb, pred), row in table.items():
+    for (reg, lamb, pred), row in sorted(table.items(), key=lambda t: t[0][1]):
         if reg != "sigreg" or pred != "diagonal":
             continue
-        ok = (row["ret"] >= RETENTION_MIN) and (row["p"] < P_MAX)
-        print(f"  lambda={lamb:<8g} retention={row['ret']:.2f} "
-              f"p={row['p']:.4f}  -> {'PASS' if ok else 'fail'}")
+        alive = row["worst"] >= RECOVERY_FLOOR
+        ok = alive and (row["ret"] >= RETENTION_MIN) and (row["p"] < P_MAX)
+        why = "" if alive else "   <- COLLAPSED, retention/alignment meaningless"
+        print(f"  lambda={lamb:<8g} worst={row['worst']:.3f} "
+              f"retention={row['ret']:.2f} p={row['p']:.4f}  "
+              f"-> {'PASS' if ok else 'fail'}{why}")
         if ok:
             cands.append(lamb)
     if cands:

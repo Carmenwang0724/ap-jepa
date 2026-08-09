@@ -22,6 +22,8 @@ results/**/states/
 !results/paper/realdyn/*.npy
 
 # ---- run outputs ----
+scripts/jobs_phase1_*.txt
+.queue_state.pre_*/
 logs/
 runs/
 outputs/
@@ -58,3 +60,6 @@ __pycache__/
 # keep the small provenance logs that sit next to committed results
 # (a trailing comment on a pattern line would become part of the pattern, so it lives here)
 !results/**/*.log
+
+# provenance stamp written by box_push.sh; travels in the tarball, not in git
+COMMIT

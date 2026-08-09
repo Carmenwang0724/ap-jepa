@@ -18,6 +18,17 @@ Cells:
 Evaluation written into result.json per run:
   identifiability:  per-axis MCC (Hungarian |corr|) + the Haar rotation null for
                     that n; per-dim and overall probe R2 (fit train / score eval)
+  GATE:             alignment_gate = MCC against the Haar null CONDITIONED on
+                    this run's own recovery vector (AUDIT 2026-08-09 addendum).
+                    Raw MCC vs the perfect-recovery 0.828 is unpassable below
+                    probe R2 ~0.686 whatever the alignment, so 0.828 stays a
+                    reported anchor and this is the decision rule. Reduces to
+                    0.828 exactly at perfect recovery.
+  circle gauge:     for a circular factor, angular error after K labels fix the
+                    origin and handedness (k=1 reported pessimistically), plus
+                    the gauge-free subspace R2 in `gauge`
+  per-epoch trace:  r2_fast_per / single_fast_per / mcc_fast / align_frac, so
+                    information loss and alignment loss are separable in time
   B1 readability:   best single-coordinate R2 per factor (+ subspace variants
                     per the gauge notes above)
   B3 monitoring:    threshold-alarm balanced accuracy from the best single coord
@@ -145,13 +156,137 @@ def single_coord_r2(h_tr, z_tr, h_ev, z_ev):
 
 def pair_subspace_r2(h_tr, z_tr, h_ev, z_ev, dims):
     """Best 2-embedding-coordinate joint linear predictor of z[:, dims]."""
+    return best_pair_subspace(h_tr, z_tr, h_ev, z_ev, dims)[0]
+
+
+def best_pair_subspace(h_tr, z_tr, h_ev, z_ev, dims):
+    """As pair_subspace_r2, but also reports WHICH embedding pair won. The
+    circular-gauge evaluation needs the pair, because it reads an angle off it."""
     n_h = h_tr.shape[1]
-    best = -np.inf
+    best, pair = -np.inf, (0, min(1, n_h - 1))
     for j1 in range(n_h):
         for j2 in range(j1 + 1, n_h):
             reg = LinearRegression().fit(h_tr[:, [j1, j2]], z_tr[:, dims])
-            best = max(best, reg.score(h_ev[:, [j1, j2]], z_ev[:, dims]))
-    return float(best)
+            sc = reg.score(h_ev[:, [j1, j2]], z_ev[:, dims])
+            if sc > best:
+                best, pair = sc, (j1, j2)
+    return float(best), pair
+
+
+def wrap_angle(a):
+    """Wrap to (-pi, pi]."""
+    return (a + np.pi) % (2.0 * np.pi) - np.pi
+
+
+def circle_recovery(h_tr, z_tr, h_ev, z_ev, dims, rng,
+                    k_shots=(1, 2, 4, 8, 16), n_trials=200):
+    """Gauge-aware recovery of a circular factor (pre-registered for Cell-II's
+    shoulder cos/sin pair, section5_1_plan P2).
+
+    A circle survives in the representation only up to its angle origin and its
+    handedness, and no unsupervised objective can fix either. Recovery therefore
+    splits in two. The gauge-free half is how well an embedding pair spans the
+    circle at all (pair_subspace_r2, reported separately as `gauge`). The half
+    scored here is how many labels it takes to pin the gauge down, which the
+    label-efficiency argument predicts is O(1) rather than O(n^2).
+
+    The latent angle is read with NO labels: the winning pair is whitened on
+    train statistics, so an elongated circle is not scored as a broken one, and
+    phi = atan2 of the whitened pair. The k labels then fit an offset and a sign
+    and nothing else. One label cannot identify the sign, so k=1 reports the
+    WORSE of the two signs: the number never flatters what a single label buys.
+    """
+    _, (j1, j2) = best_pair_subspace(h_tr, z_tr, h_ev, z_ev, dims)
+    A_tr, A_ev = h_tr[:, [j1, j2]], h_ev[:, [j1, j2]]
+    mu = A_tr.mean(0)
+    cov = np.cov((A_tr - mu).T) + 1e-8 * np.eye(2)
+    evals, evecs = np.linalg.eigh(cov)
+    W = evecs @ np.diag(1.0 / np.sqrt(np.maximum(evals, 1e-12))) @ evecs.T
+    U_tr, U_ev = (A_tr - mu) @ W, (A_ev - mu) @ W
+    phi_tr = np.arctan2(U_tr[:, 1], U_tr[:, 0])
+    phi_ev = np.arctan2(U_ev[:, 1], U_ev[:, 0])
+    th_tr = np.arctan2(z_tr[:, dims[1]], z_tr[:, dims[0]])
+    th_ev = np.arctan2(z_ev[:, dims[1]], z_ev[:, dims[0]])
+
+    def fit_gauge(sign, idx):
+        d = wrap_angle(th_tr[idx] - sign * phi_tr[idx])
+        off = np.arctan2(np.sin(d).mean(), np.cos(d).mean())
+        cal = float(np.abs(wrap_angle(th_tr[idx] - (sign * phi_tr[idx] + off))).mean())
+        ev = float(np.median(np.abs(wrap_angle(th_ev - (sign * phi_ev + off)))))
+        return cal, ev
+
+    # Handedness is a property of the representation, not of a calibration
+    # draw, so it is settled once against all train labels. Picking it per draw
+    # by EVAL error would be oracle selection and would make one label look
+    # better than two.
+    all_idx = np.arange(len(h_tr))
+    global_sign = min((1.0, -1.0), key=lambda sg: fit_gauge(sg, all_idx)[0])
+
+    out = {}
+    for k in k_shots:
+        if k > len(h_tr):
+            continue
+        errs, given_sign = [], []
+        for _ in range(n_trials):
+            idx = rng.choice(len(h_tr), k, replace=False)
+            cands = [fit_gauge(sg, idx) for sg in (1.0, -1.0)]
+            if k == 1:
+                given_sign.append(fit_gauge(global_sign, idx)[1])
+                errs.append(max(ev for _, ev in cands))       # sign unidentified
+            else:
+                errs.append(min(cands, key=lambda t: t[0])[1])
+        out[f"k{k}_deg"] = float(np.degrees(np.median(errs)))
+        if k == 1:
+            # Splits the gauge into its two parts: one label buys the ORIGIN
+            # (this number), and the handedness bit is what the k=1 pessimistic
+            # number above is paying for. Two labels buy both.
+            out["k1_given_sign_deg"] = float(np.degrees(np.median(given_sign)))
+    grid = np.linspace(-np.pi, np.pi, 361)
+    out["chance_deg"] = float(np.degrees(
+        min(np.median(np.abs(wrap_angle(th_ev - c))) for c in grid)))
+    out["pair"] = [int(j1), int(j2)]
+    return out
+
+
+def haar_orthogonal(n, rng):
+    """Haar-uniform sample from O(n): QR of a Gaussian matrix, signs corrected."""
+    q, r = np.linalg.qr(rng.standard_normal((n, n)))
+    return q * np.sign(np.diag(r))
+
+
+def conditioned_alignment(probe_r2_per, mcc_obs, n_sim=4000, seed=0):
+    """The registered identifiability gate (AUDIT 2026-08-09, addendum item 4).
+
+    Raw MCC is bounded above by mean_k sqrt(probe R2_k), so a representation
+    that recovers only part of the latent cannot reach the perfect-recovery Haar
+    null however well aligned it is: testing against 0.828 measures recovery,
+    not alignment. The null is therefore simulated at the run's OWN recovery
+    level. For h = Q zhat with zhat_k = s_k z_k + sqrt(1 - s_k^2) e_k we have
+    corr(h_i, z_k) = Q_ik s_k exactly, and s_k = sqrt(probe R2_k) is
+    rotation-invariant, so the null is fixed by quantities the run already
+    records rather than by anything chosen after seeing the result. At s = 1 it
+    returns HAAR_NULL[n], so it generalizes that anchor instead of replacing it.
+
+    probe_r2_per MUST be measured on the same sample as mcc_obs. Matched |corr|
+    for factor k is bounded by that factor's multiple correlation with all of h
+    ON THE SAME DATA, so ceiling bounds MCC only when the two share a sample.
+    Feeding the train-fit/eval-scored probe here (which the run also reports, as
+    the honest generalization number) let a smoke run return alignment 2.31.
+    """
+    s = np.sqrt(np.clip(np.asarray(probe_r2_per, dtype=float), 0.0, 1.0))
+    rng = np.random.default_rng(seed)
+    sims = np.empty(n_sim)
+    for i in range(n_sim):
+        C = np.abs(haar_orthogonal(len(s), rng) * s[None, :])
+        rows, cols = linear_sum_assignment(-C)
+        sims[i] = C[rows, cols].mean()
+    null_mean, ceiling = float(sims.mean()), float(s.mean())
+    span = ceiling - null_mean
+    return dict(
+        null_mean=null_mean, null_sd=float(sims.std()), ceiling=ceiling,
+        alignment=(float((mcc_obs - null_mean) / span) if span > 1e-9 else None),
+        p_sim=float((1 + int((sims >= mcc_obs).sum())) / (n_sim + 1)),
+        n_sim=n_sim)
 
 
 def competitor_modes(z):
@@ -305,7 +440,8 @@ def main():
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"])
 
     log = {"pred": [], "reg": [], "he2_content": [], "ladder_content": [],
-           "r2_fast": []}
+           "r2_fast": [], "r2_fast_per": [], "single_fast_per": [],
+           "mcc_fast": [], "ceiling_fast": [], "align_frac": []}
     t0 = time.time()
     for epoch in range(cfg["epochs"]):
         encoder.train()
@@ -334,8 +470,24 @@ def main():
 
         h_fast = embed(encoder, eval_imgs[:n_fast], device)
         zf = z_ev[:n_fast]
-        r2f = float(np.mean(probe_r2(h_fast, zf, h_fast, zf)))
+        # Per factor, not just the mean. The pilot logged one r2_fast number,
+        # which cannot say WHICH factor is being eroded, and that is exactly the
+        # question the lambda sweep asks. mcc_fast / ceiling_fast add the
+        # alignment half of the same trace: align_frac is MCC as a fraction of
+        # the ceiling that this epoch's recovery allows, so an epoch that loses
+        # information does not read as an epoch that lost alignment. The full
+        # conditioned null stays a final-eval cost; align_frac is monotone in it.
+        per_f = probe_r2(h_fast, zf, h_fast, zf)
+        sing_f, _ = single_coord_r2(h_fast, zf, h_fast, zf)
+        mcc_f, _ = per_axis_mcc(h_fast, zf)
+        ceil_f = float(np.mean(np.sqrt(np.clip(per_f, 0.0, 1.0))))
+        r2f = float(np.mean(per_f))
         log["r2_fast"].append(r2f)
+        log["r2_fast_per"].append(per_f)
+        log["single_fast_per"].append(sing_f)
+        log["mcc_fast"].append(mcc_f)
+        log["ceiling_fast"].append(ceil_f)
+        log["align_frac"].append(float(mcc_f / ceil_f) if ceil_f > 1e-9 else None)
         if args.monitor_he2:
             hs = (h_fast - h_fast.mean(0)) / (h_fast.std(0) + 1e-8)
             comp = competitor_modes(zf)
@@ -345,8 +497,12 @@ def main():
                                                   C.max(0).round(4).tolist())))
         if (epoch + 1) % 10 == 0 or epoch == 0:
             he2s = f"  He2={max(log['he2_content'][-1]):.2f}" if log["he2_content"] else ""
+            af = log["align_frac"][-1]
             print(f"  ep {epoch+1:3d}/{cfg['epochs']} pred={log['pred'][-1]:.4f} "
-                  f"reg={log['reg'][-1]:.4g} R2fast={r2f:.3f}{he2s}", flush=True)
+                  f"reg={log['reg'][-1]:.4g} R2fast={r2f:.3f} "
+                  f"per=[{' '.join(f'{v:.2f}' for v in per_f)}] "
+                  f"align={af if af is not None else float('nan'):.2f}{he2s}",
+                  flush=True)
 
     # ── final eval ────────────────────────────────────────────────────────
     n_fit = min(cfg["n_fit"], len(img_t))
@@ -369,8 +525,15 @@ def main():
     for (c1, c2) in cell["subspace_pairs"]:
         gauge[f"subspace_{cell['factors'][c1]}_{cell['factors'][c2]}"] = \
             pair_subspace_r2(h_tr, z_tr, h_ev, z_ev, [c1, c2])
+    # Same-sample probe, for the gate only: see conditioned_alignment.
+    per_probe_ev = probe_r2(h_ev, z_ev, h_ev, z_ev)
+    gate = conditioned_alignment(per_probe_ev, mcc, seed=args.seed)
+    circle = {}
+    for (c1, c2) in cell["circle_pairs"]:
+        circle[f"circle_{cell['factors'][c1]}_{cell['factors'][c2]}"] = \
+            circle_recovery(h_tr, z_tr, h_ev, z_ev, [c1, c2], rng)
 
-    run_name = (f"cell{args.cell}_{args.predictor}_{args.reg}"
+    run_name =(f"cell{args.cell}_{args.predictor}_{args.reg}"
                 f"_lamb={args.lamb:g}_seed={args.seed}")
     out_dir = args.out or os.path.join(HERE, "..", "..", "results", "pixel",
                                        f"cell{args.cell}", run_name)
@@ -382,6 +545,7 @@ def main():
         haar_null=HAAR_NULL[cell["d_latent"]],
         data_meta=meta,
         probe_r2_per=per_probe, probe_r2=float(np.mean(per_probe)),
+        probe_r2_per_insample=per_probe_ev,
         single_coord_r2_per=single, single_coord_r2=float(np.mean(single)),
         single_best_coord=best_j,
         mcc=mcc, mcc_per_axis=mcc_per,
@@ -389,6 +553,8 @@ def main():
         a2_path_ratio=a2_ratio, a2_max_dev=a2_dev,
         b2_servo_err_per=b2_servo,
         gauge=gauge,
+        alignment_gate=gate,
+        circle_recovery=circle,
         he2_final=(log["he2_content"][-1] if log["he2_content"] else None),
         he2_peak=(float(np.max(log["he2_content"])) if log["he2_content"] else None),
         ladder_final=(log["ladder_content"][-1] if log["ladder_content"] else None),
@@ -404,13 +570,28 @@ def main():
     torch.save({"encoder_state_dict": encoder.state_dict(),
                 "mean": mean, "std": std, "d_latent": cell["d_latent"]},
                os.path.join(out_dir, "checkpoint.pt"))
+    # Embeddings, not just summaries: with h and z saved, every eval-side
+    # question (a non-parametric rotation null that assumes nothing about the
+    # error structure, a rotated factor basis, block metrics we have not thought
+    # of yet) is answerable without occupying the box again. ~150 KB per run,
+    # and box_pull excludes *.npy but not *.npz, so it comes home with results.
+    np.savez_compressed(
+        os.path.join(out_dir, "embeddings.npz"),
+        h_ev=h_ev.astype(np.float32), z_ev=z_ev.astype(np.float32),
+        h_tr=h_tr.astype(np.float32), z_tr=z_tr.astype(np.float32))
     json.dump(result, open(os.path.join(out_dir, "result.json"), "w"), indent=1)
     print(f"\n  {run_name}")
     print(f"  probe={result['probe_r2']:.3f} single={result['single_coord_r2']:.3f} "
           f"MCC={mcc:.3f} (null {result['haar_null']}) monitor={result['monitor_acc']:.3f}")
+    print(f"  GATE alignment={gate['alignment']:.2f} "
+          f"(MCC {mcc:.3f} vs null {gate['null_mean']:.3f}, "
+          f"ceiling {gate['ceiling']:.3f}, p={gate['p_sim']:.4f})")
     print(f"  A2 path ratio={a2_ratio:.2f} max_dev={a2_dev:.2f}  "
           f"B2 servo={np.mean(b2_servo):.3f}")
     print(f"  gauge={gauge}  he2_peak={result['he2_peak']}")
+    for name, cr in circle.items():
+        ks = " ".join(f"{k}={cr[k]:.1f}" for k in cr if k.endswith("_deg"))
+        print(f"  {name}: {ks}")
     print(f"  -> {out_dir}")
 
 

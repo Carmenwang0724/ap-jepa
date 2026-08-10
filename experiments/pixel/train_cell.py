@@ -248,13 +248,16 @@ def circle_recovery(h_tr, z_tr, h_ev, z_ev, dims, rng,
     return out
 
 
-def haar_orthogonal(n, rng):
-    """Haar-uniform sample from O(n): QR of a Gaussian matrix, signs corrected."""
-    q, r = np.linalg.qr(rng.standard_normal((n, n)))
+def haar_orthogonal(n, rng, n_rows=None):
+    """Haar-uniform sample from O(n): QR of a Gaussian matrix, signs corrected.
+    With n_rows > n, a uniform Stiefel frame (n_rows x n, orthonormal columns):
+    the null for a d_latent > n run, where n factors hide among d coordinates."""
+    q, r = np.linalg.qr(rng.standard_normal((n_rows or n, n)))
     return q * np.sign(np.diag(r))
 
 
-def conditioned_alignment(probe_r2_per, mcc_obs, n_sim=4000, seed=0):
+def conditioned_alignment(probe_r2_per, mcc_obs, n_sim=4000, seed=0,
+                          n_latent=None):
     """The registered identifiability gate (AUDIT 2026-08-09, addendum item 4).
 
     Raw MCC is bounded above by mean_k sqrt(probe R2_k), so a representation
@@ -277,7 +280,7 @@ def conditioned_alignment(probe_r2_per, mcc_obs, n_sim=4000, seed=0):
     rng = np.random.default_rng(seed)
     sims = np.empty(n_sim)
     for i in range(n_sim):
-        C = np.abs(haar_orthogonal(len(s), rng) * s[None, :])
+        C = np.abs(haar_orthogonal(len(s), rng, n_rows=n_latent) * s[None, :])
         rows, cols = linear_sum_assignment(-C)
         sims[i] = C[rows, cols].mean()
     null_mean, ceiling = float(sims.mean()), float(s.mean())
@@ -400,9 +403,14 @@ def main():
     p.add_argument("--monitor-he2", dest="monitor_he2", action="store_true")
     p.add_argument("--epochs", type=int, default=None)
     p.add_argument("--out", default=None)
+    p.add_argument("--d_latent", type=int, default=None,
+                   help="override the cell's latent width (slot-economy runs: "
+                        "give unmodeled scene state somewhere to live)")
     args = p.parse_args()
 
-    cell = CELLS[args.cell]
+    cell = dict(CELLS[args.cell])
+    if args.d_latent:
+        cell["d_latent"] = args.d_latent
     cfg = dict(DEFAULTS)
     if args.epochs:
         cfg["epochs"] = args.epochs
@@ -533,14 +541,16 @@ def main():
             pair_subspace_r2(h_tr, z_tr, h_ev, z_ev, [c1, c2])
     # Same-sample probe, for the gate only: see conditioned_alignment.
     per_probe_ev = probe_r2(h_ev, z_ev, h_ev, z_ev)
-    gate = conditioned_alignment(per_probe_ev, mcc, seed=args.seed)
+    gate = conditioned_alignment(per_probe_ev, mcc, seed=args.seed,
+                                 n_latent=cell["d_latent"])
     circle = {}
     for (c1, c2) in cell["circle_pairs"]:
         circle[f"circle_{cell['factors'][c1]}_{cell['factors'][c2]}"] = \
             circle_recovery(h_tr, z_tr, h_ev, z_ev, [c1, c2], rng)
 
-    run_name =(f"cell{args.cell}_{args.predictor}_{args.reg}"
-                f"_lamb={args.lamb:g}_seed={args.seed}")
+    run_name = (f"cell{args.cell}_{args.predictor}_{args.reg}"
+                f"_lamb={args.lamb:g}_seed={args.seed}"
+                + (f"_d={cell['d_latent']}" if args.d_latent else ""))
     out_dir = args.out or os.path.join(HERE, "..", "..", "results", "pixel",
                                        f"cell{args.cell}", run_name)
     os.makedirs(out_dir, exist_ok=True)
@@ -548,7 +558,7 @@ def main():
         run_name=run_name, cell=args.cell, predictor=args.predictor,
         reg=args.reg, lamb=args.lamb, seed=args.seed,
         factors=cell["factors"], d_latent=cell["d_latent"],
-        haar_null=HAAR_NULL[cell["d_latent"]],
+        haar_null=HAAR_NULL.get(cell["d_latent"]),
         data_meta=meta,
         probe_r2_per=per_probe, probe_r2=float(np.mean(per_probe)),
         probe_r2_per_insample=per_probe_ev,

@@ -98,16 +98,19 @@ def main():
 
     groups = {}
     for r in runs:
-        groups.setdefault((r["reg"], float(r["lamb"]), r["predictor"]), []).append(r)
+        # d_latent is part of the group key: base-width and widened (_d=N) runs
+        # share reg/lambda/predictor and would otherwise average together.
+        groups.setdefault((r["reg"], float(r["lamb"]), r["predictor"],
+                           int(r.get("d_latent") or 3)), []).append(r)
 
-    hdr = (f"{'reg':<10}{'lambda':>8}  {'pred':<9}{'n':>2}  {'probe':>13}"
+    hdr = (f"{'reg':<10}{'lambda':>8}  {'pred':<9}{'d':>2}{'n':>3}  {'probe':>13}"
            f"{'worst f':>9}{'reten':>7}{'MCC':>7}{'align':>7}{'p':>8}"
            f"{'circleR2':>9}{'k2 deg':>8}{'he2fin':>8}")
     print(hdr)
     print("-" * len(hdr))
     table = {}
-    for (reg, lamb, pred) in sorted(groups, key=lambda t: (t[0], t[1], t[2])):
-        rs = groups[(reg, lamb, pred)]
+    for (reg, lamb, pred, dl) in sorted(groups):
+        rs = groups[(reg, lamb, pred, dl)]
         probe_m, probe_s = agg(rs, "probe_r2")
         per = np.asarray([r["probe_r2_per"] for r in rs], dtype=float)
         worst = float(per.mean(0).min())
@@ -132,8 +135,8 @@ def main():
                    circ=float(np.mean(circ)) if circ else float("nan"),
                    k2=float(np.mean(k2)) if k2 else float("nan"),
                    he2=float(np.mean(he2)) if he2 else float("nan"))
-        table[(reg, lamb, pred)] = row
-        print(f"{reg:<10}{lamb:>8g}  {pred:<9}{len(rs):>2}  "
+        table[(reg, lamb, pred, dl)] = row
+        print(f"{reg:<10}{lamb:>8g}  {pred:<9}{dl:>2}{len(rs):>3}  "
               f"{probe_m:>7.3f}±{probe_s:<5.3f}{worst:>9.3f}{ret:>7.2f}"
               f"{mcc_m:>7.3f}{row['align']:>7.2f}{row['p']:>8.4f}"
               f"{row['circ']:>9.3f}{row['k2']:>8.1f}{row['he2']:>8.2f}")
@@ -142,9 +145,11 @@ def main():
           f"{RETENTION_MIN}, mean alignment p < {P_MAX}, and worst-factor "
           f"probe R2 >= {RECOVERY_FLOOR}")
     cands = []
-    for (reg, lamb, pred), row in sorted(table.items(), key=lambda t: t[0][1]):
-        if reg != "sigreg" or pred != "diagonal":
-            continue
+    base_d = min(dl for (_, _, _, dl) in table)   # selection is for the cell's
+    for (reg, lamb, pred, dl), row in sorted(table.items(), key=lambda t: t[0][1]):
+        if reg != "sigreg" or pred != "diagonal" or dl != base_d:
+            continue                               # registered width; _d=N runs
+                                                   # are diagnostics
         alive = row["worst"] >= RECOVERY_FLOOR
         ok = alive and (row["ret"] >= RETENTION_MIN) and (row["p"] < P_MAX)
         why = "" if alive else "   <- COLLAPSED, retention/alignment meaningless"

@@ -70,6 +70,19 @@ CELLS = {
     "III": dict(domain="cheetah", task="run", delta=11, hop=11,
                 factors=["bthigh", "bshin", "ffoot"],
                 camera_id=0),
+    # IIIP = Cell-III with a PLAIN FLOOR (registered 2026-08-10). The tracking
+    # camera erases rootx the COORDINATE, but the checkered ground scrolls with
+    # it, so rootx mod the tile length stays visible, ultra-slow (rootx is a
+    # random walk under the pinned policy), and the d=8 slot audit measured it
+    # occupying 42/120 slots (rootx_phase full-h probe up to 0.72, per-slot
+    # |corr| up to 0.78, best tile L=2.0): the single largest occupier class,
+    # ahead of rootz. Untexturing the floor removes it, the same legitimacy
+    # class as the target pin above: an unmodeled VISIBLE DOF the camera design
+    # already intends to erase. With it gone the visible state is exactly the 8
+    # remaining qpos DOFs, matching d_latent=8 seat for seat.
+    "IIIP": dict(domain="cheetah", task="run", delta=11, hop=11,
+                 factors=["bthigh", "bshin", "ffoot"],
+                 camera_id=0, plain_floor=True),
 }
 
 
@@ -109,6 +122,16 @@ def run_episode(args):
         # VISIBLE state, not just the chosen z, so every visible
         # episode-constant nuisance must be pinned or it wins.
         env.physics.named.model.geom_pos['target', :2] = (0.1, 0.1)
+    if spec_cell.get("plain_floor"):
+        # See the IIIP entry in CELLS for the audit numbers behind this.
+        # Detaching the texture leaves the material's flat rgba, so the ground
+        # renders uniform and rootx carries no pixel signature at all.
+        try:
+            env.physics.named.model.mat_texid['grid'] = -1
+        except KeyError:
+            for name in env.physics.named.model.mat_texid.axes.row.names:
+                if 'grid' in name or 'ground' in name or 'floor' in name:
+                    env.physics.named.model.mat_texid[name] = -1
     frames, facs = [], []
     for t in range(BURN_IN + steps):
         a = POLICY_RHO * a + POLICY_SIG * np.sqrt(1 - POLICY_RHO ** 2) \
@@ -173,6 +196,7 @@ def build(cell, n_train_ep, n_eval_ep, steps, out, workers, base_seed):
                 policy=dict(kind="ou", rho=POLICY_RHO, sigma=POLICY_SIG,
                             burn_in=BURN_IN),
                 target_pinned=(spec_cell["domain"] == "reacher"),
+                plain_floor=bool(spec_cell.get("plain_floor", False)),
                 n_train_pairs=int(len(z_t)), n_eval=int(len(ev_z)),
                 train_episodes=n_train_ep, eval_episodes=n_eval_ep,
                 steps=steps, base_seed=base_seed, img_size=IMG_SIZE)

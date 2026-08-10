@@ -85,6 +85,14 @@ CELLS = {
     "I": dict(d_latent=2, factors=["shoulder", "wrist"],
               circle_pairs=[], subspace_pairs=[],
               coordwise=[0, 1]),
+    # IF = Cell-I at the FRONTIER spectrum (0.50, 0.30), registered with the
+    # design law (AUDIT, commit 3db4289) before any Cell-I run: same spectral
+    # gap 0.20 as (0.70, 0.50) but margin 0.050 instead of 0.010. The thin-
+    # margin half of the law's prediction landed (whitening at +0.010 invaded
+    # 40/40); this cell is the other half.
+    "IF": dict(d_latent=2, factors=["shoulder", "wrist"],
+               circle_pairs=[], subspace_pairs=[],
+               coordwise=[0, 1]),
     "II": dict(d_latent=3, factors=["wrist", "shoulder_cos", "shoulder_sin"],
                circle_pairs=[(1, 2)],     # shoulder cos/sin = one circular coord
                subspace_pairs=[],
@@ -96,6 +104,13 @@ CELLS = {
                 circle_pairs=[],
                 subspace_pairs=[],
                 coordwise=[0, 1, 2]),
+    # IIIP = Cell-III on plain-floor data (gen_traj_data CELLS["IIIP"]): the
+    # scrolling ground texture was the largest slot occupier in the d=8 audit
+    # (42/120 slots); with it removed the visible state is exactly 8 DOFs.
+    "IIIP": dict(d_latent=3, factors=["bthigh", "bshin", "ffoot"],
+                 circle_pairs=[],
+                 subspace_pairs=[],
+                 coordwise=[0, 1, 2]),
 }
 
 DEFAULTS = dict(epochs=100, batch_size=256, lr=3e-3, n_slices=256,

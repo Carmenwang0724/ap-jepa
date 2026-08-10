@@ -55,6 +55,9 @@ def main():
     p.add_argument("--rho", default="0.70,0.50")
     p.add_argument("--out", default=os.path.join(data, "cellI"))
     p.add_argument("--factors", default="shoulder,wrist")
+    p.add_argument("--tag", default="I",
+                   help="cell tag written to meta.json (I, or IF for the "
+                        "frontier spectrum) so run names cannot collide")
     args = p.parse_args()
 
     rho = [float(x) for x in args.rho.split(",")]
@@ -90,7 +93,7 @@ def main():
     top_competitor = max(competitors.values())
     margin = rho_fastest - top_competitor
 
-    meta = dict(cell="I", domain="reacher", task="ou_puppet", type="ou",
+    meta = dict(cell=args.tag, domain="reacher", task="ou_puppet", type="ou",
                 rho=rho, factors=factors, delta=1, target_pinned=True,
                 n_train_pairs=int(n_train), n_eval=int(n_eval),
                 ladder=ladder, ladder_kind="analytic",

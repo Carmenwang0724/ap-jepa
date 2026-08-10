@@ -441,16 +441,20 @@ def main():
 
     log = {"pred": [], "reg": [], "he2_content": [], "ladder_content": [],
            "r2_fast": [], "r2_fast_per": [], "single_fast_per": [],
-           "mcc_fast": [], "ceiling_fast": [], "align_frac": []}
+           "mcc_fast": [], "ceiling_fast": [], "align_frac": [], "w_per": []}
     t0 = time.time()
     for epoch in range(cfg["epochs"]):
         encoder.train()
-        ep_pred, ep_reg = [], []
+        ep_pred, ep_reg, ep_w = [], [], []
         for x_t, x_tp1 in loader:
             y_t, y_tp1 = encoder(x_t), encoder(x_tp1)
             h = torch.stack([y_t, y_tp1], dim=0)
             if args.predictor == "diagonal":
                 w = (y_t * y_tp1).mean(0) / (y_t.pow(2).mean(0) + 1e-6)
+                # The fitted gain is the collapse-channel thermometer (Phase 1:
+                # the diagonal arm dies at lambda <= 1e-3 with pred pinned at 0
+                # while identity survives; w -> 0 is that feedback loop turning).
+                ep_w.append(w.detach().cpu().numpy())
                 L_pred = (w * y_t - y_tp1).pow(2).mean()
             else:
                 L_pred = alignment_loss(h)
@@ -467,6 +471,8 @@ def main():
         sched.step()
         log["pred"].append(float(np.mean(ep_pred)))
         log["reg"].append(float(np.mean(ep_reg)))
+        if ep_w:
+            log["w_per"].append(np.mean(ep_w, 0).tolist())
 
         h_fast = embed(encoder, eval_imgs[:n_fast], device)
         zf = z_ev[:n_fast]
@@ -561,6 +567,7 @@ def main():
         ladder_peak=({k: max(d[k] for d in log["ladder_content"])
                       for k in log["ladder_content"][0]}
                      if log["ladder_content"] else None),
+        w_final=(log["w_per"][-1] if log["w_per"] else None),
         epochs=cfg["epochs"], torch_version=torch.__version__,
         device=str(device),
         gpu_name=(torch.cuda.get_device_name(0) if device.type == "cuda" else None),

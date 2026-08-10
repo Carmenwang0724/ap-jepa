@@ -102,7 +102,7 @@ def main():
 
     hdr = (f"{'reg':<10}{'lambda':>8}  {'pred':<9}{'n':>2}  {'probe':>13}"
            f"{'worst f':>9}{'reten':>7}{'MCC':>7}{'align':>7}{'p':>8}"
-           f"{'circleR2':>9}{'k2 deg':>8}")
+           f"{'circleR2':>9}{'k2 deg':>8}{'he2fin':>8}")
     print(hdr)
     print("-" * len(hdr))
     table = {}
@@ -125,16 +125,18 @@ def main():
             for cr in r.get("circle_recovery", {}).values():
                 if "k2_deg" in cr:
                     k2.append(cr["k2_deg"])
+        he2 = [max(r["he2_final"]) for r in rs if r.get("he2_final")]
         row = dict(n=len(rs), probe=probe_m, worst=worst, ret=ret, mcc=mcc_m,
                    align=float(np.mean(al)) if al else float("nan"),
                    p=float(np.mean(p)) if p else float("nan"),
                    circ=float(np.mean(circ)) if circ else float("nan"),
-                   k2=float(np.mean(k2)) if k2 else float("nan"))
+                   k2=float(np.mean(k2)) if k2 else float("nan"),
+                   he2=float(np.mean(he2)) if he2 else float("nan"))
         table[(reg, lamb, pred)] = row
         print(f"{reg:<10}{lamb:>8g}  {pred:<9}{len(rs):>2}  "
               f"{probe_m:>7.3f}±{probe_s:<5.3f}{worst:>9.3f}{ret:>7.2f}"
               f"{mcc_m:>7.3f}{row['align']:>7.2f}{row['p']:>8.4f}"
-              f"{row['circ']:>9.3f}{row['k2']:>8.1f}")
+              f"{row['circ']:>9.3f}{row['k2']:>8.1f}{row['he2']:>8.2f}")
 
     print(f"\nPre-registered rule: largest lambda with diagonal retention >= "
           f"{RETENTION_MIN}, mean alignment p < {P_MAX}, and worst-factor "

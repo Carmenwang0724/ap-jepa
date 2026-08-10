@@ -77,6 +77,14 @@ from scipy.optimize import linear_sum_assignment                     # noqa: E40
 HAAR_NULL = {2: 0.900, 3: 0.828, 4: 0.774, 5: 0.729}
 
 CELLS = {
+    # Cell-I is the OU puppet (prepare_cellI.py builds its data_dir): z is drawn
+    # as standard normal joint angles and the frame is a deterministic render of
+    # z alone, so the theory's premises hold by construction and there is no
+    # unmodeled slow content for the slots to be auctioned to. n=2, no gauge
+    # freedom, coordinate-wise throughout.
+    "I": dict(d_latent=2, factors=["shoulder", "wrist"],
+              circle_pairs=[], subspace_pairs=[],
+              coordwise=[0, 1]),
     "II": dict(d_latent=3, factors=["wrist", "shoulder_cos", "shoulder_sin"],
                circle_pairs=[(1, 2)],     # shoulder cos/sin = one circular coord
                subspace_pairs=[],

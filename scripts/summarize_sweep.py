@@ -99,8 +99,10 @@ def main():
     groups = {}
     for r in runs:
         # d_latent is part of the group key: base-width and widened (_d=N) runs
-        # share reg/lambda/predictor and would otherwise average together.
-        groups.setdefault((r["reg"], float(r["lamb"]), r["predictor"],
+        # share reg/lambda/predictor and would otherwise average together. The
+        # wanchor variants fold into the reg label for the same reason.
+        reg = r["reg"] + (f"+wa{r['wanchor']:g}" if r.get("wanchor") else "")
+        groups.setdefault((reg, float(r["lamb"]), r["predictor"],
                            int(r.get("d_latent") or 3)), []).append(r)
 
     hdr = (f"{'reg':<10}{'lambda':>8}  {'pred':<9}{'d':>2}{'n':>3}  {'probe':>13}"

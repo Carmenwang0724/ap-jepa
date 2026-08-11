@@ -429,7 +429,18 @@ def main():
     p.add_argument("--d_latent", type=int, default=None,
                    help="override the cell's latent width (slot-economy runs: "
                         "give unmodeled scene state somewhere to live)")
+    p.add_argument("--wanchor", type=float, default=0.0,
+                   help="additive whitening anchor on top of the SIGReg convex "
+                        "combination. The two regularisers patch each other's "
+                        "measured failure modes: whitening pins the variance "
+                        "(closing the BN ratchet and the opt-out escape route) "
+                        "but admits harmonics; SIGReg repels harmonics but "
+                        "leaves variance soft at low lambda. Same shape as the "
+                        "synthetic library's combined gaussianity_loss "
+                        "(pred + cov + kurt).")
     args = p.parse_args()
+    if args.wanchor > 0 and args.reg != "sigreg":
+        raise SystemExit("--wanchor composes with --reg sigreg only")
 
     cell = dict(CELLS[args.cell])
     if args.d_latent:
@@ -495,6 +506,8 @@ def main():
             else:
                 L_reg = sigreg(h)
                 loss = args.lamb * L_reg + (1 - args.lamb) * L_pred
+                if args.wanchor > 0:
+                    loss = loss + args.wanchor * whitening_loss(h)
             opt.zero_grad(); loss.backward()
             torch.nn.utils.clip_grad_norm_(encoder.parameters(), 1.0)
             opt.step()
@@ -571,7 +584,8 @@ def main():
         circle[f"circle_{cell['factors'][c1]}_{cell['factors'][c2]}"] = \
             circle_recovery(h_tr, z_tr, h_ev, z_ev, [c1, c2], rng)
 
-    run_name = (f"cell{args.cell}_{args.predictor}_{args.reg}"
+    run_name = (f"cell{args.cell}_{args.predictor}"
+                f"{'_wa=%g' % args.wanchor if args.wanchor > 0 else ''}_{args.reg}"
                 f"_lamb={args.lamb:g}_seed={args.seed}"
                 + (f"_d={cell['d_latent']}" if args.d_latent else ""))
     out_dir = args.out or os.path.join(HERE, "..", "..", "results", "pixel",
@@ -579,6 +593,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     result = dict(
         run_name=run_name, cell=args.cell, predictor=args.predictor,
+        wanchor=args.wanchor,
         reg=args.reg, lamb=args.lamb, seed=args.seed,
         factors=cell["factors"], d_latent=cell["d_latent"],
         haar_null=HAAR_NULL.get(cell["d_latent"]),

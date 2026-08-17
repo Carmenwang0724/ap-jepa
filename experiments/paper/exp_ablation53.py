@@ -159,7 +159,7 @@ def run(arm, pred_kind, reg_kind, seed, steps, device):
     z = z.cpu().numpy()
     out = dict(arm=arm, predictor=pred_kind, reg=reg_kind, seed=seed,
                mcc=mcc(h, z), single=single_mean(h, z), probe=probe_mean(h, z),
-               rho=RHO, null_o4=0.774)
+               rho=RHO, steps=steps, null_o4=0.774)
     if pred_kind == "learned":
         out["w_final"] = learned_w.detach().cpu().tolist()
     return out
@@ -175,10 +175,21 @@ def main():
               else "mps" if torch.backends.mps.is_available() else "cpu")
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "ablation53.jsonl")
+    # Resume keys on (arm, seed, rho, steps): a bare (arm, seed) key would
+    # silently accept stale results from a run at a DIFFERENT spectrum or
+    # budget as "done" -- exactly what happened when this file's RHO was
+    # corrected (AUDIT 2026-08-17) but the box still held the old jsonl.
+    sig = (tuple(round(x, 6) for x in RHO), args.steps)
     done = set()
     if os.path.exists(path):
         with open(path) as f:
-            done = {(json.loads(l)["arm"], json.loads(l)["seed"]) for l in f if l.strip()}
+            for l in f:
+                if not l.strip():
+                    continue
+                r = json.loads(l)
+                r_sig = (tuple(round(x, 6) for x in r.get("rho", [])), r.get("steps", args.steps))
+                if r_sig == sig:
+                    done.add((r["arm"], r["seed"]))
     for (arm, pk, rk), seed in itertools.product(
             [a for a in ARMS if a[0] in args.arms], args.seeds):
         if (arm, seed) in done:

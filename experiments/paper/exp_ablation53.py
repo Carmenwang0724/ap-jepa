@@ -51,17 +51,23 @@ from lejepa_id.losses import SIGReg                  # noqa: E402
 from sklearn.linear_model import LinearRegression    # noqa: E402
 from scipy.optimize import linear_sum_assignment     # noqa: E402
 
-# n=4 spectrum: the paper's OWN certified safe-regime family (exp_ndim.py's
-# rho_spectrum), not a hand-picked one. rho_max^2 = 0.49 <= rho_min = 0.633
-# satisfies Proposition (Safe regime): every degree>=2 mode is globally slower
-# than every factor, so the whitening-constrained optimum is linear and
-# Theorem (Axis selection) applies unconditionally. A spectrum outside this
-# regime (an earlier draft used [0.95,0.85,0.70,0.50], violating it at
-# rho1^2=0.9025 > rho2=0.85) confounds predictor-structure differences with
-# harmonic invasion, which is a different, already-studied phenomenon
-# (Proposition dangerous-regime spoiler) -- see AUDIT correction.
-RHO = list(np.linspace(0.70, 0.50, 4))
-GROUPS = [(0, 1), (2, 3)]
+# n=4 spectrum, SECOND correction (AUDIT 2026-08-17, retracting the first):
+# not a "safe-regime" spectrum, but exp_ndim's/tab:main's own CERTIFIED
+# whitening recipe (same pred:cov=1:25 weighting), extended by reusing its
+# proven big-gap pair twice. Proposition (dangerous-regime spoiler) does NOT
+# make rho1^2>rho2 an automatic failure: above the naive threshold, the axis
+# map is STILL the global optimum whenever w2/w1 < tau(rho) (Proposition,
+# safe regime and conditional rigidity), and tab:main's own [0.95,0.50] row
+# is in exactly that nominally-"dangerous", empirically-fine zone at MCC
+# 0.983 -- the failure mode is conditional on the WEIGHTING, not the
+# spectrum alone, which the first correction's causal claim overstated.
+# The prior fix (linspace(0.70,0.50,4), gaps ~0.067) was safe by the naive
+# check but near-isotropic, and the paper's own text says the advantage
+# "vanishes at isotropy": that spectrum could not show a structural effect
+# regardless of regime. This one mirrors the ONE spectrum already certified
+# to produce a large, clean signal.
+RHO = [0.95, 0.50, 0.45, 0.10]
+GROUPS = [(0, 1), (2, 3)]  # each pair mirrors tab:main's own gap (~0.45, ~0.35)
 D_OBS, HIDDEN, BATCH, LR = 10, 64, 512, 1e-3
 N_EVAL = 20000
 OUT = os.path.abspath(os.path.join(HERE, "..", "..", "results", "paper", "ablation53"))

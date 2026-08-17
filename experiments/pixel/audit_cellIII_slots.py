@@ -167,6 +167,10 @@ def main():
         "results/pixel/cellIII/cellIII_*_sigreg_lamb=0.5_seed=*_d=8,"
         "results/pixel/cellIII/cellIII_diagonal_sigreg_lamb=0.1_seed=*_d=8"))
     ap.add_argument("--episodes", type=int, default=32)
+    ap.add_argument("--plain-floor", action="store_true",
+                    help="roll audit episodes with the ground texture detached, "
+                         "matching IIIP training data; without it an IIIP "
+                         "checkpoint is probed out of domain")
     ap.add_argument("--steps", type=int, default=250)
     args = ap.parse_args()
 
@@ -177,6 +181,13 @@ def main():
     print(f"{len(ckpts)} checkpoints, {args.episodes} fresh episodes x {args.steps} steps")
 
     env = suite.load("cheetah", "run")
+    if args.plain_floor:
+        try:
+            env.physics.named.model.mat_texid['grid'] = -1
+        except KeyError:
+            for name in env.physics.named.model.mat_texid.axes.row.names:
+                if 'grid' in name or 'ground' in name or 'floor' in name:
+                    env.physics.named.model.mat_texid[name] = -1
     F, QP, QV, EP = [], [], [], []
     for e in range(args.episodes):
         f, qp, qv = rollout(env, np.random.default_rng(777_000 + e), args.steps)

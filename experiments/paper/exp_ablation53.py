@@ -66,8 +66,14 @@ from scipy.optimize import linear_sum_assignment     # noqa: E402
 # "vanishes at isotropy": that spectrum could not show a structural effect
 # regardless of regime. This one mirrors the ONE spectrum already certified
 # to produce a large, clean signal.
-RHO = [0.95, 0.50, 0.45, 0.10]
-GROUPS = [(0, 1), (2, 3)]  # each pair mirrors tab:main's own gap (~0.45, ~0.35)
+# Pre-run refinement of the third correction (no run of [0.95,0.50,0.45,0.10]
+# ever executed): that draft placed factors 1 and 2 at 0.50 vs 0.45, a 0.05
+# near-tie ACROSS the group boundary, confounding exactly the group-tied vs
+# diagonal comparison the table exists to make. Uniform large gaps instead:
+# 0.25 everywhere, inside tab:main's demonstrated signal range (its 0.20-0.30
+# gap rows give diagonal MCC 0.877-0.974 vs identity ~0.83).
+RHO = [0.95, 0.70, 0.45, 0.20]
+GROUPS = [(0, 1), (2, 3)]  # within-group and across-group gaps all 0.25
 D_OBS, HIDDEN, BATCH, LR = 10, 64, 512, 1e-3
 N_EVAL = 20000
 OUT = os.path.abspath(os.path.join(HERE, "..", "..", "results", "paper", "ablation53"))

@@ -25,7 +25,7 @@ zero-cost reuse:
 Setup mirrors the certified synthetic protocol (exp_downstream): OU latents,
 frozen random-MLP mixing to d_obs=10, whitening loss at the baked 1:25 ratio,
 Adam 1e-3, batch 512, 12k steps, MCC/single/probe on 20k fresh states.
-n=4 with rho=[0.95,0.85,0.70,0.50]; O(4) rotation null is 0.774.
+n=4 with the certified safe spectrum linspace(0.70,0.50,4); O(4) null 0.774.
 
     python exp_ablation53.py --steps 12000 --seeds 0 1 2 3 4
 """
@@ -51,7 +51,16 @@ from lejepa_id.losses import SIGReg                  # noqa: E402
 from sklearn.linear_model import LinearRegression    # noqa: E402
 from scipy.optimize import linear_sum_assignment     # noqa: E402
 
-RHO = [0.95, 0.85, 0.70, 0.50]
+# n=4 spectrum: the paper's OWN certified safe-regime family (exp_ndim.py's
+# rho_spectrum), not a hand-picked one. rho_max^2 = 0.49 <= rho_min = 0.633
+# satisfies Proposition (Safe regime): every degree>=2 mode is globally slower
+# than every factor, so the whitening-constrained optimum is linear and
+# Theorem (Axis selection) applies unconditionally. A spectrum outside this
+# regime (an earlier draft used [0.95,0.85,0.70,0.50], violating it at
+# rho1^2=0.9025 > rho2=0.85) confounds predictor-structure differences with
+# harmonic invasion, which is a different, already-studied phenomenon
+# (Proposition dangerous-regime spoiler) -- see AUDIT correction.
+RHO = list(np.linspace(0.70, 0.50, 4))
 GROUPS = [(0, 1), (2, 3)]
 D_OBS, HIDDEN, BATCH, LR = 10, 64, 512, 1e-3
 N_EVAL = 20000
@@ -158,7 +167,7 @@ def run(arm, pred_kind, reg_kind, seed, steps, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=12000)
+    ap.add_argument("--steps", type=int, default=15000)  # matches exp_ndim's certified n=4 budget
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--arms", nargs="+", default=[a[0] for a in ARMS])
     args = ap.parse_args()

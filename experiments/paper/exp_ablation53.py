@@ -218,7 +218,7 @@ def main():
         if (arm, seed) in done:
             print(f"[skip] {arm} seed={seed}")
             continue
-        r = run(arm, pk, rk, seed, args.steps, device)
+        r = run(arm, pk, rk, seed, args.steps, device, cosine=args.cosine)
         with open(path, "a") as f:
             f.write(json.dumps(r) + "\n")
         print(f"[done] {arm} seed={seed}  mcc={r['mcc']:.3f} "

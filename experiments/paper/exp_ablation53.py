@@ -134,7 +134,7 @@ def probe_mean(h, z):
                           for k in range(z.shape[1])]))
 
 
-def run(arm, pred_kind, reg_kind, seed, steps, device):
+def run(arm, pred_kind, reg_kind, seed, steps, device, cosine=False):
     torch.manual_seed(seed)
     n = len(RHO)
     g = MixingFunction(n, D_OBS, seed=100 + seed).to(device)
@@ -145,6 +145,8 @@ def run(arm, pred_kind, reg_kind, seed, steps, device):
         learned_w = torch.nn.Parameter(torch.ones(n, device=device))
         params.append(learned_w)
     opt = torch.optim.Adam(params, lr=LR)
+    sched = (torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps)
+             if cosine else None)
     sig = SIGReg(n_slices=256).to(device) if reg_kind == "sigreg" else None
     rho = torch.tensor(RHO, dtype=torch.float32, device=device)
     noise = torch.sqrt(1 - rho ** 2)
@@ -164,6 +166,8 @@ def run(arm, pred_kind, reg_kind, seed, steps, device):
             loss = torch.nn.functional.mse_loss(pred, yp) \
                  + 25.0 * sig(torch.stack([y, yp]))
         opt.zero_grad(); loss.backward(); opt.step()
+        if sched is not None:
+            sched.step()
 
     with torch.no_grad():
         z = torch.randn(N_EVAL, n, device=device)
@@ -171,7 +175,7 @@ def run(arm, pred_kind, reg_kind, seed, steps, device):
     z = z.cpu().numpy()
     out = dict(arm=arm, predictor=pred_kind, reg=reg_kind, seed=seed,
                mcc=mcc(h, z), single=single_mean(h, z), probe=probe_mean(h, z),
-               rho=RHO, steps=steps, null_o4=0.774)
+               rho=RHO, steps=steps, cosine=cosine, null_o4=0.774)
     if pred_kind == "learned":
         out["w_final"] = learned_w.detach().cpu().tolist()
     return out
@@ -182,6 +186,12 @@ def main():
     ap.add_argument("--steps", type=int, default=15000)  # matches exp_ndim's certified n=4 budget
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--arms", nargs="+", default=[a[0] for a in ARMS])
+    ap.add_argument("--cosine", action="store_true",
+                    help="anneal the LR to zero over the budget, matching the "
+                         "pixel cells' train_cell recipe; freezes the "
+                         "representation near its peak instead of grinding "
+                         "past it (the constant-LR 45k run reproduced the "
+                         "pixel erosion on the fast factors)")
     args = ap.parse_args()
     device = ("cuda" if torch.cuda.is_available()
               else "mps" if torch.backends.mps.is_available() else "cpu")
@@ -191,7 +201,7 @@ def main():
     # silently accept stale results from a run at a DIFFERENT spectrum or
     # budget as "done" -- exactly what happened when this file's RHO was
     # corrected (AUDIT 2026-08-17) but the box still held the old jsonl.
-    sig = (tuple(round(x, 6) for x in RHO), args.steps)
+    sig = (tuple(round(x, 6) for x in RHO), args.steps, bool(args.cosine))
     done = set()
     if os.path.exists(path):
         with open(path) as f:
@@ -199,7 +209,8 @@ def main():
                 if not l.strip():
                     continue
                 r = json.loads(l)
-                r_sig = (tuple(round(x, 6) for x in r.get("rho", [])), r.get("steps", args.steps))
+                r_sig = (tuple(round(x, 6) for x in r.get("rho", [])),
+                         r.get("steps", args.steps), bool(r.get("cosine", False)))
                 if r_sig == sig:
                     done.add((r["arm"], r["seed"]))
     for (arm, pk, rk), seed in itertools.product(

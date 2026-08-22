@@ -70,10 +70,15 @@ def grade(h, z, ep, seed):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pattern",
+                    default="results/pixel/cellIIIP/cellIIIP_*_sigreg_lamb=0.5_*_d=8")
+    ap.add_argument("--out", default="fullpose_exam.json")
+    args = ap.parse_args()
     repo = os.path.abspath(os.path.join(HERE, "..", ".."))
-    ckpts = sorted(glob.glob(os.path.join(
-        repo, "results/pixel/cellIIIP/cellIIIP_*_sigreg_lamb=0.5_*_d=8/checkpoint.pt")))
-    print(f"{len(ckpts)} IIIP lamb=0.5 checkpoints")
+    ckpts = sorted(glob.glob(os.path.join(repo, args.pattern, "checkpoint.pt")))
+    print(f"{len(ckpts)} checkpoints match {args.pattern}")
 
     env = suite.load("cheetah", "run")
     F, QP, EP = [], [], []
@@ -105,7 +110,7 @@ def main():
         print(f"{run}: mcc8={rec['mcc']:.3f} align={rec['alignment']:.2f} "
               f"p={rec['p']:.4f} rootz_axis={rec['axis_corr'].get(1, 0):.2f}")
 
-    dst = os.path.join(repo, "results/pixel/cellIIIP/fullpose_exam.json")
+    dst = os.path.join(repo, "results/pixel/cellIIIP", args.out)
     json.dump(dict(qpos=QPOS, visible=VISIBLE, runs=out), open(dst, "w"), indent=1)
     print("->", dst)
 

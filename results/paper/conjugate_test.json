@@ -1,0 +1,38 @@
+{
+ "bthigh|fshin": {
+  "note": "degenerate pair",
+  "lag1_class": "complex",
+  "modulus": 0.9891171120513772,
+  "omega": 0.004565650053649104,
+  "period_steps": 1376.186355359789,
+  "boot_complex_frac": 0.992,
+  "lag11_class": "real",
+  "cc_peak_tau": 20,
+  "cc_peak": -0.1655608588883837,
+  "cc_zero": 0.052171836292133386
+ },
+ "bfoot|bshin": {
+  "note": "second near-degenerate pair",
+  "lag1_class": "complex",
+  "modulus": 0.9862358227583956,
+  "omega": 0.002275719226185595,
+  "period_steps": 2760.9668340812996,
+  "boot_complex_frac": 0.904,
+  "lag11_class": "real",
+  "cc_peak_tau": -5,
+  "cc_peak": 0.07817916719451214,
+  "cc_zero": 0.07257004147588071
+ },
+ "rootz|bthigh": {
+  "note": "well-separated CONTROL",
+  "lag1_class": "complex",
+  "modulus": 0.9917138692245595,
+  "omega": 0.005959889375951226,
+  "period_steps": 1054.2452906144354,
+  "boot_complex_frac": 0.995,
+  "lag11_class": "real",
+  "cc_peak_tau": -20,
+  "cc_peak": -0.2269031458022047,
+  "cc_zero": -0.0806652511095737
+ }
+}

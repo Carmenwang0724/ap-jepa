@@ -15,7 +15,9 @@ import numpy as np
 from scipy.stats import wilcoxon
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-BASE = os.path.join(REPO, "results", "pixel", "cellIIIP")
+_CANDS = [os.path.join(REPO, "results", "pixel", "cellIIIP"),
+          os.path.join(os.path.dirname(REPO), "results_gpu", "results", "pixel", "cellIIIP")]
+BASE = next((c for c in _CANDS if os.path.exists(os.path.join(c, "fullpose_d16_lamb0.1.json"))), _CANDS[0])
 DS, LS = [8, 16, 32], ["0.1", "0.5"]
 VIS = [str(k) for k in range(1, 9)]
 LEGS = ["3", "4", "8"]                      # bthigh, bshin, ffoot

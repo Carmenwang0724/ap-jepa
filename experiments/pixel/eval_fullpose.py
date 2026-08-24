@@ -80,7 +80,11 @@ def main():
     ckpts = sorted(glob.glob(os.path.join(repo, args.pattern, "checkpoint.pt")))
     print(f"{len(ckpts)} checkpoints match {args.pattern}")
 
-    env = suite.load("cheetah", "run")
+    # Fixed task seed: without it env.reset() draws initial states from an
+    # OS-entropy RandomState, so every invocation grades on DIFFERENT frames
+    # and gate p-values carry cross-batch variance (found 2026-08-24: the
+    # identity arm's rejection count moved 2/10 -> 4/10 between batches).
+    env = suite.load("cheetah", "run", task_kwargs={"random": 424242})
     F, QP, EP = [], [], []
     for e in range(32):
         f, qp = rollout(env, np.random.default_rng(999_000 + e), 250)

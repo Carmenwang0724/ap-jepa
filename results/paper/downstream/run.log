@@ -19,4 +19,4 @@
   identity: full_probe_R2=0.962  single_coord_R2=0.786  monitor_acc=0.872
   diagonal: full_probe_R2=0.939  single_coord_R2=0.918  monitor_acc=0.949
 
-Saved -> /Users/Admin/JEPA/results/paper/downstream/downstream_results.json
+Saved -> results/paper/downstream/downstream_results.json

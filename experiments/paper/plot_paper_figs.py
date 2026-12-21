@@ -1,11 +1,16 @@
 """Generate the paper's headline 3-panel figure from released result JSONs."""
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import json, os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-FIGDIR = "/Users/Admin/JEPA/paper/figs"
+FIGDIR = str(REPO_ROOT / "figs")
 os.makedirs(FIGDIR, exist_ok=True)
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "figure.dpi": 150, "font.family": "serif"})
@@ -14,7 +19,7 @@ C_ID, C_DI, C_WH, C_GA = "#4477AA", "#CC3311", "#4477AA", "#CC3311"
 
 def panel_A(ax):
     """MCC vs anisotropy gap: identity vs diagonal (Exp 1)."""
-    d = json.load(open("/Users/Admin/JEPA/lejepa-id/upstream/experiments/results/synthetic_diag/results_v3.json"))
+    d = json.load(open(str(REPO_ROOT / "third_party/lejepa-id/experiments/results/synthetic_diag/results_v3.json")))
     gaps = {}
     for r in d:
         g = round(r["rho"][0] - r["rho"][1], 3)
@@ -33,15 +38,15 @@ def panel_A(ax):
 
 
 def panel_B(ax):
-    """Phase transition: whitening vs gaussianity MCC + He2 content vs rho1 (rho2=0.7)."""
-    d = json.load(open("/Users/Admin/JEPA/results/synthetic_ou/results_v4.json"))
+    """Phase transition: whitening vs added kurtosis penalty, MCC vs rho1 (rho2=0.7)."""
+    d = json.load(open(str(REPO_ROOT / "results/synthetic_ou/results_v4.json")))
     agg = {}
     for r in d:
         agg.setdefault((r["rho1"], r["method"]), {"mcc": [], "he2": []})
         agg[(r["rho1"], r["method"])]["mcc"].append(r["mcc"])
         agg[(r["rho1"], r["method"])]["he2"].append(r["he2_content"])
     r1s = sorted({k[0] for k in agg})
-    for meth, c, lab in [("whitening", C_WH, "whitening"), ("gaussianity", C_GA, "Gaussianity")]:
+    for meth, c, lab in [("whitening", C_WH, "whitening"), ("gaussianity", C_GA, "whitening + kurtosis")]:
         m = [np.mean(agg[(r, meth)]["mcc"]) for r in r1s]
         s = [np.std(agg[(r, meth)]["mcc"]) for r in r1s]
         ax.errorbar(r1s, m, yerr=s, marker="o", color=c, label=lab, capsize=2, lw=1.6, ms=3.5)
@@ -56,7 +61,7 @@ def panel_B(ax):
 
 def panel_C(ax):
     """Rate law: RMS(theta) vs N, log-log, measured vs predicted."""
-    d = json.load(open("/Users/Admin/JEPA/results/paper/rate/rate_results.json"))
+    d = json.load(open(str(REPO_ROOT / "results/paper/rate/rate_results.json")))
     data = d["sweep_N"]["data"]
     N = [x["N"] for x in data]
     rms = [x["rms_weighted"] for x in data]
@@ -64,7 +69,7 @@ def panel_C(ax):
     ax.loglog(N, rms, "o", color=C_DI, label="measured RMS", ms=4.5)
     ax.loglog(N, pred, "-", color="k", lw=1.3,
               label=r"$\frac{\sqrt{(1-\rho_1)(1-\rho_2)}}{(\rho_1-\rho_2)\sqrt{N}}$")
-    ax.set_xlabel(r"trajectory length $N$")
+    ax.set_xlabel(r"independent pairs $N$")
     ax.set_ylabel(r"RMS recovered angle $\hat\theta$")
     ax.set_title("(c) finite-sample rate", fontsize=9)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")

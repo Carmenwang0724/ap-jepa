@@ -7,6 +7,11 @@ B) Extended training at rho1=0.88 (200k steps). Tests whether the small-margin
    regime eventually collapses given enough time. Prediction: yes, with escape
    time ~ C/0.074 ~ 36k steps (but v5 showed no escape in 60k, so maybe 100-200k).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import torch
 import numpy as np
 import json
@@ -27,7 +32,7 @@ LR = 1e-3
 N_EVAL = 10000
 MIXING_SEED = 0
 SEEDS = [42, 123, 456, 789, 1337]
-RESULTS_DIR = "/Users/Admin/Desktop Pet/results/synthetic_ou"
+RESULTS_DIR = str(REPO_ROOT / "results/synthetic_ou")
 RESULTS_FILE = os.path.join(RESULTS_DIR, "results_v6_fine.json")
 
 EXPERIMENTS = [

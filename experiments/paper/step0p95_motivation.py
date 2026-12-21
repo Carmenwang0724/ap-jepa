@@ -43,19 +43,24 @@ Preregistered predictions & DEATH CONDITION (never revised post hoc):
 
 CPU only, ~1-2 h. Outputs -> results/paper/step0p95/
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 import torch.nn as nn
 
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/synthetic_ou")
+sys.path.insert(0, str(REPO_ROOT / "experiments/synthetic_ou"))
 from data import MixingFunction            # noqa: E402
 from losses import whitening_loss          # noqa: E402
 from scipy.optimize import linear_sum_assignment   # noqa: E402
 from sklearn.linear_model import LinearRegression, LogisticRegression  # noqa: E402
 from sklearn.neural_network import MLPRegressor, MLPClassifier         # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/step0p95"
+OUT_DIR = str(REPO_ROOT / "results/paper/step0p95")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 SETTINGS = {

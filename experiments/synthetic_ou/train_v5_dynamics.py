@@ -9,6 +9,11 @@ per-step advantage ~ (rho1^2 - rho2), so escape time diverges as rho1^2 -> rho2+
 Only whitening is run (the method that collapses). Gaussianity is the control shown
 already-flat in v4.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import torch
 import numpy as np
 import json
@@ -32,7 +37,7 @@ LOG_EVERY = 2000
 LR = 1e-3
 N_EVAL = 10000
 MIXING_SEED = 0
-RESULTS_DIR = "/Users/Admin/Desktop Pet/results/synthetic_ou"
+RESULTS_DIR = str(REPO_ROOT / "results/synthetic_ou")
 RESULTS_FILE = os.path.join(RESULTS_DIR, "results_v5_dynamics.json")
 
 

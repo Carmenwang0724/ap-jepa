@@ -10,7 +10,7 @@ Task, matching the existing monitor protocol: for each factor, the alarm is
 "factor below its median". The rule is a threshold on the single best
 coordinate, chosen and calibrated on the fit episodes and scored on held-out
 episodes. We report BALANCED accuracy, so 0.5 is chance regardless of class
-skew. Predictions D1-D4 are registered in AUDIT.md.
+skew. Predictions D1-D4 were registered in advance.
 
     CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0 python eval_monitor.py
 """

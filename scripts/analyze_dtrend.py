@@ -5,7 +5,7 @@ Reads results/pixel/cellIIIP/fullpose_d{D}_lamb{L}.json (from eval_fullpose
 four registered predictions P1-P4 exactly as defined here. No other metric
 may be quoted for the trend without an explicit post-hoc disclosure.
 
-    python scripts/analyze_dtrend.py            # run locally after box_pull
+    python scripts/analyze_dtrend.py            # run locally after pulling the results
 """
 import glob
 import json

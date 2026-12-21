@@ -9,12 +9,13 @@ SUBDIR=${2:-tworoom/subjepa_smoke}
 MAX_EPOCHS=${3:-1}
 shift 3 2>/dev/null || true
 
-export STABLEWM_HOME=/Users/Admin/.stable-wm
+export STABLEWM_HOME=${STABLEWM_HOME:-$HOME/.stable-wm}
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 export HYDRA_FULL_ERROR=1
 export TOKENIZERS_PARALLELISM=false
-CONDA=/Users/Admin/JEPA/experiments/lewm_tworoom/condaenv
-ROOT=/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA
+HERE="$(cd "$(dirname "$0")" && pwd)"
+CONDA="$HERE/condaenv"
+ROOT="$HERE/Sub-JEPA"
 
 cd "$ROOT"
 PYTHONPATH=. "$CONDA/bin/python" le-wm/train.py \

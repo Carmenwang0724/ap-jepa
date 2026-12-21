@@ -16,11 +16,16 @@ budget, then evaluate on held-out episodes:
 CPU is used throughout (MPS is ~50x slower here: the SIGReg (K,T,B,num_proj,knots)
 tensor falls back to CPU op-by-op).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, time, json, argparse
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA")
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA/le-wm")
+sys.path.insert(0, str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA"))
+sys.path.insert(0, str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA/le-wm"))
 
 import numpy as np
 import torch
@@ -32,8 +37,8 @@ from module import ARPredictor, Embedder, MLP
 from subjepa import MultiSubspaceSIGReg
 from stable_pretraining.backbone.utils import vit_hf
 
-H5 = "/Users/Admin/.stable-wm/datasets/tworoom_subset.h5"
-OUT_DIR = "/Users/Admin/JEPA/results/lewm_tworoom"
+H5 = os.path.expanduser("~/.stable-wm/datasets/tworoom_subset.h5")
+OUT_DIR = str(REPO_ROOT / "results/lewm_tworoom")
 IMG, PATCH, HID = 224, 14, 192
 HISTORY, NPREDS, FRAMESKIP, ACT_DIM = 3, 1, 5, 2
 T = HISTORY + NPREDS

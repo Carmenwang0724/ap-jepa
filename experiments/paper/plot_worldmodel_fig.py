@@ -14,6 +14,11 @@ at a representative angle (the rotation is arbitrary and differs run to run). A 
 used as the mixing g so every panel is a real image of one pipeline (the main experiments use a
 higher-dimensional random-MLP g).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys
 import numpy as np
 import torch
@@ -22,10 +27,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.optimize import linear_sum_assignment
 
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/synthetic_ou")
+sys.path.insert(0, str(REPO_ROOT / "experiments/synthetic_ou"))
 from losses import whitening_loss  # noqa: E402
 
-FIGDIR = "/Users/Admin/JEPA/paper/figs"
+FIGDIR = str(REPO_ROOT / "figs")
 os.makedirs(FIGDIR, exist_ok=True)
 
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix"})

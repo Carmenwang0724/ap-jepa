@@ -33,4 +33,4 @@
   n=5 identity: MCC=0.688 +/- 0.025
   n=5 diagonal: MCC=0.715 +/- 0.029
 
-Saved -> /Users/Admin/JEPA/results/paper/ndim/ndim_results.json
+Saved -> results/paper/ndim/ndim_results.json

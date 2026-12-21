@@ -10,6 +10,11 @@ cannot be axis-resolved?  Prediction (preregistered here, before running):
 If instead factor 0 ALSO shows no window / low ceiling, the failure is structural and
 the 5.1 decision headline must be rescoped.  Diagnostic only - 5 seeds, not a gate.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import json
 import os
 import sys
@@ -21,7 +26,7 @@ from step0p95_motivation import (  # noqa: E402
     SETTINGS, embed, head_readout, pick_readout, pretrain_encoder,
 )
 
-OUT = "/Users/Admin/JEPA/results/paper/step0p95/perfactor_diag.json"
+OUT = str(REPO_ROOT / "results/paper/step0p95/perfactor_diag.json")
 KS = [3, 8, 12, 50]
 SEEDS = range(5)
 

@@ -123,4 +123,4 @@ eval frames: 2500
   LeWM(K=1)        pred=0.0871 probeR2=0.8684 MCC=0.9320 PR=1.86
   Sub-JEPA(K=32)   pred=0.0876 probeR2=0.8121 MCC=0.9020 PR=3.02
 
-Saved /Users/Admin/JEPA/results/lewm_tworoom/compare_results.json
+Saved results/lewm_tworoom/compare_results.json

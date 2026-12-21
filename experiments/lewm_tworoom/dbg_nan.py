@@ -1,8 +1,13 @@
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os,sys
 os.environ.setdefault("HF_HUB_OFFLINE","1"); os.environ.setdefault("TRANSFORMERS_OFFLINE","1")
-sys.path.insert(0,"/Users/Admin/JEPA/experiments/lewm_tworoom")
-sys.path.insert(0,"/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA")
-sys.path.insert(0,"/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA/le-wm")
+sys.path.insert(0,str(REPO_ROOT / "experiments/lewm_tworoom"))
+sys.path.insert(0,str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA"))
+sys.path.insert(0,str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA/le-wm"))
 import numpy as np, torch, hdf5plugin, h5py
 from train_compare import build_model, SubsetSampler, HISTORY, NPREDS
 from subjepa import MultiSubspaceSIGReg

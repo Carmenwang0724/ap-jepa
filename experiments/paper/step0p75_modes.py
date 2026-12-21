@@ -21,16 +21,21 @@ Part B — full-state synthetic replay (mode competition ON):
 
 CPU only. Outputs -> results/paper/step0p75/
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from step0_spectrum import ENVS, collect, episode_curves, pooled, fit_lambda, BURN_IN  # noqa
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/step0p75"
+OUT_DIR = str(REPO_ROOT / "results/paper/step0p75")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 TARGETS = {

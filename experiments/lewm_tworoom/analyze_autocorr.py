@@ -16,6 +16,11 @@ Outputs:
   - results/lewm_tworoom/autocorr_spectrum.json
   - saves small state arrays to results/lewm_tworoom/states/*.npy for reuse
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os
 import sys
 import json
@@ -23,7 +28,7 @@ import numpy as np
 import h5py
 
 HOME = os.environ.get("STABLEWM_HOME", os.path.expanduser("~/.stable-wm"))
-OUT_DIR = "/Users/Admin/JEPA/results/lewm_tworoom"
+OUT_DIR = str(REPO_ROOT / "results/lewm_tworoom")
 STATE_DIR = os.path.join(OUT_DIR, "states")
 FRAMESKIP = 5
 

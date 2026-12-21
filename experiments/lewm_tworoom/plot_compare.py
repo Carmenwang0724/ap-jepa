@@ -5,13 +5,18 @@ Panel B: proprio axis-recovery (R2 / MCC) bar comparison.
 Panel C: embedding covariance eigenspectrum (top-k) + participation ratio.
 Also renders the Two-Room autocorrelation spectrum (from autocorr_spectrum.json).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, json
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = "/Users/Admin/JEPA/results/lewm_tworoom"
+OUT = str(REPO_ROOT / "results/lewm_tworoom")
 
 
 def main():

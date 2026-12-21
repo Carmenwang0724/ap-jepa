@@ -12,18 +12,23 @@ breaker is the predictor, isolating the dimensionality question.
 
 Reuses the verified modules in experiments/synthetic_ou/.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from data import MixingFunction          # noqa: E402
 from models import Encoder               # noqa: E402
 from losses import whitening_loss        # noqa: E402
 from evaluate import compute_mcc         # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/ndim"
+OUT_DIR = str(REPO_ROOT / "results/paper/ndim")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 BATCH = 512

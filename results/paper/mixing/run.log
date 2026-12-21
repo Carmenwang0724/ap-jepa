@@ -61,4 +61,4 @@
   deep_gelu identity: MCC=0.656 +/- 0.189 (n=9)
   deep_gelu diagonal: MCC=0.678 +/- 0.199 (n=9)
 
-Saved -> /Users/Admin/JEPA/results/paper/mixing/mixing_results.json
+Saved -> results/paper/mixing/mixing_results.json

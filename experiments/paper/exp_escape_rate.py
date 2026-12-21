@@ -1,9 +1,9 @@
 """
 Experiment E (escape rate): P(He2 invasion) as a function of the danger margin.
 
-The meeting request (2026-07-27): a quantitative statement of "how close may the
+The goal: a quantitative statement of "how close may the
 slowest factor sit to the boundary before the He2 spoiler becomes likely", to
-replace the rejected step-cap heuristic with monitored full-length runs plus a
+replace the step-cap heuristic with monitored full-length runs plus a
 calibrated risk number.
 
 Data: the v5/v6 whitening-arm escape records (results/synthetic_ou/

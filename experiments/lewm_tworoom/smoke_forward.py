@@ -2,12 +2,17 @@
 steps on real Two-Room subset batches. Bypasses Lightning/Manager to pinpoint whether
 the model+loss compute correctly and how fast, separate from the training harness.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, time
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA")
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/lewm_tworoom/Sub-JEPA/le-wm")
+sys.path.insert(0, str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA"))
+sys.path.insert(0, str(REPO_ROOT / "experiments/lewm_tworoom/Sub-JEPA/le-wm"))
 
 import numpy as np
 import torch
@@ -23,7 +28,7 @@ from module import ARPredictor, Embedder, MLP
 from subjepa import MultiSubspaceSIGReg
 from stable_pretraining.backbone.utils import vit_hf
 
-H5 = "/Users/Admin/.stable-wm/datasets/tworoom_subset.h5"
+H5 = os.path.expanduser("~/.stable-wm/datasets/tworoom_subset.h5")
 IMG = 224; PATCH = 14; HID = 192; HISTORY = 3; NPREDS = 1; FRAMESKIP = 5
 ACT_DIM = 2
 

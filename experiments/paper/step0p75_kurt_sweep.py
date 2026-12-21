@@ -11,16 +11,21 @@ Sweep: n5 whitening (exclusion control, 3 seeds) ; n5 gaussianity lam_kurt in {3
 (5 seeds each). Success = velocities still ENTER (best|corr| > 0.45 both) AND MCC rises
 toward the subspace-feasible ceiling (~0.85; sin/cos pair unresolvable at gap 0.014).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/synthetic_ou")
+sys.path.insert(0, str(REPO_ROOT / "experiments/synthetic_ou"))
 from data import MixingFunction                      # noqa: E402
 from losses import whitening_loss, gaussianity_loss  # noqa: E402
 from scipy.optimize import linear_sum_assignment     # noqa: E402
 
-OUT = "/Users/Admin/JEPA/results/paper/step0p75/kurt_sweep.json"
+OUT = str(REPO_ROOT / "results/paper/step0p75/kurt_sweep.json")
 LAM = {"wrist": 0.011886, "shoulder_sin": 0.023605, "shoulder_cos": 0.025939,
        "shoulder_vel": 0.068935, "wrist_vel": 0.100093}
 FN = ["wrist", "shoulder_sin", "shoulder_cos", "shoulder_vel", "wrist_vel"]

@@ -6,8 +6,8 @@ full-probe R2 is identity 0.962+-0.009 vs diagonal 0.939+-0.024. Unpaired stds
 overlap, but the PAIRED comparison is unambiguous: the diff is negative in 8/8
 seeds, Wilcoxon p=0.0078. Full-probe R2 is rotation-invariant, so the
 identifiability class cannot explain it; something about the diagonal training
-dynamics costs ~0.02 of linear decodability. The no-harm claim (meeting
-2026-07-27: "diagonal should not be worse on aggregate metrics") currently fails
+dynamics costs ~0.02 of linear decodability. The no-harm claim
+("diagonal should not be worse on aggregate metrics") currently fails
 in the synthetic tiny-MLP setup, and we need the mechanism before pixels.
 
 Hypotheses:

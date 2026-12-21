@@ -13,18 +13,23 @@ at exactly the spectra the pixel experiments will face. Pre-registered predictio
 
 CPU-only; ~40-70 min total. Resume-safe (skips finished cells).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time, argparse
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from data import MixingFunction            # noqa: E402
 from models import Encoder                 # noqa: E402
 from losses import whitening_loss, gaussianity_loss   # noqa: E402
 from scipy.optimize import linear_sum_assignment      # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/step0p5"
+OUT_DIR = str(REPO_ROOT / "results/paper/step0p5")
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT = os.path.join(OUT_DIR, "replay_results.json")
 

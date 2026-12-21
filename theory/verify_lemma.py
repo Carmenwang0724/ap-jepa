@@ -1,6 +1,6 @@
 """
 Numerical verification of the 2D anisotropic-OU linear-optimality / axis-selection
-results derived in 2026-06-18_linear-optimality-lemma_2D-OU.md.
+results of the paper (Proposition 1 and the whitening regime of Proposition 2).
 
 Reproduce-first sanity check (CPU, pure numpy). Confirms four analytic claims:
 

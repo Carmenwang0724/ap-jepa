@@ -20,16 +20,21 @@ Two things this shows, on the SAME anisotropic-OU observations used by our LeJEP
 Closed-form SFA (pair-based): expand phi(x); whiten; the slowest features are the smallest
 eigenvectors of Cov(phi(x') - phi(x)) in whitened coordinates.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from data import MixingFunction        # noqa: E402
 from scipy.optimize import linear_sum_assignment  # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/sfa"
+OUT_DIR = str(REPO_ROOT / "results/paper/sfa")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 D_LATENT, D_OBS = 2, 10

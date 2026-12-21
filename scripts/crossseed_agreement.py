@@ -1,9 +1,14 @@
 """Label-free selection diagnostic: do independently seeded runs land on the
 SAME axes? Signed-permutation agreement between two seeds needs no ground truth,
 and the theory predicts it tracks identifiability exactly."""
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
 import json, glob, itertools, numpy as np
 from scipy.optimize import linear_sum_assignment
-BASE='/Users/Admin/Jepa/results_gpu/results/pixel/cellII'
+BASE=str(REPO_ROOT / "results/pixel/cellII")
 
 def mcc(a, b):
     A=(a-a.mean(0))/(a.std(0)+1e-8); B=(b-b.mean(0))/(b.std(0)+1e-8)

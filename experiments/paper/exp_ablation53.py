@@ -1,8 +1,6 @@
 """Section 5.3 ablations: why each component has to be what it is.
 
-Registered purpose (meeting 2026-08-16): engineering reviewers require an
-ablation study regardless of theory. Three axes named in the meeting, plus one
-zero-cost reuse:
+Three ablation axes, plus one zero-cost reuse:
 
   A. Predictor structure   isotropic-fitted / group-tied / diagonal / dense.
      The load-bearing prediction: recovery is NON-MONOTONE in flexibility and
@@ -51,7 +49,7 @@ from lejepa_id.losses import SIGReg                  # noqa: E402
 from sklearn.linear_model import LinearRegression    # noqa: E402
 from scipy.optimize import linear_sum_assignment     # noqa: E402
 
-# n=4 spectrum, SECOND correction (AUDIT 2026-08-17, retracting the first):
+# n=4 spectrum, SECOND correction (2026-08-17, retracting the first):
 # not a "safe-regime" spectrum, but exp_ndim's/tab:main's own CERTIFIED
 # whitening recipe (same pred:cov=1:25 weighting), extended by reusing its
 # proven big-gap pair twice. Proposition (dangerous-regime spoiler) does NOT
@@ -200,7 +198,7 @@ def main():
     # Resume keys on (arm, seed, rho, steps): a bare (arm, seed) key would
     # silently accept stale results from a run at a DIFFERENT spectrum or
     # budget as "done" -- exactly what happened when this file's RHO was
-    # corrected (AUDIT 2026-08-17) but the box still held the old jsonl.
+    # corrected (2026-08-17) but the server still held the old jsonl.
     sig = (tuple(round(x, 6) for x in RHO), args.steps, bool(args.cosine))
     done = set()
     if os.path.exists(path):

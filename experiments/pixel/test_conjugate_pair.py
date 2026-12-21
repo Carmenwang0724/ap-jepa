@@ -10,7 +10,7 @@ crossing zero in every batch at every stride) and the block test found their
   accidental: two unrelated joints happen to sit at nearby rho, and some
       policy or stride could in principle separate them.
 The lag-1 VAR distinguishes these: complex eigenvalues on the pair's plane
-mean structural. Predictions C1-C3 are registered in AUDIT.md before running.
+mean structural. Predictions C1-C3 were registered before running.
 
 No rendering, no GPU: pure MuJoCo physics through dm_control suite, the same
 pinned OU policy as every cheetah dataset (BURN_IN, POLICY_RHO, POLICY_SIG

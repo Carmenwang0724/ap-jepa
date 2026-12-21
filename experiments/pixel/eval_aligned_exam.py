@@ -1,6 +1,6 @@
 """The aligned-exam evaluation for Cell-IIIP. Run ON THE NODE. Zero retraining.
 
-The question this settles (registered in AUDIT before running): is the cheetah
+The question this settles (registered before running): is the cheetah
 outcome a METHOD failure or an EXAM failure? The named-legs exam graded factors
 the scene ranks 6th+; here the SAME frozen checkpoints are regraded on the exam
 aligned with the scene's slow structure: {rootz, bthigh, bshin}. rooty stays

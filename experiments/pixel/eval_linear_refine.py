@@ -1,7 +1,7 @@
 """Linear refinement on the frozen d=32 encoders: can a closed-form second
 stage restore per-factor READABILITY without losing coverage?
 
-Predictions R1-R3 are registered in AUDIT.md before this ran. The stage is the
+Predictions R1-R3 were registered before this ran. The stage is the
 theory's unconditional scope (linear map on a frozen backbone): whiten the
 32-dim embedding on the fit split, symmetrize the lag-DELTA cross-covariance,
 eigendecompose, and grade single-coordinate readout in the eigenbasis. The

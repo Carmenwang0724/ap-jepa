@@ -1,6 +1,11 @@
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 import os,sys; os.environ.setdefault("MUJOCO_GL","glfw")
-sys.path.insert(0,"/Users/Admin/JEPA/lejepa-id/upstream/experiments")
-sys.path.insert(0,"/Users/Admin/JEPA/experiments/synthetic_ou")
+sys.path.insert(0,str(REPO_ROOT / "third_party/lejepa-id/experiments"))
+sys.path.insert(0,str(REPO_ROOT / "experiments/synthetic_ou"))
 import numpy as np, torch
 from losses import gaussianity_loss
 from run_synthetic_diag import make_mixing, per_axis_mcc

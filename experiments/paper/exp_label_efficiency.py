@@ -1,7 +1,7 @@
 """
 Experiment L (label efficiency): the calibration-cost argument, measured.
 
-Meeting 2026-07-27 reframing: the honest core claim is NOT "identity cannot do
+The core claim is NOT "identity cannot do
 factor-specific tasks" (with enough labels a trainable head inverts any rotation,
 AAAI'24; we concede this openly). The claim is LABEL COMPLEXITY: to read single
 factors, an identity-class representation must recover a full linear head

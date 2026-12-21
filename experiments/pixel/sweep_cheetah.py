@@ -87,7 +87,7 @@ def main():
     ap.add_argument("--episodes", type=int, default=200)
     ap.add_argument("--steps", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=32)
-    ap.add_argument("--out", default="/scratch/data/cheetah_sweep.json")
+    ap.add_argument("--out", default="data/cheetah_sweep.json")
     args = ap.parse_args()
 
     jobs = [(9000 + i, args.steps) for i in range(args.episodes)]

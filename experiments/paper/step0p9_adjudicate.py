@@ -29,6 +29,11 @@ Part 4  Basket-mechanism regression diagnosis: train n=5 gaussianity(lam_kurt=3)
 
 Outputs -> results/paper/step0p9/adjudication.json
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 
@@ -36,9 +41,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from step0_spectrum import ENVS, collect, pooled  # noqa: E402
 from step0p75_modes import build_mode_curves      # noqa: E402
 
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/synthetic_ou")
+sys.path.insert(0, str(REPO_ROOT / "experiments/synthetic_ou"))
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/step0p9"
+OUT_DIR = str(REPO_ROOT / "results/paper/step0p9")
 os.makedirs(OUT_DIR, exist_ok=True)
 out = {}
 

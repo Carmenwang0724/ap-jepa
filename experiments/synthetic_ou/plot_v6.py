@@ -6,6 +6,11 @@ Combines v5 and v6 data for:
 3. Combined escape-time scaling plot (v5 + v6)
 4. Growth rate vs margin (v5 + v6)
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import json
 import os
 import numpy as np
@@ -13,7 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RESULTS_DIR = "/Users/Admin/Desktop Pet/results/synthetic_ou"
+RESULTS_DIR = str(REPO_ROOT / "results/synthetic_ou")
 RHO2 = 0.7
 CRITICAL_RHO1 = np.sqrt(RHO2)
 

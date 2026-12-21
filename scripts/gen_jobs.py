@@ -11,7 +11,7 @@ invites typos and silently unbalanced arms, so generate them.
 
     AP_DRY_RUN=1 ./scripts/run_queue.sh jobs_all.txt
 
-Spec decisions (meeting 2026-07-27):
+Spec decisions:
   - SIGReg is part of the method, so the MAIN arms carry it; whitening-only is
     an ablation (and doubles as the exclusion/danger exhibit). Both predictor
     arms inside a pair always share the regularizer, so the comparison stays

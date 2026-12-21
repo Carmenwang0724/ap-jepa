@@ -49,7 +49,7 @@ def analytic_ladder(rho, factors):
 
 
 def main():
-    data = os.environ.get("AP_DATA", "/scratch/data")
+    data = os.environ.get("AP_DATA", "data")
     p = argparse.ArgumentParser()
     p.add_argument("--data_root", default=os.path.join(data, "reacher"))
     p.add_argument("--rho", default="0.70,0.50")

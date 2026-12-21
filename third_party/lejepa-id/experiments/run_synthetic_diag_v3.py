@@ -18,6 +18,11 @@ signed permutation (high per-axis MCC, w tracks [rho1,rho2]); identity recovers 
 to rotation (low MCC). The gap should grow with the anisotropy |rho1-rho2| and vanish in
 the isotropic control rho=[0.95,0.95].
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 import os, json
 os.environ.setdefault("MUJOCO_GL", "glfw")
 import numpy as np
@@ -25,7 +30,7 @@ import torch
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/synthetic_ou")  # verified v4 losses
+sys.path.insert(0, str(REPO_ROOT / "experiments/synthetic_ou"))  # verified v4 losses
 from losses import whitening_loss, gaussianity_loss
 from run_synthetic_diag import (make_mixing, make_encoder, per_axis_mcc, orth_error,
                                 D_LATENT, D_OBS, BATCH_SIZE, N_EVAL)

@@ -5,7 +5,7 @@ a rule fixed in advance rather than by looking at the table. Runs on the node or
 on the Mac (results/ has the same layout in both places).
 
     python scripts/summarize_sweep.py --cell II
-    python scripts/summarize_sweep.py --cell II --root /Users/Admin/JEPA/results_gpu/results
+    python scripts/summarize_sweep.py --cell II --root results
 
 THE RULE (registered 2026-08-09, before any sweep result existed):
 
@@ -30,13 +30,13 @@ THE RULE (registered 2026-08-09, before any sweep result existed):
   0.10 sits an order of magnitude above the collapsed runs and far below every
   healthy run seen so far (the pilot's worst factor was 0.301 in the diagonal
   arm), so it separates collapse from non-collapse without reordering the
-  surviving candidates. Recorded in AUDIT.md item 7.
+  surviving candidates. Recorded before selection.
 
       Largest, because regularization strength is what drives the frame to the
       axes; we want the strongest setting that does not pay for it in erased
       information. If no lambda satisfies both, the script says so and selects
       NOTHING: that outcome is a finding about the SIGReg trade-off and it needs
-      a decision with co-author, not an automatic fallback.
+      a decision between the authors, not an automatic fallback.
 
 Selection uses these seeds only. Certification (Phase 2) re-runs lambda* on
 fresh seeds, so the point chosen here is never the point reported.
@@ -167,7 +167,7 @@ def main():
         print("\n  lambda* = NONE. No setting keeps the information and clears "
               "the alignment null together.")
         print("  Do not pick a fallback here. That result is the trade-off "
-              "itself and it is a decision to take with co-author:")
+              "itself and it is a decision to take between the authors:")
         print("    - if whitening retains where SIGReg does not, the main/"
               "ablation split is the thing under discussion;")
         print("    - if neither retains, the erosion is the pixel setting and "

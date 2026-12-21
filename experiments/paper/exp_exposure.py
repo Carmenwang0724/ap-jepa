@@ -13,17 +13,22 @@ continuously, so the Table-1-vs-Exp-3 difference is a property of exposure one c
 
 Dangerous regime rho=[0.95,0.60] (rho1^2=0.9025 > 0.60) throughout; diagonal predictor + whitening.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch, torch.nn as nn
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from models import Encoder            # noqa: E402
 from losses import whitening_loss     # noqa: E402
 from evaluate import compute_mcc, hermite_content  # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/exposure"
+OUT_DIR = str(REPO_ROOT / "results/paper/exposure")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 RHO = [0.95, 0.60]

@@ -22,10 +22,15 @@ Pre-registered WIN-PAIR criteria v2 (a main environment must have >= 1 pair):
 
 Outputs: results/paper/step0/{spectrum_results.json, summary.csv, curves_<env>.png, curves.npz}
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import argparse, json, os
 import numpy as np
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/step0"
+OUT_DIR = str(REPO_ROOT / "results/paper/step0")
 BURN_IN = 100          # drop first steps of each episode (transients)
 RHO_FIT_HI = 0.995     # ignore log(rho) too close to 1 (noise)
 RHO_FIT_LO = 0.25      # stop the exponential fit when curve decays past this

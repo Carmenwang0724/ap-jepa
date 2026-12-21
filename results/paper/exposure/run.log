@@ -25,4 +25,4 @@ alpha=4.00 seed=2 | MCC=0.015 He2=0.790 (20s)
   alpha=2.00: MCC=0.038+/-0.021  He2=0.283
   alpha=4.00: MCC=0.021+/-0.004  He2=0.288
 
-Saved -> /Users/Admin/JEPA/results/paper/exposure/exposure_results.json
+Saved -> results/paper/exposure/exposure_results.json

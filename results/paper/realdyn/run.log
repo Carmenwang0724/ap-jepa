@@ -43,4 +43,4 @@
    tworoom_proprio identity: MCC=0.827 +/- 0.094
    tworoom_proprio diagonal: MCC=0.822 +/- 0.090
 
-Saved -> /Users/Admin/JEPA/results/paper/realdyn/realdyn_results.json
+Saved -> results/paper/realdyn/realdyn_results.json

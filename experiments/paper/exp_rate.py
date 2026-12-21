@@ -18,11 +18,16 @@ Both the fixed-weight weighted loss and the closed-form diagonal predictor are m
 
 Pure numpy/torch stats, runs in seconds on CPU.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, json
 import numpy as np
 
 RNG = np.random.default_rng(0)
-OUT_DIR = "/Users/Admin/JEPA/results/paper/rate"
+OUT_DIR = str(REPO_ROOT / "results/paper/rate")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 THETAS = np.linspace(-0.6, 0.6, 4801)  # fine grid near the correct basin (axes at 0)

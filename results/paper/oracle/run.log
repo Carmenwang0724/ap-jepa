@@ -19,4 +19,4 @@ diagonal-learned seed=4 | MCC=0.975 (106s)
   diagonal-learned: MCC=0.959 +/- 0.024
    diagonal-oracle: MCC=0.961 +/- 0.011
 
-Saved -> /Users/Admin/JEPA/results/paper/oracle/oracle_results.json
+Saved -> results/paper/oracle/oracle_results.json

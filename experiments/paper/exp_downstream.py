@@ -19,11 +19,16 @@ We show the sharp practical gap:
 
 Same anisotropic-OU setup and whitening reg as the main identity-vs-diagonal experiment.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from data import MixingFunction        # noqa: E402
 from models import Encoder             # noqa: E402
@@ -31,7 +36,7 @@ from losses import whitening_loss      # noqa: E402
 from sklearn.linear_model import LinearRegression  # noqa: E402
 from scipy.optimize import linear_sum_assignment   # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/downstream"
+OUT_DIR = str(REPO_ROOT / "results/paper/downstream")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Safe regime (rho1^2 <= rho2) so whitening-diagonal cleanly recovers axes and the

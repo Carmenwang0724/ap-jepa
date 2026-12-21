@@ -12,6 +12,11 @@ Style: STIX (Times-like, bundled with matplotlib so always available) + a restra
 colour-blind-safe palette consistent with the paper's Fig.1 (blue = baseline/limited,
 red = our fix). Vector PDF for LaTeX + PNG for inspection.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os
 import numpy as np
 import matplotlib
@@ -20,7 +25,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 from matplotlib.colors import LinearSegmentedColormap
 
-FIGDIR = "/Users/Admin/JEPA/paper/figs"
+FIGDIR = str(REPO_ROOT / "figs")
 os.makedirs(FIGDIR, exist_ok=True)
 
 # ----- palette (colour-blind safe; consistent with paper Fig.1) -----

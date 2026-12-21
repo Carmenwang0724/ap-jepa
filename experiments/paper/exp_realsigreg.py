@@ -10,12 +10,17 @@ sweep rho1 across the threshold. Compare:
   whitening+SIGReg : whitening + lam_sig * SIGReg([y,y'])        (real sliced-CF Gaussianity)
 Metric: per-axis MCC and He2 content (corr^2 of the z2-matched output with z1^2-1).
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
-UP = "/Users/Admin/JEPA/lejepa-id/upstream/experiments"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
+UP = str(REPO_ROOT / "third_party/lejepa-id/experiments")
 sys.path.insert(0, SYN); sys.path.insert(0, UP)
 from data import MixingFunction        # noqa: E402
 from models import Encoder             # noqa: E402
@@ -23,7 +28,7 @@ from losses import whitening_loss      # noqa: E402
 from evaluate import compute_mcc, hermite_content  # noqa: E402
 from lejepa_id.losses import SIGReg    # noqa: E402  (real sliced-CF test)
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/realsigreg"
+OUT_DIR = str(REPO_ROOT / "results/paper/realsigreg")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 D_LATENT, D_OBS = 2, 10

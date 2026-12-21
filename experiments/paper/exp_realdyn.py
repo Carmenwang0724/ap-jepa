@@ -17,17 +17,22 @@ ground-truth latent; observations are a fixed nonlinear MLP mixing of it. We com
 identity vs diagonal predictor (whitening reg), reporting Hungarian per-axis MCC of true
 state recovery and the learned diagonal weights vs the MEASURED autocorrelation spectrum.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from models import Encoder            # noqa: E402
 from losses import whitening_loss     # noqa: E402
 from evaluate import compute_mcc      # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/realdyn"
+OUT_DIR = str(REPO_ROOT / "results/paper/realdyn")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 D_OBS_MULT = 5
@@ -130,7 +135,7 @@ def main():
     json.dump(results, open(OUT, "w"), indent=2)
 
     # --- Source 2: Two-Room proprio (real, near-isotropic control) ---
-    tr = "/Users/Admin/JEPA/results/lewm_tworoom/states"
+    tr = str(REPO_ROOT / "results/lewm_tworoom/states")
     if os.path.exists(os.path.join(tr, "proprio.npy")):
         prop = np.load(os.path.join(tr, "proprio.npy"))
         eoff = np.load(os.path.join(tr, "ep_offset.npy")) if os.path.exists(os.path.join(tr, "ep_offset.npy")) else np.array([0])

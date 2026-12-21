@@ -10,18 +10,23 @@ Mixing families (all frozen, d_latent=2 -> d_obs=10):
   - tanh      : 2->128->128->10  Tanh
   - deep_gelu : 2->96->96->96->10 GELU            (deeper, different nonlinearity)
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
 import torch
 import torch.nn as nn
 
-SYN = "/Users/Admin/JEPA/experiments/synthetic_ou"
+SYN = str(REPO_ROOT / "experiments/synthetic_ou")
 sys.path.insert(0, SYN)
 from models import Encoder            # noqa: E402
 from losses import whitening_loss     # noqa: E402
 from evaluate import compute_mcc      # noqa: E402
 
-OUT_DIR = "/Users/Admin/JEPA/results/paper/mixing"
+OUT_DIR = str(REPO_ROOT / "results/paper/mixing")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Safe regime (rho1^2 <= rho2): isolates robustness of the rotation-break to the mixing family,

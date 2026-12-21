@@ -5,14 +5,19 @@ diagonal predictor needs proportionally more optimization to resolve every axis.
 that the earlier weak n=4,5 result at 15k steps was a budget/metastability effect, not a failure
 of the mechanism.
 """
+from pathlib import Path
+
+# Locate the repository root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 import os, sys, json, time
 import numpy as np
-sys.path.insert(0, "/Users/Admin/JEPA/experiments/paper")
+sys.path.insert(0, str(REPO_ROOT / "experiments/paper"))
 import exp_ndim as E  # reuse train()
 
 E.N_STEPS = 45000   # 3x longer to overcome small-gap metastability
 
-OUT = "/Users/Admin/JEPA/results/paper/ndim/ndim_long_results.json"
+OUT = str(REPO_ROOT / "results/paper/ndim/ndim_long_results.json")
 
 
 def main():

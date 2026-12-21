@@ -9,7 +9,7 @@
 #   python scripts/gen_jobs.py --cell I --seeds 2 > jobs_pilot.txt
 #   AP_DRY_RUN=1 ./scripts/run_queue.sh jobs_all.txt
 #
-# Layout per cell (meeting 2026-07-27):
+# Layout per cell:
 #   main arm     = SIGReg, 10 seeds x {identity, diagonal}
 #   ablation arm = whitening, 5 seeds x {identity, diagonal}
 #   both predictors share the seed set (paired Wilcoxon)

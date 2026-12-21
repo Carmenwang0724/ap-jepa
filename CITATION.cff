@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Resolving Rotational Ambiguity in JEPA World Models with Anisotropic Predictors"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Carmen
+  - family-names: Gao
+    given-names: Xin
+repository-code: "https://github.com/Carmenwang0724/ap-jepa"
+preferred-citation:
+  type: article
+  title: "Resolving Rotational Ambiguity in JEPA World Models with Anisotropic Predictors"
+  authors:
+    - family-names: Wang
+      given-names: Carmen
+    - family-names: Gao
+      given-names: Xin
+  journal: "arXiv preprint arXiv:2612.24874"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.24874"

@@ -61,5 +61,5 @@ __pycache__/
 # (a trailing comment on a pattern line would become part of the pattern, so it lives here)
 !results/**/*.log
 
-# provenance stamp written by box_push.sh; travels in the tarball, not in git
+# provenance stamp of a copied checkout
 COMMIT

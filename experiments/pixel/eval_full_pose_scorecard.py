@@ -2,7 +2,7 @@
 
 Why this exists. The named exam graded three leg joints the scene ranks 6th+,
 and the aligned exam graded three slow DOFs chosen after the slot audit. Both
-are subsets. A reviewer asking "why not just name every visible degree of
+are subsets. The question "why not just name every visible degree of
 freedom?" currently has no answer in the record, and that question is cheap to
 answer: the stored embeddings already contain whatever the encoder learned, so
 every DOF can be graded without retraining, re-rendering, or a GPU.

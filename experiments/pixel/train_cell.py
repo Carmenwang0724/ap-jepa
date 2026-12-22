@@ -19,7 +19,7 @@ Evaluation written into result.json per run:
   identifiability:  per-axis MCC (Hungarian |corr|) + the Haar rotation null for
                     that n; per-dim and overall probe R2 (fit train / score eval)
   GATE:             alignment_gate = MCC against the Haar null CONDITIONED on
-                    this run's own recovery vector (AUDIT 2026-08-09 addendum).
+                    this run's own recovery vector.
                     Raw MCC vs the perfect-recovery 0.828 is unpassable below
                     probe R2 ~0.686 whatever the alignment, so 0.828 stays a
                     reported anchor and this is the decision rule. Reduces to
@@ -38,7 +38,7 @@ Evaluation written into result.json per run:
   B2 (appendix):    16-label calibrated single-coordinate setpoint retrieval,
                     error on the target factor only. No dynamics and no actions,
                     so it isolates whether the latent COST addresses the right
-                    factor; appendix-tier per the 2026-07-27 meeting.
+                    factor; appendix-tier.
   ladder monitor:   per-epoch max_j |corr(h_j, mode)| over the MEASURED
                     competitor set (He2 of each factor, He11 of each pair);
                     he2_peak/he2_final keep the pure-He2 summary for continuity,
@@ -86,7 +86,7 @@ CELLS = {
               circle_pairs=[], subspace_pairs=[],
               coordwise=[0, 1]),
     # IF = Cell-I at the FRONTIER spectrum (0.50, 0.30), registered with the
-    # design law (AUDIT, commit 3db4289) before any Cell-I run: same spectral
+    # design law before any Cell-I run: same spectral
     # gap 0.20 as (0.70, 0.50) but margin 0.050 instead of 0.010. The thin-
     # margin half of the law's prediction landed (whitening at +0.010 invaded
     # 40/40); this cell is the other half.
@@ -281,7 +281,7 @@ def haar_orthogonal(n, rng, n_rows=None):
 
 def conditioned_alignment(probe_r2_per, mcc_obs, n_sim=4000, seed=0,
                           n_latent=None):
-    """The registered identifiability gate (AUDIT 2026-08-09, addendum item 4).
+    """The registered identifiability gate.
 
     Raw MCC is bounded above by mean_k sqrt(probe R2_k), so a representation
     that recovers only part of the latent cannot reach the perfect-recovery Haar
@@ -390,7 +390,7 @@ def interp_planning(h_ev, z_ev, rng, n_pairs=100, n_way=8):
 
 
 def setpoint_retrieval(h_tr, z_tr, h_ev, z_ev, best_j, k_shot, rng, n_trials=200):
-    """Optional B2 proxy (appendix-tier per the 2026-07-27 meeting: closed-loop
+    """Optional B2 proxy (appendix-tier: closed-loop
     control with actions was deprioritised; B1+B3 carry the payoff): K-label
     calibrated single-coordinate setpoint retrieval. Reports only the achieved
     error on the TARGET factor. A "drift on other factors" metric was removed:
@@ -628,7 +628,7 @@ def main():
     # Embeddings, not just summaries: with h and z saved, every eval-side
     # question (a non-parametric rotation null that assumes nothing about the
     # error structure, a rotated factor basis, block metrics we have not thought
-    # of yet) is answerable without occupying the box again. ~150 KB per run,
+    # of yet) is answerable without another GPU run. ~150 KB per run,
     # and box_pull excludes *.npy but not *.npz, so it comes home with results.
     np.savez_compressed(
         os.path.join(out_dir, "embeddings.npz"),

@@ -2,7 +2,7 @@
 Step 0.9: adjudication round (third-review fixes). Four parts, all preregistered.
 
 Part 1  Haar rotation-null anchors: MC estimate of Hungarian-MCC under random Q ~ O(n),
-        n = 2..5. (Verify reviewer's O(3)=0.828+-0.080, O(5)=0.729+-0.060; O(2) analytic
+        n = 2..5. (Verify O(3)=0.828+-0.080, O(5)=0.729+-0.060; O(2) analytic
         2*sqrt(2)/pi = 0.9003.)
 
 Part 2  delta=56 safe-regime adjudication for the reacher position triple:

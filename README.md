@@ -11,6 +11,7 @@ Carmen Wang\* and Xin Gao\*
 [![arXiv](https://img.shields.io/badge/arXiv-2612.24874-b31b1b.svg)](https://arxiv.org/abs/2612.24874)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-1f6feb.svg)](https://arxiv.org/pdf/2612.24874)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](requirements.txt)
+[![License](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5%2B-ee4c2c.svg)](https://pytorch.org)
 
 [Method](#method) | [Quick start](#quick-start) | [Results](#results) | [Code](#code) | [Citation](#citation)
@@ -161,6 +162,10 @@ Run the tests with `pip install pytest && pytest tests`. For the pixel experimen
   year    = {2026}
 }
 ```
+
+## License
+
+The code is released under the [MIT license](LICENSE). The figures come from the arXiv paper, which is under CC BY 4.0. The code in `third_party/` keeps its own MIT license.
 
 ## Acknowledgements
 

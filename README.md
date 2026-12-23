@@ -109,6 +109,24 @@ Native transitions average OU-Spiral, Reacher-hard and Cartpole. Image datasets 
 
 The map is fitted on constructed walk pairs in which the two arm axes move at different rates.
 
+**Planning with a world model** (Table 5)
+
+Here the AP terms are added to the loss of [LeWM](https://arxiv.org/abs/2603.19312). Its predictor and planner stay the same.
+
+| Task | LeWM<br>success | + AP terms<br>success | LeWM<br>MCC | + AP terms<br>MCC |
+|---|:---:|:---:|:---:|:---:|
+| Two-Room | 85% | **100%** | .399 | **.795** |
+| Cube | 72.7% | **78.0%** | .352 | **.448** |
+| Reacher | 82% | 86% | .443 | **.772** |
+
+Success is measured over 50 episodes per model and averaged over two training seeds, or three for Cube. The Reacher difference in success is within noise.
+
+<p align="center">
+  <img src="assets/planning.png" width="80%" alt="Two Cube episodes where LeWM leaves the cube on the table and LeWM with the AP terms reaches the goal">
+</p>
+
+The figure shows the first two Cube episodes that only the AP model solves (Figure 3). For this training seed there are 5 such episodes, and 3 that only LeWM solves.
+
 **Low-dimensional readout on Reacher-hard** (Figure 2)
 
 <p align="center">
